@@ -1,4 +1,5 @@
-/* ELIOS REAL ESTATE — DIVISION PAGE */
+/* ELIOS REAL ESTATE — ENHANCED DIVISION PAGE
+   Original purple, lilac, teal and navy brand palette retained. */
 .estate-page {
   --estate-accent: #b18ad9;
   --estate-accent-deep: #8060b5;
@@ -12,6 +13,8 @@
 }
 .estate-container { width:min(1160px,calc(100% - 48px)); margin:0 auto; }
 .section-padding { padding:105px 0; }
+
+/* HERO — retained */
 .estate-hero {
   min-height:690px; position:relative; display:flex; align-items:center;
   color:#fff; isolation:isolate; overflow:hidden;
@@ -62,20 +65,25 @@
 .estate-glow-one { width:190px;height:190px;right:28%;top:-120px;background:rgba(103,182,167,.11); }
 .estate-glow-two { width:150px;height:150px;right:1%;bottom:-80px;background:rgba(177,138,217,.14); }
 .estate-rainbow-line { position:absolute;bottom:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,#e94747,#f28a18,#f6c744,#70a94b,#3184c9,#6656a5,#a64d9a); }
+
+/* INTRO */
 .estate-intro { background:#fff; }
 .estate-intro-grid { display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:start; }
 .estate-section-heading h2,.estate-values h2,.estate-contact h2 { margin:16px 0 0;color:var(--estate-navy);font-size:clamp(30px,3.4vw,43px);line-height:1.2;letter-spacing:-1.2px; }
 .estate-section-heading h2 span,.estate-values h2 span,.estate-contact h2 span { color:var(--estate-accent-deep); }
-.estate-intro-text p,.estate-section-heading > p,.estate-values-inner > div:first-child > p,.estate-contact-inner > div > p { color:var(--estate-muted);font-size:14px;line-height:1.9;margin:0 0 16px; }
-.estate-text-link { display:inline-flex;align-items:center;gap:10px;margin-top:12px;color:var(--estate-accent-deep);font-size:13px;font-weight:750;text-decoration:none; }
+.estate-intro-text p,.estate-section-heading > p,.estate-values-inner > div:first-child > p,.estate-contact-copy > p { color:var(--estate-muted);font-size:14px;line-height:1.9;margin:0 0 16px; }
+.estate-text-link { display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:13px 17px;border:1px solid rgba(128,96,181,.48);border-radius:5px;color:var(--estate-accent-deep);font-size:13px;font-weight:750;text-decoration:none;transition:all .25s; }
 .estate-text-link svg { transition:transform .25s; }
+.estate-text-link:hover { background:var(--estate-accent-deep);color:#fff;box-shadow:0 9px 22px rgba(128,96,181,.18); }
 .estate-text-link:hover svg { transform:translateX(5px); }
-.estate-services { background:#f6f7fa; }
-.estate-services-heading,.estate-process-heading { max-width:690px;margin:0 auto 48px;text-align:center; }
-.estate-services-heading > p,.estate-process-heading > p { margin-top:14px; }
+
+/* SERVICES */
+.estate-services { position:relative;background:linear-gradient(rgba(246,247,250,.96),rgba(246,247,250,.97)),url("../../assets/images/real-estate.jpg") center/cover; }
+.estate-services-heading,.estate-process-heading,.estate-gallery-heading { max-width:690px;margin:0 auto 48px;text-align:center; }
+.estate-services-heading > p,.estate-process-heading > p,.estate-gallery-heading > p { margin-top:14px; }
 .estate-service-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch; }
-.estate-service-card { padding:30px 25px;background:#fff;border:1px solid #e9edf2;border-radius:10px;box-shadow:0 10px 35px rgba(12,31,54,.035);transition:transform .35s,box-shadow .35s,border-color .35s; }
-.estate-service-card:hover { transform:translateY(-8px);border-color:rgba(160,125,199,.48);box-shadow:0 20px 45px rgba(12,31,54,.09); }
+.estate-service-card { padding:30px 25px;background:rgba(255,255,255,.97);border:1px solid #e9edf2;border-radius:10px;box-shadow:0 10px 35px rgba(12,31,54,.045);transition:transform .35s,box-shadow .35s,border-color .35s; }
+.estate-service-card:hover { transform:translateY(-8px);border-color:rgba(160,125,199,.48);box-shadow:0 20px 45px rgba(12,31,54,.1); }
 .estate-service-card-head { display:flex;justify-content:space-between;align-items:center;margin-bottom:23px; }
 .estate-service-main-icon { width:55px;height:55px;display:grid;place-items:center;color:#7654a7;background:linear-gradient(145deg,#eee5f8,#faf7fd);border-radius:12px; }
 .estate-service-card-head > span { color:#dce2e9;font-size:28px;font-weight:800; }
@@ -87,40 +95,109 @@
 .estate-item-icon { width:32px;height:32px;display:grid;place-items:center;color:#8060b5;background:#f4effa;border-radius:8px; }
 .estate-service-item h4 { margin:1px 0 5px;color:#1c2b40;font-size:12px;font-weight:750; }
 .estate-service-item p { margin:0;color:#778397;font-size:11px;line-height:1.65; }
-.estate-process { background:#fff; }
+
+/* GALLERY */
+.estate-gallery-section { background:#fff; }
+.estate-gallery-grid { display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:245px;gap:17px; }
+.estate-gallery-card { position:relative;display:block;width:100%;height:100%;padding:0;overflow:hidden;border:0;border-radius:9px;background:#17263b;text-align:left;cursor:pointer;box-shadow:0 12px 30px rgba(12,31,54,.09); }
+.estate-gallery-card img { width:100%;height:100%;display:block;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1); }
+.estate-gallery-card:hover img { transform:scale(1.08); }
+.estate-gallery-shade { position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,24,46,.02) 25%,rgba(8,24,46,.84) 100%);transition:background .3s; }
+.estate-gallery-card:hover .estate-gallery-shade { background:linear-gradient(180deg,rgba(8,24,46,.12),rgba(8,24,46,.92)); }
+.estate-gallery-copy { position:absolute;left:22px;right:54px;bottom:20px;color:#fff;display:grid;gap:7px; }
+.estate-gallery-copy strong { font-size:17px;line-height:1.3; }
+.estate-gallery-copy small { color:rgba(255,255,255,.75);font-size:11px;line-height:1.6; }
+.estate-gallery-open { position:absolute;right:17px;bottom:19px;width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.55);border-radius:50%;color:#fff;transition:all .25s; }
+.estate-gallery-card:hover .estate-gallery-open { color:#17263b;background:#c8a9ec;border-color:#c8a9ec;transform:rotate(45deg); }
+
+/* PROCESS */
+.estate-process { background:#fbfafc; }
 .estate-process-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:17px; }
-.estate-process-card { position:relative;padding:28px 23px;border:1px solid #e9edf2;border-radius:9px;transition:transform .3s,box-shadow .3s; }
+.estate-process-card { position:relative;padding:28px 23px;border:1px solid #e9e4f0;border-radius:9px;background:#fff;transition:transform .3s,box-shadow .3s; }
 .estate-process-card:hover { transform:translateY(-6px);box-shadow:0 16px 34px rgba(12,31,54,.08); }
-.estate-process-number { position:absolute;right:20px;top:17px;color:#e5e9ee;font-size:23px;font-weight:800; }
+.estate-process-number { position:absolute;right:20px;top:17px;color:#e5e0ec;font-size:23px;font-weight:800; }
 .estate-process-icon { width:49px;height:49px;display:grid;place-items:center;color:#7654a7;background:#f1eafa;border-radius:10px;margin-bottom:21px; }
 .estate-process-card h3 { margin:0 0 9px;color:var(--estate-navy);font-size:17px; }
 .estate-process-card p { margin:0;color:var(--estate-muted);font-size:12px;line-height:1.8; }
-.estate-values { background:linear-gradient(110deg,#0b2039,#26394d);color:#fff; }
+
+/* VALUES */
+.estate-values { position:relative;background:linear-gradient(110deg,rgba(11,32,57,.97),rgba(38,57,77,.96)),url("../../assets/images/real-estate.jpg") center/cover;color:#fff; }
 .estate-values-inner { display:grid;grid-template-columns:1.1fr .9fr;gap:90px;align-items:center; }
 .estate-values h2 { color:#fff;max-width:570px; }
 .estate-values-inner > div:first-child > p { color:rgba(255,255,255,.68);max-width:570px;margin-top:18px; }
 .estate-value-points { display:grid;gap:13px; }
 .estate-value-points > div { display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid rgba(255,255,255,.13);border-radius:7px;background:rgba(255,255,255,.045);color:rgba(255,255,255,.85);font-size:13px; }
 .estate-value-points svg { flex:none;color:#c8a9ec; }
+
+/* CTA */
 .estate-cta { padding:58px 0;background:linear-gradient(100deg,#f1eafa,#fbf8fe); }
 .estate-cta-inner { display:flex;justify-content:space-between;align-items:center;gap:35px; }
 .estate-cta h2 { margin:10px 0 7px;color:var(--estate-navy);font-size:29px; }
 .estate-cta p { margin:0;color:var(--estate-muted);font-size:13px; }
-.estate-contact { background:#f7f8fa; }
-.estate-contact-inner { display:flex;justify-content:space-between;align-items:center;gap:40px; }
-.estate-contact-inner > div { max-width:600px; }
-.estate-contact-inner > div > p { margin-top:14px; }
-.estate-email-link { display:inline-flex;align-items:center;gap:10px;padding:15px 19px;border:1px solid #e4e8ed;border-radius:6px;color:var(--estate-accent-deep);background:#fff;text-decoration:none;font-size:13px;font-weight:750;transition:all .25s; }
-.estate-email-link:hover { transform:translateY(-3px);border-color:#b18ad9;box-shadow:0 10px 24px rgba(12,31,54,.07); }
+
+/* CONTACT */
+.estate-contact { position:relative;background:linear-gradient(rgba(247,248,250,.96),rgba(247,248,250,.97)),url("../../assets/images/real-estate.jpg") center/cover; }
+.estate-contact-layout { display:grid;grid-template-columns:.85fr 1.15fr;gap:65px;align-items:start; }
+.estate-contact-copy { padding-top:18px; }
+.estate-contact-copy > p { margin-top:17px;max-width:470px; }
+.estate-contact-details { display:grid;gap:17px;margin-top:35px; }
+.estate-contact-details > div { display:flex;align-items:center;gap:14px; }
+.estate-contact-icon { width:43px;height:43px;flex:none;display:grid;place-items:center;color:#8060b5;background:#eee6f8;border-radius:9px; }
+.estate-contact-details > div > span:last-child { display:grid;gap:5px; }
+.estate-contact-details small { color:#8993a2;font-size:9px;font-weight:800;letter-spacing:1.4px; }
+.estate-contact-details strong { color:#26364b;font-size:13px;font-weight:700; }
+.estate-contact-note { display:flex;align-items:center;gap:9px;margin-top:32px;color:#6e5a91;font-size:11px;font-weight:700; }
+.estate-contact-note svg { color:#67a995; }
+.estate-contact-form { padding:34px;background:#fff;border:1px solid #e9e5ef;border-radius:12px;box-shadow:0 18px 50px rgba(28,34,54,.07); }
+.estate-form-heading { margin-bottom:25px; }
+.estate-form-heading > span { color:#8060b5;font-size:10px;font-weight:850;letter-spacing:1.8px; }
+.estate-form-heading h3 { margin:9px 0 6px;color:var(--estate-navy);font-size:25px; }
+.estate-form-heading p { margin:0;color:var(--estate-muted);font-size:12px;line-height:1.7; }
+.estate-form-grid { display:grid;grid-template-columns:1fr 1fr;gap:17px 14px; }
+.estate-form-grid label { display:grid;gap:8px;min-width:0; }
+.estate-form-grid label > span { color:#35445a;font-size:11px;font-weight:750; }
+.estate-form-full { grid-column:1/-1; }
+.estate-input-wrap,.estate-textarea-wrap { display:flex;align-items:center;gap:10px;padding:0 12px;border:1px solid #e5e7ed;border-radius:6px;background:#fcfcfd;transition:border .2s,box-shadow .2s; }
+.estate-input-wrap:focus-within,.estate-textarea-wrap:focus-within { border-color:#a98bcf;box-shadow:0 0 0 3px rgba(177,138,217,.12); }
+.estate-input-wrap svg,.estate-textarea-wrap svg { flex:none;color:#9b83b9; }
+.estate-input-wrap input,.estate-textarea-wrap textarea { width:100%;min-width:0;border:0;outline:0;background:transparent;color:#26364b;font:inherit;font-size:12px; }
+.estate-input-wrap input { height:45px; }
+.estate-input-wrap input::placeholder,.estate-textarea-wrap textarea::placeholder,.estate-plain-input::placeholder { color:#a0a8b4; }
+.estate-form-grid select,.estate-plain-input { width:100%;height:45px;padding:0 12px;border:1px solid #e5e7ed;border-radius:6px;outline:0;background:#fcfcfd;color:#34445a;font:inherit;font-size:12px; }
+.estate-form-grid select:focus,.estate-plain-input:focus { border-color:#a98bcf;box-shadow:0 0 0 3px rgba(177,138,217,.12); }
+.estate-textarea-wrap { align-items:flex-start;padding-top:13px; }
+.estate-textarea-wrap textarea { resize:vertical;min-height:105px; }
+.estate-submit-btn { display:inline-flex;align-items:center;justify-content:center;gap:11px;margin-top:21px;min-height:48px;padding:0 22px;border:0;border-radius:5px;background:linear-gradient(110deg,#c8a9ec,#a984d2);color:#17263b;font-size:12px;font-weight:800;cursor:pointer;transition:transform .25s,box-shadow .25s; }
+.estate-submit-btn:hover { transform:translateY(-3px);box-shadow:0 10px 25px rgba(128,96,181,.22); }
+.estate-form-disclaimer { display:block;margin-top:12px;color:#8a94a2;font-size:10px;line-height:1.6; }
+
+/* LIGHTBOX */
+.estate-lightbox { position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:45px 80px;background:rgba(5,13,26,.94);backdrop-filter:blur(8px); }
+.estate-lightbox-content { width:min(100%,1000px);max-height:90vh;display:flex;flex-direction:column;align-items:center;gap:15px; }
+.estate-lightbox-content img { display:block;max-width:100%;max-height:72vh;object-fit:contain;border-radius:7px;box-shadow:0 20px 70px rgba(0,0,0,.4); }
+.estate-lightbox-content > div { text-align:center;color:#fff; }
+.estate-lightbox-content strong { font-size:17px; }
+.estate-lightbox-content p { margin:6px 0;color:rgba(255,255,255,.7);font-size:12px; }
+.estate-lightbox-content small { color:#c8a9ec;font-size:10px; }
+.estate-lightbox-close,.estate-lightbox-arrow { position:absolute;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;transition:background .2s,color .2s; }
+.estate-lightbox-close { top:24px;right:28px;width:46px;height:46px; }
+.estate-lightbox-arrow { top:50%;width:48px;height:48px;transform:translateY(-50%); }
+.estate-lightbox-prev { left:24px; }
+.estate-lightbox-next { right:24px; }
+.estate-lightbox-close:hover,.estate-lightbox-arrow:hover { background:#c8a9ec;color:#17263b; }
+
+/* SCROLL REVEAL & MOTION */
 .estate-reveal { opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1); }
 .estate-reveal.estate-visible { opacity:1;transform:translateY(0); }
 @keyframes estate-float { 0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)} }
 @keyframes estate-orbit { to{transform:translate(-50%,-50%) rotate(342deg)} }
+
 @media (max-width:1050px) {
   .estate-hero-visual { right:-65px;opacity:.58;transform:translateY(-42%) scale(.82); }
   .estate-hero-content { z-index:3; }
   .estate-service-grid { grid-template-columns:repeat(2,1fr); }
   .estate-process-grid { grid-template-columns:repeat(2,1fr); }
+  .estate-contact-layout { gap:35px; }
 }
 @media (max-width:760px) {
   .section-padding { padding:75px 0; }
@@ -139,8 +216,17 @@
   .estate-service-card { padding:25px 22px; }
   .estate-service-description { min-height:0; }
   .estate-process-grid { grid-template-columns:1fr 1fr; }
-  .estate-cta-inner,.estate-contact-inner { align-items:flex-start;flex-direction:column; }
+  .estate-gallery-grid { grid-template-columns:repeat(2,1fr);grid-auto-rows:210px;gap:12px; }
+  .estate-gallery-copy { left:14px;bottom:14px; }
+  .estate-gallery-copy strong { font-size:14px; }
+  .estate-gallery-copy small { font-size:10px; }
+  .estate-cta-inner { align-items:flex-start;flex-direction:column; }
   .estate-cta h2 { font-size:25px; }
+  .estate-contact-layout { grid-template-columns:1fr;gap:35px; }
+  .estate-contact-form { padding:27px 22px; }
+  .estate-lightbox { padding:55px 55px; }
+  .estate-lightbox-prev { left:8px; }
+  .estate-lightbox-next { right:8px; }
 }
 @media (max-width:460px) {
   .estate-hero h1 { font-size:37px; }
@@ -148,7 +234,14 @@
   .estate-hero-actions { align-items:stretch;flex-direction:column;max-width:290px; }
   .estate-primary-btn,.estate-secondary-btn { width:100%;box-sizing:border-box; }
   .estate-process-grid { grid-template-columns:1fr; }
+  .estate-gallery-grid { grid-template-columns:1fr;grid-auto-rows:225px; }
   .estate-section-heading h2,.estate-values h2,.estate-contact h2 { font-size:31px; }
+  .estate-form-grid { grid-template-columns:1fr; }
+  .estate-form-full { grid-column:auto; }
+  .estate-contact-form { padding:24px 17px; }
+  .estate-lightbox { padding:55px 42px; }
+  .estate-lightbox-arrow { width:36px;height:36px; }
+  .estate-lightbox-close { top:12px;right:12px;width:40px;height:40px; }
 }
 @media (prefers-reduced-motion:reduce) {
   .estate-page *, .estate-page *::before, .estate-page *::after { animation-duration:.01ms !important;animation-iteration-count:1 !important;scroll-behavior:auto !important;transition-duration:.01ms !important; }

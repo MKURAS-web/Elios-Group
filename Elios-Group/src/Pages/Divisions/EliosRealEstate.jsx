@@ -1,22 +1,44 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowUpRight, ArrowRight, MapPinned, Trees, Building2, Factory,
   ClipboardCheck, Search, Handshake, Home, Store, Warehouse,
   Ruler, FileCheck2, Scale, TrendingUp, Landmark, Map, ShieldCheck,
-  CheckCircle2, Compass, BriefcaseBusiness, Users
+  CheckCircle2, Compass, BriefcaseBusiness, Users, X, ChevronLeft,
+  ChevronRight, Mail, Phone, MapPin, Send, Building, User, MessageSquare
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import "./EliosRealEstate.css";
 
+import landImage from "../../assets/images/estate-gallery/land.jpg";
+import residentialImage from "../../assets/images/estate-gallery/residential.jpg";
+import commercialImage from "../../assets/images/estate-gallery/commercial.jpg";
+import industrialImage from "../../assets/images/estate-gallery/industrial.jpg";
+import propertyImage from "../../assets/images/estate-gallery/investment.jpg";
+import planningImage from "../../assets/images/estate-gallery/planning.jpg";
+
+const galleryImages = [
+  { src: landImage, title: "Land Acquisition", description: "Land opportunities and plots for different development needs." },
+  { src: residentialImage, title: "Residential Development", description: "Residential spaces shaped around location and housing needs." },
+  { src: commercialImage, title: "Commercial Properties", description: "Property opportunities for offices, retail and business activities." },
+  { src: industrialImage, title: "Industrial & Logistics", description: "Spaces for industrial, storage and logistics requirements." },
+  { src: propertyImage, title: "Property Investment", description: "Real estate opportunities supported by informed consideration." },
+  { src: planningImage, title: "Land Use & Planning", description: "Planning concepts that consider access, land use and facilities." }
+];
+
 function EliosRealEstate() {
+  const [activeImage, setActiveImage] = useState(null);
+  const [form, setForm] = useState({
+    name: "", company: "", email: "", phone: "", service: "", subject: "", message: ""
+  });
+
   useEffect(() => {
     const elements = document.querySelectorAll(`
       .estate-intro-grid > *, .estate-section-heading,
       .estate-service-card, .estate-process-card,
       .estate-values-inner > *, .estate-cta-inner > *,
-      .estate-contact-inner > *
+      .estate-gallery-card, .estate-contact-inner > *
     `);
 
     const observer = new IntersectionObserver((entries) => {
@@ -36,6 +58,24 @@ function EliosRealEstate() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (activeImage === null) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setActiveImage(null);
+      if (event.key === "ArrowRight") setActiveImage((current) => (current + 1) % galleryImages.length);
+      if (event.key === "ArrowLeft") setActiveImage((current) => (current - 1 + galleryImages.length) % galleryImages.length);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [activeImage]);
+
   const services = [
     {
       number: "01",
@@ -45,7 +85,7 @@ function EliosRealEstate() {
       items: [
         { icon: FileCheck2, title: "Surveyed and Titled Plots", description: "Support in identifying plots with relevant survey and title documentation for review." },
         { icon: Map, title: "Serviced Plots", description: "Land opportunities with access to available or planned supporting infrastructure and services." },
-        { icon: Search, title: "Land Sourcing", description: "Identification and sourcing of land opportunities according to location, size and intended use." },
+        { icon: Search, title: "Land Sourcing for clients", description: "Identification and sourcing of land opportunities according to location, size and intended use." },
         { icon: ShieldCheck, title: "Land Due Diligence", description: "Coordination of preliminary documentation checks and due diligence processes before decisions are made." }
       ]
     },
@@ -57,7 +97,7 @@ function EliosRealEstate() {
       items: [
         { icon: Home, title: "Residential Development", description: "Residential property development opportunities designed around housing needs and location." },
         { icon: Store, title: "Commercial Development", description: "Commercial property opportunities for businesses, offices and service-oriented activities." },
-        { icon: Warehouse, title: "Industrial and Logistics Property", description: "Property development opportunities for industrial, storage and logistics requirements." },
+        { icon: Warehouse, title: "Industrial and Logistics Facilities", description: "Property development opportunities for industrial, storage and logistics requirements." },
         { icon: Trees, title: "Master-Planned Communities", description: "Planning-oriented development concepts that consider land use, access and supporting facilities." },
         { icon: Handshake, title: "Development Partnerships", description: "Exploration of partnerships with landowners, investors and other development stakeholders." }
       ]
@@ -71,7 +111,7 @@ function EliosRealEstate() {
         { icon: ClipboardCheck, title: "Property Valuation", description: "Property valuation coordination and related assessment services through appropriate professionals." },
         { icon: TrendingUp, title: "Market Research", description: "Research into property market conditions, location factors and relevant market opportunities." },
         { icon: Ruler, title: "Feasibility Assessment", description: "Assessment of project considerations, intended use and potential development requirements." },
-        { icon: BriefcaseBusiness, title: "Investment Advisory", description: "Real estate investment guidance and advisory coordination based on client objectives." }
+        { icon: BriefcaseBusiness, title: "Land and properties Investment Advisory", description: "Real estate investment guidance and advisory coordination based on client objectives." }
       ]
     }
   ];
@@ -83,10 +123,28 @@ function EliosRealEstate() {
     { number: "04", title: "Connect", description: "We coordinate communication with relevant stakeholders and service partners.", icon: Handshake }
   ];
 
+  const updateForm = (event) => {
+    setForm({ ...form, [event.target.name]: event.target.value });
+  };
+
+  const submitForm = (event) => {
+    event.preventDefault();
+    const subject = encodeURIComponent(form.subject || "Real Estate Enquiry");
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nCompany: ${form.company}\nEmail: ${form.email}\nPhone: ${form.phone}\nService: ${form.service}\n\nMessage:\n${form.message}`
+    );
+    window.location.href = `mailto:estate@eliosgroups.com?subject=${subject}&body=${body}`;
+  };
+
+  const changeImage = (direction) => {
+    setActiveImage((current) => (current + direction + galleryImages.length) % galleryImages.length);
+  };
+
   return (
     <>
       <Navbar />
       <main className="estate-page">
+        {/* HERO — original design and colours retained */}
         <section className="estate-hero">
           <div className="estate-hero-grid" />
           <div className="estate-glow estate-glow-one" />
@@ -95,7 +153,7 @@ function EliosRealEstate() {
             <div className="estate-breadcrumb">
               <Link to="/">Home</Link><span>/</span><span>Our Portfolio</span><span>/</span><strong>Elios Real Estate</strong>
             </div>
-            <span className="estate-eyebrow">ELIOS GROUP LIMITED</span>
+            <span className="estate-eyebrow">ELIOS REAL ESTATE</span>
             <h1>Building Value.<br /><span>Creating Opportunities.</span></h1>
             <p>
               Real estate interests spanning land acquisition, property development,
@@ -185,6 +243,29 @@ function EliosRealEstate() {
           </div>
         </section>
 
+        <section className="estate-gallery-section section-padding">
+          <div className="estate-container">
+            <div className="estate-section-heading estate-gallery-heading">
+              <span className="estate-label">PROPERTY & DEVELOPMENT</span>
+              <h2>Explore our real estate <span>focus areas.</span></h2>
+              <p>A visual look at the types of land and property opportunities within our areas of interest.</p>
+            </div>
+            <div className="estate-gallery-grid">
+              {galleryImages.map((item, index) => (
+                <button className={`estate-gallery-card estate-gallery-card-${index + 1}`} key={item.title} onClick={() => setActiveImage(index)} type="button" aria-label={`View ${item.title}`}>
+                  <img src={item.src} alt={item.title} />
+                  <span className="estate-gallery-shade" />
+                  <span className="estate-gallery-copy">
+                    <strong>{item.title}</strong>
+                    <small>{item.description}</small>
+                  </span>
+                  <span className="estate-gallery-open"><ArrowUpRight size={20} /></span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="estate-process section-padding">
           <div className="estate-container">
             <div className="estate-section-heading estate-process-heading">
@@ -234,21 +315,57 @@ function EliosRealEstate() {
               <h2>Have a land or property requirement?</h2>
               <p>Tell us what you are looking for and start a conversation with Elios Real Estate.</p>
             </div>
-            <Link to="/contact" className="estate-primary-btn">Contact Elios <ArrowUpRight size={18} /></Link>
+            <a href="#estate-contact" className="estate-primary-btn">Contact Elios <ArrowUpRight size={18} /></a>
           </div>
         </section>
 
-        <section className="estate-contact section-padding">
-          <div className="estate-container estate-contact-inner">
-            <div>
-              <span className="estate-label">ELIOS REAL ESTATE</span>
+        <section className="estate-contact section-padding" id="estate-contact">
+          <div className="estate-container estate-contact-layout">
+            <div className="estate-contact-copy">
+              <span className="estate-label">CONTACT ELIOS REAL ESTATE</span>
               <h2>Let's discuss your <span>property goals.</span></h2>
-              <p>Connect with our team about land opportunities, development, valuation or real estate advisory.</p>
+              <p>Have a question, land requirement, development idea or investment opportunity? Send our team a message. We would be glad to hear from you.</p>
+              <div className="estate-contact-details">
+                <div><span className="estate-contact-icon"><Mail size={19} /></span><span><small>EMAIL ADDRESS</small><strong>estate@eliosgroups.com</strong></span></div>
+                <div><span className="estate-contact-icon"><MapPin size={19} /></span><span><small>LOCATION</small><strong>Dar es Salaam, Ubungo, Tanzania</strong></span></div>
+                <div><span className="estate-contact-icon"><Building size={19} /></span><span><small>POSTAL ADDRESS</small><strong>P.O. Box XXXX</strong></span></div>
+              </div>
+              <div className="estate-contact-note"><CheckCircle2 size={18} /> Clear communication. Responsible property engagement.</div>
             </div>
-            <a href="mailto:estate@eliosgroups.com" className="estate-email-link">estate@eliosgroups.com <ArrowUpRight size={18} /></a>
+
+            <form className="estate-contact-form" onSubmit={submitForm}>
+              <div className="estate-form-heading">
+                <span>PROPERTY ENQUIRY</span>
+                <h3>Send us a message</h3>
+                <p>Fill in the details below and our team can follow up with you.</p>
+              </div>
+              <div className="estate-form-grid">
+                <label><span>Full Name *</span><div className="estate-input-wrap"><User size={17} /><input name="name" value={form.name} onChange={updateForm} placeholder="Your full name" required /></div></label>
+                <label><span>Company / Organisation</span><div className="estate-input-wrap"><Building size={17} /><input name="company" value={form.company} onChange={updateForm} placeholder="Company name" /></div></label>
+                <label><span>Email Address *</span><div className="estate-input-wrap"><Mail size={17} /><input type="email" name="email" value={form.email} onChange={updateForm} placeholder="name@example.com" required /></div></label>
+                <label><span>Phone Number</span><div className="estate-input-wrap"><Phone size={17} /><input type="tel" name="phone" value={form.phone} onChange={updateForm} placeholder="+255 ..." /></div></label>
+                <label className="estate-form-full"><span>Area of Interest *</span><select name="service" value={form.service} onChange={updateForm} required><option value="">Select a service</option><option>Land Acquisition, Planning and Sale</option><option>Residential Property Development</option><option>Commercial Property Development</option><option>Industrial and Logistics Facilities</option><option>Valuation, Research and Advisory</option><option>Development Partnership</option><option>Other Enquiry</option></select></label>
+                <label className="estate-form-full"><span>Subject</span><input className="estate-plain-input" name="subject" value={form.subject} onChange={updateForm} placeholder="What is your enquiry about?" /></label>
+                <label className="estate-form-full"><span>Message *</span><div className="estate-textarea-wrap"><MessageSquare size={17} /><textarea name="message" value={form.message} onChange={updateForm} placeholder="Tell us about your property requirements..." rows="5" required /></div></label>
+              </div>
+              <button type="submit" className="estate-submit-btn">Send Enquiry <Send size={17} /></button>
+              <small className="estate-form-disclaimer">Your email application will open with your enquiry details ready to send.</small>
+            </form>
           </div>
         </section>
       </main>
+
+      {activeImage !== null && (
+        <div className="estate-lightbox" role="dialog" aria-modal="true" aria-label="Real estate gallery image" onClick={() => setActiveImage(null)}>
+          <button className="estate-lightbox-close" onClick={() => setActiveImage(null)} aria-label="Close image viewer"><X size={25} /></button>
+          <button className="estate-lightbox-arrow estate-lightbox-prev" onClick={(event) => { event.stopPropagation(); changeImage(-1); }} aria-label="Previous image"><ChevronLeft size={30} /></button>
+          <div className="estate-lightbox-content" onClick={(event) => event.stopPropagation()}>
+            <img src={galleryImages[activeImage].src} alt={galleryImages[activeImage].title} />
+            <div><strong>{galleryImages[activeImage].title}</strong><p>{galleryImages[activeImage].description}</p><small>{activeImage + 1} / {galleryImages.length}</small></div>
+          </div>
+          <button className="estate-lightbox-arrow estate-lightbox-next" onClick={(event) => { event.stopPropagation(); changeImage(1); }} aria-label="Next image"><ChevronRight size={30} /></button>
+        </div>
+      )}
       <Footer />
     </>
   );

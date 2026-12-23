@@ -1,23 +1,80 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowUpRight, ArrowRight, Sun, PanelsTopLeft, Droplets, Lightbulb,
   Fuel, Gauge, BatteryCharging, Zap, Power, Leaf, ShieldCheck,
   CheckCircle2, ClipboardCheck, Search, Settings, Truck, Headset,
-  Home, Factory, Waves, ThermometerSun, Building2, PlugZap
+  Home, Factory, Waves, ThermometerSun, Building2, PlugZap,
+  X, ChevronLeft, ChevronRight, Mail, Phone, MapPin, Send
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import "./EliosEnergies.css";
 
+// Add these six images inside: src/assets/images/energy-gallery/
+import solarPanelsImage from "../../assets/images/energy-gallery/solar.jpg";
+import commercialSolarImage from "../../assets/images/energy-gallery/csolar.jpg";
+import solarPumpingImage from "../../assets/images/energy-gallery/wsolar.jpg";
+import petroleumImage from "../../assets/images/energy-gallery/petroleum.jpg";
+import generatorImage from "../../assets/images/energy-gallery/generators.jpg";
+import batteryImage from "../../assets/images/energy-gallery/battery.jpg";
+
 function EliosEnergies() {
+  const [selectedGalleryItem, setSelectedGalleryItem] = useState(null);
+
+  const gallery = [
+    {
+      image: solarPanelsImage,
+      title: "Solar Energy Systems",
+      category: "SOLAR ENERGY",
+      description: "Solar power solutions for residential and commercial energy requirements."
+    },
+    {
+      image: commercialSolarImage,
+      title: "Commercial Solar Solutions",
+      category: "COMMERCIAL ENERGY",
+      description: "Solar energy systems designed for business facilities and industrial operations."
+    },
+    {
+      image: solarPumpingImage,
+      title: "Solar Water Pumping",
+      category: "WATER SOLUTIONS",
+      description: "Solar-powered water pumping options for suitable agricultural, domestic and commercial applications."
+    },
+    {
+      image: petroleumImage,
+      title: "Petroleum and Lubricants",
+      category: "FUEL & LUBRICANTS",
+      description: "Fuel, oils and lubricant products that support transport, machinery and business operations."
+    },
+    {
+      image: generatorImage,
+      title: "Generator Solutions",
+      category: "BACKUP POWER",
+      description: "Generator solutions for homes, offices, commercial facilities and operational sites."
+    },
+    {
+      image: batteryImage,
+      title: "Battery and Inverter Systems",
+      category: "POWER CONTINUITY",
+      description: "Battery storage, UPS and inverter options for essential equipment and facilities."
+    }
+  ];
+
   useEffect(() => {
     const elements = document.querySelectorAll(`
-      .energy-intro-grid > *, .energy-section-heading,
-      .energy-category, .energy-process-card,
-      .energy-benefits-inner > *, .energy-cta-inner > *,
-      .energy-contact-inner > *
+      .energy-intro-grid > *,
+      .energy-section-heading,
+      .energy-category,
+      .energy-process-card,
+      .energy-benefits-inner > *,
+      .energy-cta-inner > *,
+      .energy-gallery-heading > *,
+      .energy-gallery-item,
+      .energy-contact-heading > *,
+      .energy-contact-layout > *
     `);
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -31,8 +88,39 @@ function EliosEnergies() {
       element.classList.add("energy-reveal");
       observer.observe(element);
     });
+
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (selectedGalleryItem === null) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setSelectedGalleryItem(null);
+      if (event.key === "ArrowRight") {
+        setSelectedGalleryItem((current) => (current + 1) % gallery.length);
+      }
+      if (event.key === "ArrowLeft") {
+        setSelectedGalleryItem((current) => (current - 1 + gallery.length) % gallery.length);
+      }
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedGalleryItem, gallery.length]);
+
+  const showPreviousImage = () => {
+    setSelectedGalleryItem((current) => (current - 1 + gallery.length) % gallery.length);
+  };
+
+  const showNextImage = () => {
+    setSelectedGalleryItem((current) => (current + 1) % gallery.length);
+  };
 
   const categories = [
     {
@@ -86,6 +174,7 @@ function EliosEnergies() {
     <>
       <Navbar />
       <main className="energy-page">
+        {/* HERO — retained in its original design and colour palette */}
         <section className="energy-hero">
           <div className="energy-hero-pattern" />
           <div className="energy-orb energy-orb-one" />
@@ -94,7 +183,7 @@ function EliosEnergies() {
             <div className="energy-breadcrumb">
               <Link to="/">Home</Link><span>/</span><span>Our Portfolio</span><span>/</span><strong>Elios Energies</strong>
             </div>
-            <span className="energy-eyebrow">ENERGY ELIOS GROUP LIMITED</span>
+            <span className="energy-eyebrow">ELIOS GROUP LIMITED</span>
             <h1>Powering Progress.<br /><span>Enabling Possibilities.</span></h1>
             <p>
               Practical energy solutions spanning solar power, petroleum products
@@ -134,7 +223,9 @@ function EliosEnergies() {
                 We aim to understand each customer's requirements and coordinate
                 suitable solutions for residential, commercial and operational needs.
               </p>
-              <a href="#energy-services" className="energy-text-link">Discover our capabilities <ArrowRight size={17} /></a>
+              <a href="#energy-services" className="energy-text-link">
+                Discover our capabilities <ArrowRight size={17} />
+              </a>
             </div>
           </div>
         </section>
@@ -171,6 +262,40 @@ function EliosEnergies() {
                   </article>
                 );
               })}
+            </div>
+          </div>
+        </section>
+
+        <section className="energy-gallery section-padding">
+          <div className="energy-container">
+            <div className="energy-gallery-heading">
+              <div>
+                <span className="energy-label">OUR ENERGY SOLUTIONS</span>
+                <h2>Powering possibilities <span>in action.</span></h2>
+              </div>
+              <p>
+                Explore some of the energy areas and solutions covered by Elios Energies.
+                Select any image to view it in a larger format.
+              </p>
+            </div>
+            <div className="energy-gallery-grid">
+              {gallery.map((item, index) => (
+                <button
+                  type="button"
+                  className={`energy-gallery-item energy-gallery-item-${index + 1}`}
+                  key={item.title}
+                  onClick={() => setSelectedGalleryItem(index)}
+                  aria-label={`View ${item.title}`}
+                >
+                  <img src={item.image} alt={item.title} loading="lazy" />
+                  <span className="energy-gallery-overlay" />
+                  <span className="energy-gallery-caption">
+                    <small>{item.category}</small>
+                    <strong>{item.title}</strong>
+                    <span className="energy-gallery-view">View image <ArrowUpRight size={16} /></span>
+                  </span>
+                </button>
+              ))}
             </div>
           </div>
         </section>
@@ -215,17 +340,136 @@ function EliosEnergies() {
 
         <section className="energy-cta">
           <div className="energy-container energy-cta-inner">
-            <div><span className="energy-label">LET'S POWER WHAT'S NEXT</span><h2>Looking for an energy solution?</h2><p>Share your requirements with the Elios Energies team.</p></div>
+            <div>
+              <span className="energy-label">LET'S POWER WHAT'S NEXT</span>
+              <h2>Looking for an energy solution?</h2>
+              <p>Share your requirements with the Elios Energies team.</p>
+            </div>
             <Link to="/contact" className="energy-primary-btn">Contact Elios <ArrowUpRight size={18} /></Link>
           </div>
         </section>
 
         <section className="energy-contact section-padding">
-          <div className="energy-container energy-contact-inner">
-            <div><span className="energy-label">ELIOS ENERGIES</span><h2>Let's discuss your <span>energy needs.</span></h2><p>Get in touch with our team to discuss solar, petroleum, lubricant or backup power requirements.</p></div>
-            <a href="mailto:energy@eliosgroups.com" className="energy-email-link">energy@eliosgroups.com <ArrowUpRight size={18} /></a>
+          <div className="energy-container">
+            <div className="energy-contact-heading">
+              <span className="energy-label">GET IN TOUCH</span>
+              <h2>Let's start a conversation <span>about energy.</span></h2>
+              <p>Have a project, supply requirement or question? Send the Elios Energies team an inquiry.</p>
+            </div>
+
+            <div className="energy-contact-layout">
+              <aside className="energy-contact-info">
+                <span className="energy-contact-kicker">CONTACT ELIOS ENERGIES</span>
+                <h3>Let's discuss your <span>energy needs.</span></h3>
+                <p>
+                  Get in touch with our team to discuss solar, petroleum, lubricant
+                  or backup power requirements. We would be glad to hear from you.
+                </p>
+                <div className="energy-contact-details">
+                  <div className="energy-contact-detail">
+                    <span className="energy-contact-detail-icon"><Mail size={19} /></span>
+                    <div><small>EMAIL ADDRESS</small><strong>energy@eliosgroups.com</strong></div>
+                  </div>
+                  <div className="energy-contact-detail">
+                    <span className="energy-contact-detail-icon"><MapPin size={19} /></span>
+                    <div><small>LOCATION</small><strong>Dar es Salaam, Ubungo, Tanzania</strong></div>
+                  </div>
+                </div>
+                <div className="energy-contact-note">
+                  <Sun size={20} />
+                  <span>Powering homes, businesses and operational needs with practical energy solutions.</span>
+                </div>
+              </aside>
+
+              <div className="energy-contact-form-wrapper">
+                <div className="energy-form-heading">
+                  <span>ENERGY INQUIRY</span>
+                  <h3>Tell us about your requirement</h3>
+                  <p>Complete the form below and your email application will open with the inquiry details.</p>
+                </div>
+
+                <form
+                  className="energy-contact-form"
+                  action="mailto:energy@eliosgroups.com"
+                  method="post"
+                  encType="text/plain"
+                >
+                  <div className="energy-form-row">
+                    <label>Full Name<input type="text" name="Full Name" placeholder="Your full name" required /></label>
+                    <label>Company / Organisation<input type="text" name="Company" placeholder="Company name" /></label>
+                  </div>
+                  <div className="energy-form-row">
+                    <label>Email Address<input type="email" name="Email" placeholder="name@example.com" required /></label>
+                    <label>Phone Number<input type="tel" name="Phone" placeholder="+255 ..." required /></label>
+                  </div>
+                  <div className="energy-form-row">
+                    <label>
+                      Energy Service
+                      <select name="Energy Service" defaultValue="" required>
+                        <option value="" disabled>Select an energy service</option>
+                        <option>Solar Energy Solutions</option>
+                        <option>Petroleum and Lubricant Products</option>
+                        <option>Backup Power and Energy Solutions</option>
+                        <option>Other Energy Requirement</option>
+                      </select>
+                    </label>
+                    <label>Subject<input type="text" name="Subject" placeholder="Inquiry subject" required /></label>
+                  </div>
+                  <label className="energy-message-label">
+                    Your Message
+                    <textarea name="Message" rows="5" placeholder="Tell us about your project, location or energy requirements..." required />
+                  </label>
+                  <button type="submit" className="energy-submit-btn">Send Inquiry <Send size={17} /></button>
+                </form>
+                <p className="energy-form-disclaimer">This form uses your device's default email application. It is not connected to a website database.</p>
+              </div>
+            </div>
           </div>
         </section>
+
+        {selectedGalleryItem !== null && (
+          <div
+            className="energy-lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Energy gallery image viewer"
+            onClick={() => setSelectedGalleryItem(null)}
+          >
+            <button
+              className="energy-lightbox-close"
+              type="button"
+              onClick={() => setSelectedGalleryItem(null)}
+              aria-label="Close image"
+            >
+              <X size={25} />
+            </button>
+            <button
+              className="energy-lightbox-nav energy-lightbox-prev"
+              type="button"
+              aria-label="Previous image"
+              onClick={(event) => { event.stopPropagation(); showPreviousImage(); }}
+            >
+              <ChevronLeft size={28} />
+            </button>
+            <figure className="energy-lightbox-content" onClick={(event) => event.stopPropagation()}>
+              <img src={gallery[selectedGalleryItem].image} alt={gallery[selectedGalleryItem].title} />
+              <figcaption>
+                <span>{gallery[selectedGalleryItem].category}</span>
+                <h3>{gallery[selectedGalleryItem].title}</h3>
+                <p>{gallery[selectedGalleryItem].description}</p>
+                <small>{selectedGalleryItem + 1} / {gallery.length}</small>
+              </figcaption>
+            </figure>
+            <button
+              className="energy-lightbox-nav energy-lightbox-next"
+              type="button"
+              aria-label="Next image"
+              onClick={(event) => { event.stopPropagation(); showNextImage(); }}
+            >
+              <ChevronRight size={28} />
+            </button>
+          </div>
+        )}
       </main>
       <Footer />
     </>

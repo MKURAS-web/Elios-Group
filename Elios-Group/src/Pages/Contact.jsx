@@ -21,7 +21,7 @@ import "./Contact.css";
 const divisions = [
   {
     name: "Elios Technologies",
-    email: "techonology@eliosgroups.com",
+    email: "techonology@eliosgroups.com,",
     icon: Building2,
     color: "tech"
   },
@@ -163,7 +163,7 @@ function Contact() {
                   <h3>Call Us</h3>
 
                   <span className="contact-info-value">
-                    +255 XXXXXX
+                    +255 669 088 270
                   </span>
 
                   <p>Call our business team</p>
@@ -180,7 +180,7 @@ function Contact() {
                   <h3>Visit Us</h3>
 
                   <span className="contact-info-value">
-                    Dar es Salaam, Tanzania
+                    Dar es Salaam, Ubungo - UCLAS
                   </span>
 
                   <p>Head Office – Ubungo</p>

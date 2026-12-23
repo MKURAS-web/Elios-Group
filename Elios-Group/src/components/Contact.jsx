@@ -132,7 +132,7 @@ function Contact() {
                   </div>
                   <div className="contact-detail-body">
                     <span>Phone Number</span>
-                    <a href="tel:+255000000000">+255 XXXXXX</a>
+                    <a href="tel:+255000000000">+255 669 088 270</a>
                   </div>
                   <button
                     type="button"
@@ -151,7 +151,7 @@ function Contact() {
                   </div>
                   <div className="contact-detail-body">
                     <span>Postal Address</span>
-                    <p>P.O. Box XXXX</p>
+                    <p>P.O. Box 35777</p>
                   </div>
                 </div>
 
@@ -161,7 +161,7 @@ function Contact() {
                   </div>
                   <div className="contact-detail-body">
                     <span>Office Location</span>
-                    <p>Dar es Salaam, Ubungo</p>
+                    <p>Dar es Salaam, Ubungo - UCLAS</p>
                   </div>
                 </div>
               </div>

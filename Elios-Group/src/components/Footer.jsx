@@ -198,13 +198,19 @@ function Footer() {
               {/* PHONE NUMBER */}
               <div className="footer-location">
                 <Phone size={17} />
-                <span>+255 XXXXXX</span>
+                <span>+255 669 088 270</span>
               </div>
+{/*               
+              <div className="footer-location">
+                <Document size={17} />
+                <span>P.O. Box 35777</span>
+              </div> */}
+
 
               {/* LOCATION */}
               <div className="footer-location">
                 <MapPin size={17} />
-                <span>Dar es Salaam, Tanzania</span>
+                <span>Dar es Salaam, Ubungo - UCLAS</span>
               </div>
 
               <Link to="/contact" className="footer-contact-link">

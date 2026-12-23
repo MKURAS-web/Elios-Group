@@ -188,7 +188,7 @@ function EliosTrade() {
         { icon: ShieldCheck, title: "Personal Protective Equipment", description: "Safety helmets, gloves, protective clothing, footwear, eye and hearing protection." },
         { icon: PackageCheck, title: "Fire Safety Equipment", description: "Fire extinguishers, fire blankets and related fire-safety products." },
         { icon: CheckCircle2, title: "First Aid and Medical Consumables", description: "First-aid kits, basic medical consumables and workplace emergency supplies." },
-        { icon: BadgeCheck, title: "Safety Signage and Equipment", description: "Warning signs, safety notices, barriers and workplace safety accessories." }
+        { icon: BadgeCheck, title: "Workplace Safety Signage and Equipment", description: "Warning signs, safety notices, barriers and workplace safety accessories." }
       ]
     },
     {
@@ -200,7 +200,7 @@ function EliosTrade() {
       services: [
         { icon: Search, title: "General Trading and Sourcing", description: "Product identification, supplier sourcing and procurement support based on customer specifications." },
         { icon: FileCheck, title: "Tender and Bulk Supply", description: "Support for tender-based requirements, quotations and bulk supply orders." },
-        { icon: Handshake, title: "Framework and Managed Supply", description: "Supply arrangements designed around recurring organisational requirements." },
+        { icon: Handshake, title: "Framework agreements and Managed Supply", description: "Supply arrangements designed around recurring organisational requirements." },
         { icon: Warehouse, title: "Warehousing and Distribution", description: "Coordinated handling, storage and distribution planning for supplied goods." },
         { icon: Headset, title: "After-Sales Support", description: "Order follow-up and customer support to help address supply-related queries." }
       ]
@@ -296,7 +296,7 @@ function EliosTrade() {
               <strong>Trade and Supplies</strong>
             </div>
 
-            <span className="trade-eyebrow">ELIOS GROUP LIMITED</span>
+            <span className="trade-eyebrow">ELIOS TRADE AND SUPPLY</span>
 
             <h1>
               Supplying What
@@ -724,7 +724,7 @@ function EliosTrade() {
                     </span>
                     <div>
                       <small>PHONE NUMBER</small>
-                      <span>+255 687987943</span>
+                      <span>+255 669 088 272</span>
                     </div>
                   </div>
 
@@ -734,7 +734,7 @@ function EliosTrade() {
                     </span>
                     <div>
                       <small>P.O. BOX</small>
-                      <span>P.O. Box XXXX</span>
+                      <span>P.O. Box 35777</span>
                     </div>
                   </div>
 
@@ -744,7 +744,7 @@ function EliosTrade() {
                     </span>
                     <div>
                       <small>OUR LOCATION</small>
-                      <span>Dar es Salaam, Ubungo, Tanzania</span>
+                      <span>Dar es Salaam, Ubungo - UCLAS</span>
                     </div>
                   </div>
 
