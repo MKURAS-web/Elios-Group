@@ -1,70 +1,92 @@
 
+/* =========================================
+   ELIOS GROUP - HERO SLIDESHOW
+========================================= */
+
 .hero {
   position: relative;
   min-height: 750px;
   height: 100vh;
   max-height: 950px;
+
   display: flex;
   align-items: center;
+
   overflow: hidden;
   isolation: isolate;
   background: #101d35;
 }
 
-/* Moving background image */
-.hero::before {
-  content: "";
+/* =========================================
+   SLIDESHOW BACKGROUND
+========================================= */
+
+.hero-background {
   position: absolute;
   inset: -8%;
-  z-index: -2;
+  z-index: 0;
 
-  background-image: url("../assets/images/building1.jpg");
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
 
-  animation: automaticBackground 10s ease-in-out infinite alternate;
-  will-change: transform;
+  animation: heroImageReveal 6s ease-in-out both;
+  will-change: transform, opacity;
 }
 
-@keyframes automaticBackground {
+@keyframes heroImageReveal {
   0% {
-    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 0;
+    transform: scale(1.12);
   }
 
-  50% {
-    transform: scale(1.12) translate3d(-2%, 0, 0);
+  12% {
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 1;
+    transform: scale(1.02);
   }
 
   100% {
-    transform: scale(1.18) translate3d(2%, -1%, 0);
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
-/* Dark overlay */
+/* =========================================
+   DARK OVERLAY
+========================================= */
+
 .hero-overlay {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 1;
 
   background:
-  linear-gradient(
+    linear-gradient(
       90deg,
-      rgba(9, 31, 42, 0.68),
-      rgba(9, 21, 42, 0.15)
+      rgba(9, 31, 42, 0.78) 0%,
+      rgba(9, 21, 42, 0.55) 48%,
+      rgba(9, 21, 42, 0.20) 100%
     ),
     linear-gradient(
       0deg,
-      rgba(7, 19, 39, 0.55),
-      transparent 50%
+      rgba(7, 19, 39, 0.65),
+      transparent 60%
     );
 }
 
-/* Animated rainbow accent */
+/* =========================================
+   RAINBOW ACCENT
+========================================= */
+
 .hero-rainbow {
   position: absolute;
   bottom: 0;
   left: 0;
+
   width: 100%;
   height: 4px;
   z-index: 3;
@@ -95,15 +117,25 @@
   }
 }
 
-/* Main hero content */
+/* =========================================
+   MAIN HERO CONTENT
+========================================= */
+
 .hero-content {
   position: relative;
   z-index: 2;
+
   width: 100%;
+
   padding-top: 90px;
   padding-bottom: 55px;
+
   color: white;
 }
+
+/* =========================================
+   HERO LABEL
+========================================= */
 
 .hero-label {
   display: flex;
@@ -122,17 +154,44 @@
 .hero-label span {
   width: 32px;
   height: 2px;
+
   background: var(--gold);
   flex-shrink: 0;
 }
 
-/* Main heading */
+/* =========================================
+   SLIDE TEXT ANIMATION
+========================================= */
+
+.hero-slide-text,
+.hero-slide-copy {
+  animation: heroTextReveal 0.9s ease both;
+}
+
+@keyframes heroTextReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   MAIN HEADING
+========================================= */
+
 .hero h1 {
   font-family: "Manrope", sans-serif;
+
   font-size: clamp(42px, 6vw, 76px);
   font-weight: 800;
   line-height: 1.13;
   letter-spacing: -2px;
+
   max-width: 850px;
 }
 
@@ -140,21 +199,46 @@
   color: var(--gold);
 }
 
-/* Description */
-.hero-description {
-  max-width: 570px;
-  color: #d1d8e4;
-  font-size: 16px;
-  line-height: 1.9;
-  margin-top: 25px;
+/* =========================================
+   DESCRIPTION + BUTTONS SAME ROW
+========================================= */
+
+.hero-description-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 35px;
+
+  width: 100%;
+  max-width: 1150px;
+
+  margin-top: 22px;
 }
 
-/* Hero buttons */
+.hero-description-actions .hero-description {
+  flex: 1;
+  max-width: 520px;
+  margin: 0;
+
+  color: #d1d8e4;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   HERO BUTTONS
+========================================= */
+
 .hero-buttons {
   display: flex;
   align-items: center;
+  justify-content: flex-start;
+
+  flex-shrink: 0;
   gap: 25px;
-  margin-top: 37px;
+
+  margin: 0;
 }
 
 .hero-primary-btn {
@@ -167,9 +251,14 @@
   color: var(--navy);
 
   padding: 17px 23px;
+
   font-size: 13px;
   font-weight: 700;
+
   border-radius: 3px;
+  text-decoration: none;
+
+  white-space: nowrap;
 
   transition: 0.3s ease;
 }
@@ -187,6 +276,9 @@
   color: white;
   font-size: 13px;
   font-weight: 600;
+
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .play-icon {
@@ -208,18 +300,45 @@
   color: var(--navy);
 }
 
-/* Reliable by Design and EST. 2026 */
-.hero-bottom {
-  position: relative;
-  top: auto;
-  left: auto;
+/* =========================================
+   BUSINESS DIVISIONS
+========================================= */
 
+.hero-divisions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  margin-top: 35px;
+
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.hero-divisions i {
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+  background: var(--gold);
+
+  flex-shrink: 0;
+}
+
+/* =========================================
+   BOTTOM INFORMATION
+========================================= */
+
+.hero-bottom {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 17px;
 
-  margin-top: 35px;
+  margin-top: 30px;
 
   color: #c2ccda;
   font-size: 10px;
@@ -233,31 +352,140 @@
   background: var(--gold);
 }
 
-/* Business divisions labels */
-.hero-divisions {
-  display: flex;
+/* =========================================
+   CENTERED SLIDE INDICATORS
+========================================= */
+
+.hero-slide-indicators {
+  position: relative;
+  z-index: 5;
+
+  width: 100%;
+
+  display: flex !important;
+  justify-content: center;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
 
-  margin-top: 38px;
+  gap: 35px;
 
-  color: rgba(255, 255, 255, 0.78);
+  margin: 35px auto 0;
+  padding: 10px 0;
+
+  visibility: visible;
+  opacity: 1;
+}
+
+.hero-slide-indicator {
+  position: relative;
+
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 9px;
+
+  min-width: 120px;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+
+  color: rgba(255, 255, 255, 0.65);
+
+  cursor: pointer;
+  visibility: visible;
+  opacity: 1;
+
+  transition: color 0.3s ease;
+}
+
+.indicator-number {
+  display: block;
+
+  color: #d5dbea;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.5px;
 }
 
-.hero-divisions i {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--gold);
-  flex-shrink: 0;
+.indicator-label {
+  display: block;
+
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
 }
 
-/* Tablet and mobile */
-@media (max-width: 700px) {
+.indicator-line {
+  display: block;
+
+  width: 100%;
+  height: 2px;
+
+  background: rgba(255, 255, 255, 0.35);
+
+  transition:
+    background 0.35s ease,
+    height 0.35s ease;
+}
+
+.hero-slide-indicator.active {
+  color: var(--gold);
+}
+
+.hero-slide-indicator.active .indicator-number,
+.hero-slide-indicator.active .indicator-label {
+  color: var(--gold);
+}
+
+.hero-slide-indicator.active .indicator-line {
+  height: 3px;
+  background: var(--gold);
+}
+
+.hero-slide-indicator:hover {
+  color: white;
+}
+
+.hero-slide-indicator:hover .indicator-label {
+  color: var(--gold);
+}
+
+.hero-slide-indicator:hover .indicator-line {
+  background: var(--gold);
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .hero-description-actions {
+    gap: 25px;
+  }
+
+  .hero-description-actions .hero-description {
+    max-width: 430px;
+    font-size: 14px;
+  }
+
+  .hero-buttons {
+    gap: 17px;
+  }
+
+  .hero-primary-btn {
+    padding: 15px 18px;
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 900px) {
   .hero {
     min-height: 720px;
     height: auto;
@@ -276,21 +504,25 @@
   }
 
   .hero h1 {
-    font-size: clamp(39px, 10vw, 58px);
+    font-size: clamp(39px, 8vw, 58px);
     letter-spacing: -1.5px;
   }
 
-  .hero-description {
+  .hero-description-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .hero-description-actions .hero-description {
+    max-width: 650px;
     font-size: 14px;
     line-height: 1.8;
-    margin-top: 20px;
   }
 
   .hero-buttons {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 22px;
-    margin-top: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
   }
 
   .hero-primary-btn {
@@ -298,7 +530,7 @@
   }
 
   .hero-bottom {
-    margin-top: 32px;
+    margin-top: 30px;
     gap: 12px;
     font-size: 9px;
   }
@@ -313,12 +545,41 @@
     font-size: 8px;
     letter-spacing: 1px;
   }
+
+  .hero-slide-indicators {
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+  }
+
+  .hero-slide-indicator {
+    min-width: 100px;
+    gap: 7px;
+  }
+
+  .indicator-number {
+    font-size: 9px;
+  }
+
+  .indicator-label {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
 }
 
-/* Small mobile screens */
-@media (max-width: 400px) {
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 500px) {
   .hero h1 {
     font-size: 37px;
+  }
+
+  .hero-description-actions .hero-buttons {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
   }
 
   .hero-bottom {
@@ -329,12 +590,29 @@
     gap: 8px;
     font-size: 7px;
   }
+
+  .hero-slide-indicators {
+    gap: 12px;
+  }
+
+  .hero-slide-indicator {
+    min-width: 90px;
+  }
+
+  .indicator-label {
+    font-size: 8px;
+  }
 }
 
-/* Respect reduced motion preferences */
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
-  .hero::before,
-  .hero-rainbow {
+  .hero-background,
+  .hero-rainbow,
+  .hero-slide-text,
+  .hero-slide-copy {
     animation: none;
   }
 }

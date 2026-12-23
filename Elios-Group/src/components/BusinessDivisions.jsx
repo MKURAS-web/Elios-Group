@@ -44,10 +44,9 @@ function BusinessDivisions() {
   return (
     <section
       className="business-divisions section-padding"
-      id="divisions"
+      id="portfolio"
     >
       <div className="container">
-
         <div className="divisions-heading reveal reveal-up">
           <span className="divisions-label">
             OUR BUSINESS PORTFOLIO
@@ -79,6 +78,7 @@ function BusinessDivisions() {
                 <img
                   src={division.image}
                   alt={division.title}
+                  loading="lazy"
                 />
               </div>
 
@@ -97,7 +97,6 @@ function BusinessDivisions() {
             </article>
           ))}
         </div>
-
       </div>
     </section>
   );

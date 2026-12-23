@@ -33,40 +33,24 @@ function Navbar() {
 
   const divisions = [
     {
-      number: "01",
       name: "Elios Technologies",
-      description:
-        "Networking, cybersecurity, smart systems, cloud services and software development.",
       icon: Cpu,
-      link: "/portfolio/technologies",
-      theme: "technologies"
+      link: "/portfolio/technologies"
     },
     {
-      number: "02",
       name: "Elios Trade and Supplies",
-      description:
-        "Office, industrial, construction and safety supplies, procurement and logistics.",
       icon: PackageCheck,
-      link: "/portfolio/trade",
-      theme: "trade"
+      link: "/portfolio/trade"
     },
     {
-      number: "03",
       name: "Elios Energies",
-      description:
-        "Solar energy, petroleum products, lubricants and backup power solutions.",
       icon: Zap,
-      link: "/portfolio/energies",
-      theme: "energies"
+      link: "/portfolio/energies"
     },
     {
-      number: "04",
       name: "Elios Real Estate",
-      description:
-        "Land acquisition and sales, property development, valuation and advisory.",
       icon: Building2,
-      link: "/portfolio/real-estate",
-      theme: "real-estate"
+      link: "/portfolio/real-estate"
     }
   ];
 
@@ -88,7 +72,7 @@ function Navbar() {
         >
           <img
             src={Logo}
-            alt="ELIOS Group Limited - One stop solution across Technology, Energy and Supplies"
+            alt="ELIOS Group Limited"
             className="navbar-logo-image"
           />
         </Link>
@@ -112,7 +96,7 @@ function Navbar() {
             About Us
           </Link>
 
-          {/* PORTFOLIO MEGA MENU */}
+          {/* PORTFOLIO DROPDOWN */}
           <div
             className={`navbar-portfolio ${
               portfolioOpen ? "portfolio-open" : ""
@@ -136,60 +120,29 @@ function Navbar() {
               />
             </button>
 
+            {/* SIMPLE SMALL DROPDOWN */}
             <div className="portfolio-dropdown">
-              <div className="portfolio-dropdown-inner">
+              <div className="portfolio-simple-list">
 
-                {/* DROPDOWN INTRODUCTION */}
-                <div className="portfolio-dropdown-heading">
-                  <span>EXPLORE OUR BUSINESSES</span>
+                {divisions.map((division) => {
+                  const Icon = division.icon;
 
-                  <h3>
-                    One Group.
-                    <br />
-                    <span>Four Business Divisions.</span>
-                  </h3>
+                  return (
+                    <Link
+                      to={division.link}
+                      className="portfolio-simple-link"
+                      key={division.link}
+                      onClick={closeMenu}
+                    >
+                      <span className="portfolio-simple-icon">
+                        <Icon size={19} />
+                      </span>
 
-                  <p>
-                    Discover our diverse business divisions
-                    and the solutions we provide.
-                  </p>
-                </div>
+                      <span>{division.name}</span>
+                    </Link>
+                  );
+                })}
 
-                {/* DIVISION LINKS */}
-                <div className="portfolio-dropdown-grid">
-
-                  {divisions.map((division) => {
-                    const Icon = division.icon;
-
-                    return (
-                      <Link
-                        to={division.link}
-                        className={`portfolio-dropdown-item portfolio-${division.theme}`}
-                        key={division.number}
-                        onClick={closeMenu}
-                      >
-                        <div className="portfolio-item-top">
-
-                          <div className="portfolio-item-icon">
-                            <Icon size={22} />
-                          </div>
-
-                          <span>{division.number}</span>
-
-                        </div>
-
-                        <h4>{division.name}</h4>
-
-                        <p>{division.description}</p>
-
-                        <div className="portfolio-item-arrow">
-                          <ArrowUpRight size={17} />
-                        </div>
-                      </Link>
-                    );
-                  })}
-
-                </div>
               </div>
             </div>
           </div>

@@ -101,3 +101,11 @@ img {
     will-change: auto;
   }
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+#portfolio {
+  scroll-margin-top: 90px;
+}

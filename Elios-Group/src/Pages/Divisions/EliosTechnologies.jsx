@@ -1,5 +1,5 @@
-import { useEffect } from "react";
 
+import { useEffect, useState } from "react";
 
 import {
   ArrowUpRight,
@@ -34,7 +34,12 @@ import {
   PenTool,
   Rocket,
   LifeBuoy,
-  TrendingUp
+  TrendingUp,
+  MapPin,
+  Mail,
+  X,
+  ChevronLeft,
+  ChevronRight
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
@@ -42,13 +47,21 @@ import { Link } from "react-router-dom";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 
+import networkingImage from "../../assets/images/technology-gallery/networking.jpg";
+import serverRoomImage from "../../assets/images/technology-gallery/server-room.jpg";
+import cybersecurityImage from "../../assets/images/technology-gallery/cybersecurity.jpg";
+import cctvImage from "../../assets/images/technology-gallery/cctv.jpg";
+import fibreOpticImage from "../../assets/images/technology-gallery/fibre-optic.jpg";
+import softwareImage from "../../assets/images/technology-gallery/software.jpg";
+
 import "./EliosTechnologies.css";
-// import "./EliosTechnologies.animations.css";
 
 function EliosTechnologies() {
+  const [selectedImage, setSelectedImage] = useState(null);
+
   useEffect(() => {
     const elements = document.querySelectorAll(
-      ".technology-intro-grid > *, .technology-services-heading > *, .technology-service-group, .technology-approach-heading, .technology-approach-card, .technology-benefits-inner > *, .technology-cta-inner > *, .technology-contact-inner > *"
+      ".technology-intro-grid > *, .technology-services-heading > *, .technology-service-group, .technology-gallery-heading > *, .technology-gallery-item, .technology-approach-heading, .technology-approach-card, .technology-benefits-inner > *, .technology-cta-inner > *, .technology-contact-heading > *, .technology-contact-layout > *"
     );
 
     const observer = new IntersectionObserver(
@@ -65,7 +78,10 @@ function EliosTechnologies() {
 
     elements.forEach((element, index) => {
       element.classList.add("reveal-on-scroll");
-      element.style.setProperty("--reveal-delay", `${(index % 4) * 100}ms`);
+      element.style.setProperty(
+        "--reveal-delay",
+        `${(index % 4) * 100}ms`
+      );
       observer.observe(element);
     });
 
@@ -82,19 +98,19 @@ function EliosTechnologies() {
       services: [
         {
           icon: Network,
-          title: "Structured Cabling and LAN/WAN",
+          title: "Structured Cabling and LAN/WAN Design and Deployment",
           description:
             "Copper and fibre-optic cabling, patch panels, racks and cable management for offices, campuses and factories."
         },
         {
           icon: Wifi,
-          title: "Wireless Network Solutions",
+          title: "Wireless Network (Wi-Fi) Solutions",
           description:
             "Enterprise Wi-Fi site surveys, network design, deployment, centralised management and high-density coverage."
         },
         {
           icon: Server,
-          title: "Data Centre and Server Rooms",
+          title: "Data Centre and Server Rooms Solutions",
           description:
             "Server room design, build-out and upgrades, including racks, cooling, power conditioning and monitoring."
         },
@@ -118,7 +134,7 @@ function EliosTechnologies() {
         },
         {
           icon: Radio,
-          title: "Point-to-Point Connectivity",
+          title: "Point-to-Point and Long-Distance Connectivity",
           description:
             "Wireless links, VPN and SD-WAN solutions connecting branches, remote sites and field operations."
         }
@@ -145,13 +161,13 @@ function EliosTechnologies() {
         },
         {
           icon: Flame,
-          title: "Fire Detection and Suppression",
+          title: "Fire Detection and Suppression Systems",
           description:
             "Coordinated fire monitoring, detection and suppression systems for safer facilities."
         },
         {
           icon: Radio,
-          title: "IoT and Smart Solutions",
+          title: "Internet of Things (IoT) and Smart Solutions",
           description:
             "Connected sensors and systems for smart buildings, asset tracking, energy monitoring and automation."
         },
@@ -169,7 +185,7 @@ function EliosTechnologies() {
         },
         {
           icon: ScanLine,
-          title: "X-ray and Baggage Scanning",
+          title: "X-ray Walk-through and Baggage Scanning Systems",
           description:
             "Screening systems for bags and packages at controlled entrances and facilities."
         }
@@ -177,14 +193,14 @@ function EliosTechnologies() {
     },
     {
       number: "03",
-      title: "Hardware, Devices and End-User Computing",
+      title: "Hardware, Devices and Computing",
       description:
         "We supply and support the computing equipment and digital tools organisations need for productive daily operations.",
       icon: Monitor,
       services: [
         {
           icon: Monitor,
-          title: "Computers and Mobile Devices",
+          title: "Computers, Mobile Devices and Office Automation Equipment",
           description:
             "Supply of laptops, desktops, tablets and workstations from recognised technology brands."
         },
@@ -208,7 +224,7 @@ function EliosTechnologies() {
         },
         {
           icon: CheckCircle2,
-          title: "Hardware Maintenance",
+          title: "Hardware Maintenance and Lifecycle Management",
           description:
             "Warranty support, repairs, asset tagging, refresh planning and responsible equipment lifecycle management."
         }
@@ -268,13 +284,13 @@ function EliosTechnologies() {
         },
         {
           icon: SearchCheck,
-          title: "Security Assessments",
+          title: "Security Assessments and Penetration Testing",
           description:
             "Vulnerability scanning, authorised penetration testing and detailed remediation reports."
         },
         {
           icon: ClipboardCheck,
-          title: "ICT Governance, Risk and Compliance",
+          title: "ICT Governance, Risk and Compliance (GRC)",
           description:
             "Policy development, risk registers, audit support and alignment with recognised ICT security frameworks."
         },
@@ -301,13 +317,13 @@ function EliosTechnologies() {
         },
         {
           icon: Database,
-          title: "Customer Relationship Management",
+          title: "Customer Relationship Management (CRM)",
           description:
             "CRM solutions that centralise customer information, track sales pipelines and improve service delivery."
         },
         {
           icon: Code,
-          title: "Custom Software Development",
+          title: "Custom Software and Web Application Development",
           description:
             "Tailor-made web, desktop and mobile applications designed around organisational workflows."
         },
@@ -319,7 +335,7 @@ function EliosTechnologies() {
         },
         {
           icon: FileText,
-          title: "Workflow Automation",
+          title: "Workflow Automation and Document Management",
           description:
             "Digital approvals, e-signatures and document management to reduce paperwork and improve efficiency."
         }
@@ -365,13 +381,104 @@ function EliosTechnologies() {
     }
   ];
 
+  const technologyGallery = [
+    {
+      image: networkingImage,
+      category: "NETWORK INFRASTRUCTURE",
+      title: "Enterprise Networking",
+      description:
+        "Reliable connectivity and structured network solutions."
+    },
+    {
+      image: serverRoomImage,
+      category: "DATA CENTRE SOLUTIONS",
+      title: "Server Room Infrastructure",
+      description:
+        "Modern server, storage and data centre environments."
+    },
+    {
+      image: cybersecurityImage,
+      category: "CYBERSECURITY",
+      title: "Digital Security",
+      description:
+        "Protecting business systems, networks and information."
+    },
+    {
+      image: cctvImage,
+      category: "SECURITY SYSTEMS",
+      title: "CCTV & Surveillance",
+      description:
+        "Intelligent monitoring and integrated security solutions."
+    },
+    {
+      image: fibreOpticImage,
+      category: "FIBRE OPTIC TECHNOLOGY",
+      title: "Fibre Connectivity",
+      description:
+        "High-speed fibre optic connectivity and installations."
+    },
+    {
+      image: softwareImage,
+      category: "SOFTWARE DEVELOPMENT",
+      title: "Digital Applications",
+      description:
+        "Custom software and digital solutions for businesses."
+    }
+  ];
+
+  const showNextImage = () => {
+    setSelectedImage((current) =>
+      current === null
+        ? 0
+        : (current + 1) % technologyGallery.length
+    );
+  };
+
+  const showPreviousImage = () => {
+    setSelectedImage((current) =>
+      current === null
+        ? 0
+        : (current - 1 + technologyGallery.length) %
+          technologyGallery.length
+    );
+  };
+
+  // Keyboard controls and background scroll lock
+  useEffect(() => {
+    if (selectedImage === null) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setSelectedImage(null);
+      }
+
+      if (event.key === "ArrowRight") {
+        showNextImage();
+      }
+
+      if (event.key === "ArrowLeft") {
+        showPreviousImage();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedImage]);
+
   return (
     <>
       <Navbar />
 
       <main className="technology-page">
 
-        {/* HERO SECTION */}
+        {/* HERO SECTION - UNCHANGED */}
         <section className="technology-hero">
           <div className="technology-hero-overlay"></div>
 
@@ -385,7 +492,7 @@ function EliosTechnologies() {
             </div>
 
             <span className="technology-eyebrow">
-              ELIOS GROUP LIMITED
+              ELIOS TECHNOLOGIES
             </span>
 
             <h1>
@@ -401,15 +508,21 @@ function EliosTechnologies() {
             </p>
 
             <div className="technology-hero-actions">
-              <a href="#technology-services" className="technology-primary-btn">
+              <a
+                href="#technology-services"
+                className="technology-primary-btn"
+              >
                 Explore Our Solutions
                 <ArrowUpRight size={18} />
               </a>
 
-              <Link to="/contact" className="technology-secondary-btn">
+              <a
+                href="#technology-contact"
+                className="technology-secondary-btn"
+              >
                 Talk to Our Team
                 <ArrowRight size={18} />
-              </Link>
+              </a>
             </div>
 
             <div className="technology-hero-tags">
@@ -436,7 +549,7 @@ function EliosTechnologies() {
 
             <div className="technology-section-heading">
               <span className="technology-label">
-                ABOUT THE DIVISION
+                ABOUT ELIOS TECHNOLOGY
               </span>
 
               <h2>
@@ -459,7 +572,10 @@ function EliosTechnologies() {
                 efficiency, security and growth.
               </p>
 
-              <a href="#technology-services" className="technology-text-link">
+              <a
+                href="#technology-services"
+                className="technology-text-link"
+              >
                 Discover our capabilities
                 <ArrowRight size={17} />
               </a>
@@ -551,6 +667,134 @@ function EliosTechnologies() {
           </div>
         </section>
 
+        {/* TECHNOLOGY GALLERY */}
+        <section className="technology-gallery section-padding">
+          <div className="technology-container">
+
+            <div className="technology-gallery-heading">
+              <div>
+                <span className="technology-label">
+                  OUR TECHNOLOGY IN ACTION
+                </span>
+
+                <h2>
+                  Technology &
+                  <span> Innovation Gallery</span>
+                </h2>
+              </div>
+
+              <p>
+                Explore the technologies, infrastructure and digital
+                solutions that support modern business operations.
+              </p>
+            </div>
+
+            <div className="technology-gallery-grid">
+
+              {technologyGallery.map((item, index) => (
+                <button
+                  type="button"
+                  className={`technology-gallery-item gallery-item-${index + 1}`}
+                  key={item.title}
+                  onClick={() => setSelectedImage(index)}
+                  aria-label={`View ${item.title}`}
+                >
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                  />
+
+                  <div className="technology-gallery-overlay">
+                    <span>{item.category}</span>
+
+                    <h3>{item.title}</h3>
+
+                    <p>{item.description}</p>
+
+                    <div className="technology-gallery-arrow">
+                      <ArrowUpRight size={22} />
+                    </div>
+                  </div>
+                </button>
+              ))}
+
+            </div>
+          </div>
+        </section>
+
+        {/* IMAGE LIGHTBOX */}
+        {selectedImage !== null && (
+          <div
+            className="technology-lightbox"
+            onClick={() => setSelectedImage(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Technology image viewer"
+          >
+            <button
+              type="button"
+              className="technology-lightbox-close"
+              onClick={() => setSelectedImage(null)}
+              aria-label="Close image viewer"
+            >
+              <X size={27} />
+            </button>
+
+            <button
+              type="button"
+              className="technology-lightbox-nav previous"
+              onClick={(event) => {
+                event.stopPropagation();
+                showPreviousImage();
+              }}
+              aria-label="Previous image"
+            >
+              <ChevronLeft size={32} />
+            </button>
+
+            <div
+              className="technology-lightbox-content"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <img
+                src={technologyGallery[selectedImage].image}
+                alt={technologyGallery[selectedImage].title}
+              />
+
+              <div className="technology-lightbox-caption">
+                <span>
+                  {technologyGallery[selectedImage].category}
+                </span>
+
+                <h3>
+                  {technologyGallery[selectedImage].title}
+                </h3>
+
+                <p>
+                  {technologyGallery[selectedImage].description}
+                </p>
+
+                <small>
+                  {selectedImage + 1} / {technologyGallery.length}
+                </small>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="technology-lightbox-nav next"
+              onClick={(event) => {
+                event.stopPropagation();
+                showNextImage();
+              }}
+              aria-label="Next image"
+            >
+              <ChevronRight size={32} />
+            </button>
+          </div>
+        )}
+
         {/* OUR APPROACH */}
         <section className="technology-approach section-padding">
           <div className="technology-container">
@@ -577,7 +821,10 @@ function EliosTechnologies() {
                 const Icon = item.icon;
 
                 return (
-                  <div className="technology-approach-card technology-card-animate" key={item.number}>
+                  <div
+                    className="technology-approach-card technology-card-animate"
+                    key={item.number}
+                  >
                     <div className="technology-approach-top">
                       <span>{item.number}</span>
                       <Icon size={25} />
@@ -653,36 +900,303 @@ function EliosTechnologies() {
               </p>
             </div>
 
-            <Link to="/contact" className="technology-cta-btn">
+            <a
+              href="#technology-contact"
+              className="technology-cta-btn"
+            >
               Get in Touch
               <ArrowUpRight size={19} />
-            </Link>
+            </a>
 
           </div>
         </section>
 
-        {/* DIVISION CONTACT */}
-        <section className="technology-contact">
-          <div className="technology-container technology-contact-inner">
+        {/* TECHNOLOGY CONTACT FORM */}
+        <section
+          className="technology-contact"
+          id="technology-contact"
+        >
+          <div className="technology-container">
 
-            <div>
+            <div className="technology-contact-heading">
               <span className="technology-label">
-                ELIOS TECHNOLOGIES
+                GET IN TOUCH
               </span>
 
-              <h3>Contact our technology team</h3>
-              <p>Dar es Salaam, Ubungo, Tanzania</p>
+              <h2>
+                Let's Discuss Your
+                <span> Technology Needs.</span>
+              </h2>
+
+              <p>
+                Have a technology project, need technical support or
+                looking for a reliable ICT partner? Send us your inquiry.
+                Our team would be glad to hear from you.
+              </p>
             </div>
 
-            <div className="technology-contact-details">
-              <a href="mailto:info@eliosgroups.com">
-                info@eliosgroups.com
-              </a>
+            <div className="technology-contact-layout">
 
-              <span>+255 687 987 943</span>
-              <span>P.O. Box XXXX, Dar es Salaam</span>
+              {/* LEFT CONTACT INFORMATION */}
+              <div className="technology-contact-info">
+
+                <span className="technology-contact-tag">
+                  ELIOS TECHNOLOGIES
+                </span>
+
+                <h3>
+                  Let's build the right
+                  <span> solution together.</span>
+                </h3>
+
+                <p className="technology-contact-description">
+                  Whether you are planning a new ICT infrastructure,
+                  strengthening your cybersecurity, implementing
+                  business systems or looking for ongoing IT support,
+                  we are ready to help.
+                </p>
+
+                <div className="technology-contact-services">
+
+                  <div>
+                    <span className="technology-contact-icon">
+                      <Network size={21} />
+                    </span>
+                    <span>ICT Infrastructure & Networking</span>
+                  </div>
+
+                  <div>
+                    <span className="technology-contact-icon">
+                      <ShieldCheck size={21} />
+                    </span>
+                    <span>Cybersecurity & Smart Systems</span>
+                  </div>
+
+                  <div>
+                    <span className="technology-contact-icon">
+                      <Code size={21} />
+                    </span>
+                    <span>Software & Digital Solutions</span>
+                  </div>
+
+                  <div>
+                    <span className="technology-contact-icon">
+                      <Server size={21} />
+                    </span>
+                    <span>IT Support & Managed Services</span>
+                  </div>
+
+                </div>
+
+                {/* CONTACT DETAILS */}
+                <div className="technology-contact-details">
+
+                  <div className="technology-contact-detail">
+                    <span className="technology-contact-email-icon">
+                      <Mail size={20} />
+                    </span>
+
+                    <div>
+                      <small>EMAIL ADDRESS</small>
+                      <a href="mailto:technology@eliosgroups.com">
+                        technology@eliosgroups.com
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="technology-contact-detail">
+                    <span className="technology-contact-email-icon">
+                      <PhoneCall size={20} />
+                    </span>
+
+                    <div>
+                      <small>PHONE NUMBER</small>
+                      <span>+255 669 088 271</span>
+                    </div>
+                  </div>
+
+                  <div className="technology-contact-detail">
+                    <span className="technology-contact-email-icon">
+                      <FileText size={20} />
+                    </span>
+
+                    <div>
+                      <small>P.O. BOX</small>
+                      <span>P.O. Box 35777</span>
+                    </div>
+                  </div>
+
+                  <div className="technology-contact-detail">
+                    <span className="technology-contact-email-icon">
+                      <MapPin size={20} />
+                    </span>
+
+                    <div>
+                      <small>OUR LOCATION</small>
+                      <span>Dar es Salaam, Ubungo - UCLAS</span>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+              {/* RIGHT CONTACT FORM */}
+              <div className="technology-contact-form-wrapper">
+
+                <div className="technology-form-heading">
+                  <span>TECHNOLOGY INQUIRY</span>
+
+                  <h3>Tell us about your project.</h3>
+
+                  <p>
+                    Complete the form below and let us know how
+                    we can assist you.
+                  </p>
+                </div>
+
+                <form
+                  className="technology-contact-form"
+                  action="mailto:info@eliosgroups.com"
+                  method="post"
+                  encType="text/plain"
+                >
+
+                  <div className="technology-form-row">
+
+                    <div className="technology-form-group">
+                      <label htmlFor="technology-name">
+                        Full Name <span>*</span>
+                      </label>
+
+                      <input
+                        type="text"
+                        id="technology-name"
+                        name="Full Name"
+                        placeholder="Enter your full name"
+                        required
+                      />
+                    </div>
+
+                    <div className="technology-form-group">
+                      <label htmlFor="technology-company">
+                        Company / Organisation
+                      </label>
+
+                      <input
+                        type="text"
+                        id="technology-company"
+                        name="Company"
+                        placeholder="Your company name"
+                      />
+                    </div>
+
+                  </div>
+
+                  <div className="technology-form-row">
+
+                    <div className="technology-form-group">
+                      <label htmlFor="technology-email">
+                        Email Address <span>*</span>
+                      </label>
+
+                      <input
+                        type="email"
+                        id="technology-email"
+                        name="Email"
+                        placeholder="example@company.com"
+                        required
+                      />
+                    </div>
+
+                    <div className="technology-form-group">
+                      <label htmlFor="technology-phone">
+                        Phone Number <span>*</span>
+                      </label>
+
+                      <input
+                        type="tel"
+                        id="technology-phone"
+                        name="Phone Number"
+                        placeholder="+255 ..."
+                        required
+                      />
+                    </div>
+
+                  </div>
+
+                  <div className="technology-form-group">
+                    <label htmlFor="technology-service">
+                      Service Required <span>*</span>
+                    </label>
+
+                    <select
+                      id="technology-service"
+                      name="Service Required"
+                      defaultValue=""
+                      required
+                    >
+                      <option value="" disabled>
+                        Select a technology service
+                      </option>
+
+                      <option>Network & Infrastructure Solutions</option>
+                      <option>Security & Surveillance Systems</option>
+                      <option>Hardware & Computing Equipment</option>
+                      <option>Cloud & Managed IT Services</option>
+                      <option>Cybersecurity & Risk Management</option>
+                      <option>Enterprise Software Development</option>
+                      <option>IT Support & Maintenance</option>
+                      <option>Other Technology Services</option>
+                    </select>
+                  </div>
+
+                  <div className="technology-form-group">
+                    <label htmlFor="technology-subject">
+                      Subject
+                    </label>
+
+                    <input
+                      type="text"
+                      id="technology-subject"
+                      name="Subject"
+                      placeholder="What is your inquiry about?"
+                    />
+                  </div>
+
+                  <div className="technology-form-group">
+                    <label htmlFor="technology-message">
+                      Project Details / Message <span>*</span>
+                    </label>
+
+                    <textarea
+                      id="technology-message"
+                      name="Project Details"
+                      rows="5"
+                      placeholder="Tell us more about your project, requirements or technical needs..."
+                      required
+                    ></textarea>
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="technology-form-submit"
+                  >
+                    Send Technology Inquiry
+                    <ArrowRight size={19} />
+                  </button>
+
+                  <p className="technology-form-note">
+                    By submitting this inquiry, you agree to be
+                    contacted by the Elios Technologies team
+                    regarding your request.
+                  </p>
+
+                </form>
+
+              </div>
+
             </div>
-
           </div>
         </section>
 
