@@ -1,0 +1,156 @@
+/* ELIOS REAL ESTATE — DIVISION PAGE */
+.estate-page {
+  --estate-accent: #b18ad9;
+  --estate-accent-deep: #8060b5;
+  --estate-lilac: #eee6f8;
+  --estate-teal: #67b6a7;
+  --estate-navy: #0a1c35;
+  --estate-ink: #17263b;
+  --estate-muted: #68778b;
+  color: var(--estate-ink);
+  overflow: hidden;
+}
+.estate-container { width:min(1160px,calc(100% - 48px)); margin:0 auto; }
+.section-padding { padding:105px 0; }
+.estate-hero {
+  min-height:690px; position:relative; display:flex; align-items:center;
+  color:#fff; isolation:isolate; overflow:hidden;
+  background:radial-gradient(circle at 78% 46%,rgba(142,111,190,.22),transparent 28%),
+    linear-gradient(112deg,#08182e 0%,#142641 57%,#24384d 100%);
+}
+.estate-hero-grid {
+  position:absolute; inset:0; z-index:-1; opacity:.13;
+  background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);
+  background-size:62px 62px; mask-image:linear-gradient(90deg,#000,transparent 90%);
+}
+.estate-hero-content { position:relative; z-index:3; padding:115px 0 100px; }
+.estate-breadcrumb { display:flex; align-items:center; gap:11px; margin-bottom:34px; color:rgba(255,255,255,.57); font-size:12px; }
+.estate-breadcrumb a { color:#fff; text-decoration:none; transition:color .25s; }
+.estate-breadcrumb a:hover { color:var(--estate-accent); }
+.estate-breadcrumb strong { color:#c9a9ed; font-weight:650; }
+.estate-eyebrow,.estate-label { display:inline-block; color:#c5a3e8; font-size:11px; font-weight:800; letter-spacing:2.3px; }
+.estate-hero h1 { max-width:720px; margin:20px 0 22px; font-size:clamp(43px,5.3vw,68px); line-height:1.08; letter-spacing:-2.5px; font-weight:750; }
+.estate-hero h1 span { color:#c8a9ec; }
+.estate-hero-content > p { max-width:570px; color:rgba(255,255,255,.72); font-size:16px; line-height:1.85; }
+.estate-hero-actions { display:flex; gap:14px; flex-wrap:wrap; margin-top:34px; }
+.estate-primary-btn,.estate-secondary-btn { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:52px; padding:0 22px; border-radius:5px; text-decoration:none; font-size:13px; font-weight:750; transition:transform .3s,background .3s,box-shadow .3s; }
+.estate-primary-btn { background:linear-gradient(110deg,#c8a9ec,#a984d2); color:#15223a; box-shadow:0 10px 28px rgba(174,139,218,.2); }
+.estate-primary-btn:hover { transform:translateY(-4px); box-shadow:0 15px 32px rgba(174,139,218,.3); }
+.estate-secondary-btn { border:1px solid rgba(255,255,255,.34); color:#fff; }
+.estate-secondary-btn:hover { background:rgba(255,255,255,.1); transform:translateY(-4px); }
+.estate-hero-tags { display:flex; flex-wrap:wrap; gap:9px; margin-top:39px; }
+.estate-hero-tags span { padding:8px 12px; border:1px solid rgba(255,255,255,.16); border-radius:30px; color:rgba(255,255,255,.7); font-size:11px; }
+.estate-hero-visual { position:absolute; width:455px;height:440px; right:max(4%,calc((100vw - 1260px)/2));top:50%;transform:translateY(-42%); }
+.estate-building-main { position:absolute; width:190px;height:235px;left:130px;bottom:72px;z-index:3; background:linear-gradient(90deg,#b69bd6,#e0d0f0 48%,#aa8bcf); clip-path:polygon(0 12%,50% 0,100% 12%,100% 100%,0 100%); filter:drop-shadow(0 20px 25px rgba(0,0,0,.25)); }
+.estate-building-roof { position:absolute;left:0;top:0;width:100%;height:31px;background:#8f70b8; }
+.estate-building-windows { position:absolute;top:52px;left:25px;right:25px;display:grid;grid-template-columns:repeat(3,1fr);gap:13px 11px; }
+.estate-building-windows span { height:32px;background:linear-gradient(135deg,#29435a,#55758a);border:2px solid rgba(255,255,255,.45);box-shadow:inset 0 0 10px rgba(255,255,255,.08); }
+.estate-building-door { position:absolute;bottom:0;left:74px;width:43px;height:59px;background:#34495e;border:3px solid rgba(255,255,255,.35);border-bottom:0; }
+.estate-building-back { position:absolute;bottom:72px;background:linear-gradient(90deg,#7895a6,#b1c3c8);opacity:.42;clip-path:polygon(0 10%,50% 0,100% 10%,100% 100%,0 100%); }
+.building-back-one { width:125px;height:180px;left:34px; }
+.building-back-two { width:115px;height:155px;right:22px; }
+.estate-visual-ground { position:absolute;bottom:56px;left:0;width:100%;height:20px;border-radius:50%;background:rgba(106,183,165,.22);filter:blur(9px); }
+.estate-visual-ring { position:absolute;left:50%;top:52%;border:1px solid rgba(201,169,236,.25);border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg); }
+.ring-one { width:390px;height:160px;animation:estate-orbit 19s linear infinite; }
+.ring-two { width:445px;height:205px;border-style:dashed;animation:estate-orbit 27s linear infinite reverse; }
+.estate-floating-card { position:absolute;z-index:4;display:flex;align-items:center;gap:10px;padding:13px 16px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;backdrop-filter:blur(12px);box-shadow:0 12px 30px rgba(0,0,0,.16);font-size:12px;font-weight:650;animation:estate-float 5s ease-in-out infinite; }
+.estate-floating-card svg { color:#c9a9ec; }
+.estate-card-location { top:60px;right:0; }
+.estate-card-growth { bottom:65px;left:0;animation-delay:-2s; }
+.estate-glow { position:absolute;border-radius:50%;filter:blur(3px);pointer-events:none; }
+.estate-glow-one { width:190px;height:190px;right:28%;top:-120px;background:rgba(103,182,167,.11); }
+.estate-glow-two { width:150px;height:150px;right:1%;bottom:-80px;background:rgba(177,138,217,.14); }
+.estate-rainbow-line { position:absolute;bottom:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,#e94747,#f28a18,#f6c744,#70a94b,#3184c9,#6656a5,#a64d9a); }
+.estate-intro { background:#fff; }
+.estate-intro-grid { display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:start; }
+.estate-section-heading h2,.estate-values h2,.estate-contact h2 { margin:16px 0 0;color:var(--estate-navy);font-size:clamp(30px,3.4vw,43px);line-height:1.2;letter-spacing:-1.2px; }
+.estate-section-heading h2 span,.estate-values h2 span,.estate-contact h2 span { color:var(--estate-accent-deep); }
+.estate-intro-text p,.estate-section-heading > p,.estate-values-inner > div:first-child > p,.estate-contact-inner > div > p { color:var(--estate-muted);font-size:14px;line-height:1.9;margin:0 0 16px; }
+.estate-text-link { display:inline-flex;align-items:center;gap:10px;margin-top:12px;color:var(--estate-accent-deep);font-size:13px;font-weight:750;text-decoration:none; }
+.estate-text-link svg { transition:transform .25s; }
+.estate-text-link:hover svg { transform:translateX(5px); }
+.estate-services { background:#f6f7fa; }
+.estate-services-heading,.estate-process-heading { max-width:690px;margin:0 auto 48px;text-align:center; }
+.estate-services-heading > p,.estate-process-heading > p { margin-top:14px; }
+.estate-service-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch; }
+.estate-service-card { padding:30px 25px;background:#fff;border:1px solid #e9edf2;border-radius:10px;box-shadow:0 10px 35px rgba(12,31,54,.035);transition:transform .35s,box-shadow .35s,border-color .35s; }
+.estate-service-card:hover { transform:translateY(-8px);border-color:rgba(160,125,199,.48);box-shadow:0 20px 45px rgba(12,31,54,.09); }
+.estate-service-card-head { display:flex;justify-content:space-between;align-items:center;margin-bottom:23px; }
+.estate-service-main-icon { width:55px;height:55px;display:grid;place-items:center;color:#7654a7;background:linear-gradient(145deg,#eee5f8,#faf7fd);border-radius:12px; }
+.estate-service-card-head > span { color:#dce2e9;font-size:28px;font-weight:800; }
+.estate-service-card h3 { color:var(--estate-navy);font-size:19px;line-height:1.35;margin:0 0 10px; }
+.estate-service-description { color:var(--estate-muted);font-size:12px;line-height:1.75;min-height:65px;margin:0 0 23px; }
+.estate-service-items { border-top:1px solid #edf0f3; }
+.estate-service-item { display:grid;grid-template-columns:35px 1fr;gap:12px;padding:17px 0;border-bottom:1px solid #edf0f3; }
+.estate-service-item:last-child { border-bottom:0;padding-bottom:0; }
+.estate-item-icon { width:32px;height:32px;display:grid;place-items:center;color:#8060b5;background:#f4effa;border-radius:8px; }
+.estate-service-item h4 { margin:1px 0 5px;color:#1c2b40;font-size:12px;font-weight:750; }
+.estate-service-item p { margin:0;color:#778397;font-size:11px;line-height:1.65; }
+.estate-process { background:#fff; }
+.estate-process-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:17px; }
+.estate-process-card { position:relative;padding:28px 23px;border:1px solid #e9edf2;border-radius:9px;transition:transform .3s,box-shadow .3s; }
+.estate-process-card:hover { transform:translateY(-6px);box-shadow:0 16px 34px rgba(12,31,54,.08); }
+.estate-process-number { position:absolute;right:20px;top:17px;color:#e5e9ee;font-size:23px;font-weight:800; }
+.estate-process-icon { width:49px;height:49px;display:grid;place-items:center;color:#7654a7;background:#f1eafa;border-radius:10px;margin-bottom:21px; }
+.estate-process-card h3 { margin:0 0 9px;color:var(--estate-navy);font-size:17px; }
+.estate-process-card p { margin:0;color:var(--estate-muted);font-size:12px;line-height:1.8; }
+.estate-values { background:linear-gradient(110deg,#0b2039,#26394d);color:#fff; }
+.estate-values-inner { display:grid;grid-template-columns:1.1fr .9fr;gap:90px;align-items:center; }
+.estate-values h2 { color:#fff;max-width:570px; }
+.estate-values-inner > div:first-child > p { color:rgba(255,255,255,.68);max-width:570px;margin-top:18px; }
+.estate-value-points { display:grid;gap:13px; }
+.estate-value-points > div { display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid rgba(255,255,255,.13);border-radius:7px;background:rgba(255,255,255,.045);color:rgba(255,255,255,.85);font-size:13px; }
+.estate-value-points svg { flex:none;color:#c8a9ec; }
+.estate-cta { padding:58px 0;background:linear-gradient(100deg,#f1eafa,#fbf8fe); }
+.estate-cta-inner { display:flex;justify-content:space-between;align-items:center;gap:35px; }
+.estate-cta h2 { margin:10px 0 7px;color:var(--estate-navy);font-size:29px; }
+.estate-cta p { margin:0;color:var(--estate-muted);font-size:13px; }
+.estate-contact { background:#f7f8fa; }
+.estate-contact-inner { display:flex;justify-content:space-between;align-items:center;gap:40px; }
+.estate-contact-inner > div { max-width:600px; }
+.estate-contact-inner > div > p { margin-top:14px; }
+.estate-email-link { display:inline-flex;align-items:center;gap:10px;padding:15px 19px;border:1px solid #e4e8ed;border-radius:6px;color:var(--estate-accent-deep);background:#fff;text-decoration:none;font-size:13px;font-weight:750;transition:all .25s; }
+.estate-email-link:hover { transform:translateY(-3px);border-color:#b18ad9;box-shadow:0 10px 24px rgba(12,31,54,.07); }
+.estate-reveal { opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1); }
+.estate-reveal.estate-visible { opacity:1;transform:translateY(0); }
+@keyframes estate-float { 0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)} }
+@keyframes estate-orbit { to{transform:translate(-50%,-50%) rotate(342deg)} }
+@media (max-width:1050px) {
+  .estate-hero-visual { right:-65px;opacity:.58;transform:translateY(-42%) scale(.82); }
+  .estate-hero-content { z-index:3; }
+  .estate-service-grid { grid-template-columns:repeat(2,1fr); }
+  .estate-process-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:760px) {
+  .section-padding { padding:75px 0; }
+  .estate-container { width:min(100% - 36px,600px); }
+  .estate-hero { min-height:690px;align-items:flex-start; }
+  .estate-hero-content { padding:95px 0 80px; }
+  .estate-hero h1 { font-size:43px;letter-spacing:-1.7px; }
+  .estate-hero-content > p { font-size:14px;max-width:500px; }
+  .estate-hero-visual { width:290px;height:270px;right:-85px;top:auto;bottom:0;transform:none;opacity:.3; }
+  .estate-building-main { transform:scale(.72);transform-origin:bottom center;left:85px;bottom:48px; }
+  .estate-building-back { bottom:48px; }
+  .estate-visual-ring { top:50%; }
+  .estate-floating-card { display:none; }
+  .estate-intro-grid,.estate-values-inner { grid-template-columns:1fr;gap:28px; }
+  .estate-service-grid { grid-template-columns:1fr;gap:16px; }
+  .estate-service-card { padding:25px 22px; }
+  .estate-service-description { min-height:0; }
+  .estate-process-grid { grid-template-columns:1fr 1fr; }
+  .estate-cta-inner,.estate-contact-inner { align-items:flex-start;flex-direction:column; }
+  .estate-cta h2 { font-size:25px; }
+}
+@media (max-width:460px) {
+  .estate-hero h1 { font-size:37px; }
+  .estate-breadcrumb { gap:7px;font-size:10px; }
+  .estate-hero-actions { align-items:stretch;flex-direction:column;max-width:290px; }
+  .estate-primary-btn,.estate-secondary-btn { width:100%;box-sizing:border-box; }
+  .estate-process-grid { grid-template-columns:1fr; }
+  .estate-section-heading h2,.estate-values h2,.estate-contact h2 { font-size:31px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .estate-page *, .estate-page *::before, .estate-page *::after { animation-duration:.01ms !important;animation-iteration-count:1 !important;scroll-behavior:auto !important;transition-duration:.01ms !important; }
+  .estate-reveal { opacity:1;transform:none; }
+}

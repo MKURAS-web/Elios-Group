@@ -1,0 +1,247 @@
+
+.why-choose {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+
+  background:
+     linear-gradient(
+      90deg,
+      rgba(9, 31, 42, 0.68),
+      rgba(19, 31, 42, 0.75)
+    ),
+    url("../assets/images/image.jpg");
+
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+/* CONTENT */
+.why-choose-container {
+  position: relative;
+  z-index: 2;
+}
+
+.why-choose::before {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border: 1px solid rgba(230, 182, 76, 0.12);
+  border-radius: 50%;
+  right: -180px;
+  top: -180px;
+  pointer-events: none;
+}
+
+.why-choose-container {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 85px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.why-choose-heading {
+  max-width: 390px;
+}
+
+.why-choose-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.why-choose-label span {
+  width: 28px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.why-choose-heading h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(38px, 4vw, 53px);
+  line-height: 1.15;
+  font-weight: 800;
+  margin: 25px 0;
+}
+
+.why-choose-heading h2 span {
+  color: var(--gold);
+}
+
+.why-choose-heading > p {
+  color: #c1cad7;
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 32px;
+}
+
+.why-choose-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 23px;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+.why-choose-button:hover {
+  background: #ffffff;
+  gap: 27px;
+}
+
+.why-choose-button span {
+  font-size: 18px;
+}
+
+.why-choose-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 38px 35px;
+  padding-left: 45px;
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.why-choose-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+}
+
+.why-choose-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  border: 1px solid rgba(230, 182, 76, 0.4);
+  background: rgba(230, 182, 76, 0.07);
+  transition: 0.3s ease;
+}
+
+.why-choose-item:hover .why-choose-icon {
+  background: var(--gold);
+  color: var(--navy);
+  transform: translateY(-4px);
+}
+
+.why-choose-number {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.why-choose-item h3 {
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  color: #ffffff;
+  margin: 8px 0 10px;
+}
+
+.why-choose-item p {
+  color: #aeb9c9;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+@media (max-width: 950px) {
+  .why-choose-container {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .why-choose-heading {
+    max-width: 600px;
+  }
+
+  .why-choose-grid {
+    padding-left: 0;
+    border-left: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .why-choose-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .why-choose-item {
+    gap: 14px;
+  }
+
+  .why-choose-heading h2 {
+    font-size: 39px;
+  }
+}
+
+
+/* =========================================
+   WHY CHOOSE ELIOS - BACKGROUND IMAGE
+========================================= */
+
+/* .why-choose {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background-image:
+    linear-gradient(
+      rgba(5, 19, 36, 0.90),
+      rgba(5, 19, 36, 0.94)
+    ),
+    url("../assets/images/hero image.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  background-attachment: fixed;
+}
+
+/* CONTENT ABOVE BACKGROUND */
+
+/* .why-choose-container {
+  position: relative;
+  z-index: 2;
+} */
+
+/* OPTIONAL BACKGROUND MOVEMENT */
+
+/* .why-choose::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  z-index: -1;
+
+  background-image: url("../assets/images/image.jpg");
+  background-size: cover;
+  background-position: center;
+
+  animation: whyChooseBackground 25s ease-in-out infinite alternate;
+  opacity: 0.35;
+}
+
+@keyframes whyChooseBackground {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.12);
+  }
+} */ 

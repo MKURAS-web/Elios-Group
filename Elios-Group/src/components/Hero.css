@@ -1,0 +1,340 @@
+
+.hero {
+  position: relative;
+  min-height: 750px;
+  height: 100vh;
+  max-height: 950px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #101d35;
+}
+
+/* Moving background image */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  z-index: -2;
+
+  background-image: url("../assets/images/building1.jpg");
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  animation: automaticBackground 10s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes automaticBackground {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: scale(1.12) translate3d(-2%, 0, 0);
+  }
+
+  100% {
+    transform: scale(1.18) translate3d(2%, -1%, 0);
+  }
+}
+
+/* Dark overlay */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background:
+  linear-gradient(
+      90deg,
+      rgba(9, 31, 42, 0.68),
+      rgba(9, 21, 42, 0.15)
+    ),
+    linear-gradient(
+      0deg,
+      rgba(7, 19, 39, 0.55),
+      transparent 50%
+    );
+}
+
+/* Animated rainbow accent */
+.hero-rainbow {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: 3;
+
+  background: linear-gradient(
+    90deg,
+    #e53935,
+    #ff9800,
+    #ffeb3b,
+    #4caf50,
+    #2196f3,
+    #673ab7,
+    #e91e63,
+    #e53935
+  );
+
+  background-size: 300% 100%;
+  animation: rainbowMove 8s linear infinite;
+}
+
+@keyframes rainbowMove {
+  from {
+    background-position: 0% center;
+  }
+
+  to {
+    background-position: 300% center;
+  }
+}
+
+/* Main hero content */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-top: 90px;
+  padding-bottom: 55px;
+  color: white;
+}
+
+.hero-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+
+  margin-bottom: 27px;
+  margin-top: 20px;
+}
+
+.hero-label span {
+  width: 32px;
+  height: 2px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+/* Main heading */
+.hero h1 {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 800;
+  line-height: 1.13;
+  letter-spacing: -2px;
+  max-width: 850px;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+/* Description */
+.hero-description {
+  max-width: 570px;
+  color: #d1d8e4;
+  font-size: 16px;
+  line-height: 1.9;
+  margin-top: 25px;
+}
+
+/* Hero buttons */
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 37px;
+}
+
+.hero-primary-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  background: var(--gold);
+  color: var(--navy);
+
+  padding: 17px 23px;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 3px;
+
+  transition: 0.3s ease;
+}
+
+.hero-primary-btn:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+.hero-secondary-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.play-icon {
+  width: 39px;
+  height: 39px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+
+  transition: 0.3s ease;
+}
+
+.hero-secondary-btn:hover .play-icon {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+
+/* Reliable by Design and EST. 2026 */
+.hero-bottom {
+  position: relative;
+  top: auto;
+  left: auto;
+
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 17px;
+
+  margin-top: 35px;
+
+  color: #c2ccda;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.hero-bottom-line {
+  width: 65px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* Business divisions labels */
+.hero-divisions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  margin-top: 38px;
+
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.hero-divisions i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+/* Tablet and mobile */
+@media (max-width: 700px) {
+  .hero {
+    min-height: 720px;
+    height: auto;
+    max-height: none;
+  }
+
+  .hero-content {
+    padding-top: 110px;
+    padding-bottom: 65px;
+  }
+
+  .hero-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+  }
+
+  .hero h1 {
+    font-size: clamp(39px, 10vw, 58px);
+    letter-spacing: -1.5px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 20px;
+  }
+
+  .hero-buttons {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: 30px;
+  }
+
+  .hero-primary-btn {
+    padding: 16px 20px;
+  }
+
+  .hero-bottom {
+    margin-top: 32px;
+    gap: 12px;
+    font-size: 9px;
+  }
+
+  .hero-bottom-line {
+    width: 35px;
+  }
+
+  .hero-divisions {
+    gap: 10px;
+    margin-top: 30px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+}
+
+/* Small mobile screens */
+@media (max-width: 400px) {
+  .hero h1 {
+    font-size: 37px;
+  }
+
+  .hero-bottom {
+    letter-spacing: 1px;
+  }
+
+  .hero-divisions {
+    gap: 8px;
+    font-size: 7px;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .hero-rainbow {
+    animation: none;
+  }
+}

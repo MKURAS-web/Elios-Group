@@ -1,0 +1,182 @@
+
+.introduction {
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.introduction-container {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: 80px;
+}
+
+.introduction-content {
+  max-width: 560px;
+}
+
+.introduction-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #b58a32;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+  margin-top: 2px;
+}
+
+.introduction-label span {
+  width: 28px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.introduction-content h2 {
+  font-family: "Manrope", sans-serif;
+  color: var(--navy);
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 25px;
+}
+
+.introduction-content h2 span {
+  color: #b58a32;
+}
+
+.introduction-description {
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 17px;
+}
+
+.introduction-points {
+  display: grid;
+  gap: 15px;
+  margin: 28px 0;
+}
+
+.introduction-points div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.introduction-points svg {
+  color: #bd963f;
+  flex-shrink: 0;
+}
+
+.introduction-link {
+   display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  background: var(--gold);
+  color: var(--navy);
+
+  padding: 17px 23px;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 3px;
+  width:200px;
+
+  transition: 0.3s ease;
+}
+
+.introduction-link:hover {
+  color: #b58a32;
+  /* gap: 17px; */
+  background-color: rgb(20, 24, 58);
+}
+
+.introduction-visual {
+  position: relative;
+  min-height: 470px;
+  padding: 0 0 30px 30px;
+}
+
+.introduction-image {
+  position: absolute;
+  inset: 0 0 30px 30px;
+  background:
+    linear-gradient(rgba(16, 29, 53, 0.08), rgba(16, 29, 53, 0.15)),
+    url("../assets/images/introduction.jpg") center/cover no-repeat;
+  border-radius: 4px;
+}
+
+.introduction-image-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 230px;
+  padding: 25px;
+  background: var(--navy);
+  color: white;
+  border-left: 4px solid var(--gold);
+}
+
+.introduction-image-caption span {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+.introduction-image-caption p {
+  font-family: "Manrope", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.introduction-accent {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 100px;
+  height: 100px;
+  border-top: 3px solid var(--gold);
+  border-right: 3px solid var(--gold);
+  z-index: 1;
+}
+
+@media (max-width: 900px) {
+  .introduction-container {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .introduction-content {
+    max-width: 100%;
+  }
+
+  .introduction-visual {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 600px) {
+  .introduction-content h2 {
+    font-size: 36px;
+  }
+
+  .introduction-description {
+    font-size: 16px;
+  }
+
+  .introduction-visual {
+    min-height: 320px;
+  }
+
+  .introduction-image-caption {
+    width: 195px;
+    padding: 19px;
+  }
+}

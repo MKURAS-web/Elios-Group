@@ -1,0 +1,152 @@
+/* ELIOS ENERGIES — DIVISION PAGE */
+.energy-page {
+  --energy-gold: #f6b91a;
+  --energy-orange: #f28a18;
+  --energy-green: #70a94b;
+  --energy-navy: #0a1c35;
+  --energy-ink: #17263b;
+  --energy-muted: #68778b;
+  color: var(--energy-ink);
+  overflow: hidden;
+}
+.energy-container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+.section-padding { padding: 105px 0; }
+.energy-hero {
+  min-height: 690px; position: relative; display: flex; align-items: center;
+  background: radial-gradient(circle at 78% 45%, rgba(246,185,26,.18), transparent 27%),
+    linear-gradient(112deg, #08182e 0%, #102b45 58%, #173d48 100%);
+  color: #fff; isolation: isolate;
+}
+.energy-hero-pattern {
+  position: absolute; inset: 0; opacity: .14; z-index: -1;
+  background-image: linear-gradient(rgba(255,255,255,.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.13) 1px, transparent 1px);
+  background-size: 58px 58px; mask-image: linear-gradient(90deg, #000, transparent 85%);
+}
+.energy-hero-content { position: relative; z-index: 2; padding: 115px 0 100px; }
+.energy-breadcrumb { display:flex; align-items:center; gap:11px; color:rgba(255,255,255,.58); font-size:12px; margin-bottom:34px; }
+.energy-breadcrumb a { color:#fff; text-decoration:none; transition:color .25s; }
+.energy-breadcrumb a:hover { color:var(--energy-gold); }
+.energy-breadcrumb strong { color:var(--energy-gold); font-weight:600; }
+.energy-eyebrow,.energy-label { display:inline-block; color:var(--energy-orange); font-size:11px; font-weight:800; letter-spacing:2.4px; }
+.energy-hero h1 { max-width:700px; margin:20px 0 22px; font-size:clamp(43px,5.3vw,69px); line-height:1.08; letter-spacing:-2.5px; font-weight:750; }
+.energy-hero h1 span { color:var(--energy-gold); }
+.energy-hero-content > p { max-width:570px; color:rgba(255,255,255,.72); font-size:16px; line-height:1.85; }
+.energy-hero-actions { display:flex; gap:14px; flex-wrap:wrap; margin-top:34px; }
+.energy-primary-btn,.energy-secondary-btn { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:52px; padding:0 22px; border-radius:5px; text-decoration:none; font-size:13px; font-weight:750; transition:transform .3s, background .3s, box-shadow .3s; }
+.energy-primary-btn { background:linear-gradient(110deg,var(--energy-gold),#f6a51c); color:#102039; box-shadow:0 10px 28px rgba(246,185,26,.18); }
+.energy-primary-btn:hover { transform:translateY(-4px); box-shadow:0 15px 32px rgba(246,185,26,.28); }
+.energy-secondary-btn { border:1px solid rgba(255,255,255,.34); color:#fff; }
+.energy-secondary-btn:hover { background:rgba(255,255,255,.1); transform:translateY(-4px); }
+.energy-hero-tags { display:flex; flex-wrap:wrap; gap:9px; margin-top:39px; }
+.energy-hero-tags span { padding:8px 12px; border:1px solid rgba(255,255,255,.16); border-radius:30px; color:rgba(255,255,255,.7); font-size:11px; }
+.energy-hero-visual { position:absolute; width:440px; height:440px; right:max(5%,calc((100vw - 1250px)/2)); top:50%; transform:translateY(-43%); display:grid; place-items:center; }
+.energy-sun-glow { position:absolute; width:310px; height:310px; border-radius:50%; background:rgba(246,185,26,.12); filter:blur(35px); animation:energy-pulse 4s ease-in-out infinite; }
+.energy-sun-core { width:190px; height:190px; display:grid; place-items:center; color:#ffc33b; border-radius:50%; background:radial-gradient(circle,rgba(255,207,82,.24),rgba(246,185,26,.04) 68%); border:1px solid rgba(255,197,63,.35); box-shadow:0 0 75px rgba(246,185,26,.18),inset 0 0 35px rgba(246,185,26,.1); animation:energy-float 5s ease-in-out infinite; }
+.energy-orbit { position:absolute; border:1px solid rgba(255,199,69,.22); border-radius:50%; }
+.orbit-one { width:330px;height:330px; animation:energy-spin 24s linear infinite; }
+.orbit-two { width:420px;height:420px; border-style:dashed; animation:energy-spin 36s linear infinite reverse; }
+.energy-floating-card { position:absolute; display:flex; align-items:center; gap:10px; padding:13px 16px; color:#fff; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); border-radius:8px; backdrop-filter:blur(12px); box-shadow:0 12px 30px rgba(0,0,0,.16); font-size:12px; font-weight:650; animation:energy-float 5s ease-in-out infinite; }
+.energy-floating-card svg { color:var(--energy-gold); }
+.energy-card-top { top:67px; right:3px; }
+.energy-card-bottom { bottom:72px; left:0; animation-delay:-2s; }
+.energy-orb { position:absolute; border-radius:50%; filter:blur(2px); pointer-events:none; }
+.energy-orb-one { width:190px;height:190px; right:28%;top:-120px;background:rgba(112,169,75,.12); }
+.energy-orb-two { width:130px;height:130px; right:2%;bottom:-70px;background:rgba(242,138,24,.13); }
+.energy-rainbow-line { position:absolute; bottom:0; left:0; width:100%; height:4px; background:linear-gradient(90deg,#e94747,#f28a18,#f6c744,#70a94b,#3184c9,#6656a5,#a64d9a); }
+.energy-intro { background:#fff; }
+.energy-intro-grid { display:grid; grid-template-columns:1fr 1fr; gap:90px; align-items:start; }
+.energy-section-heading h2,.energy-benefits h2,.energy-contact h2 { margin:16px 0 0; color:var(--energy-navy); font-size:clamp(30px,3.4vw,43px); line-height:1.2; letter-spacing:-1.2px; }
+.energy-section-heading h2 span,.energy-benefits h2 span,.energy-contact h2 span { color:#d99512; }
+.energy-intro-text p,.energy-section-heading > p,.energy-benefits-inner > div:first-child > p,.energy-contact-inner > div > p { color:var(--energy-muted); font-size:14px; line-height:1.9; margin:0 0 16px; }
+.energy-text-link { display:inline-flex; align-items:center; gap:10px; margin-top:12px; color:#b77b0b; font-size:13px; font-weight:750; text-decoration:none; }
+.energy-text-link svg { transition:transform .25s; }
+.energy-text-link:hover svg { transform:translateX(5px); }
+.energy-services { background:#f5f7fa; }
+.energy-services-heading { max-width:650px; margin:0 auto 48px; text-align:center; }
+.energy-services-heading > p { margin-top:15px; }
+.energy-categories { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; align-items:stretch; }
+.energy-category { padding:30px 25px; background:#fff; border:1px solid #e9edf2; border-radius:10px; box-shadow:0 10px 35px rgba(12,31,54,.035); transition:transform .35s,box-shadow .35s,border-color .35s; }
+.energy-category:hover { transform:translateY(-8px); border-color:rgba(242,161,27,.45); box-shadow:0 20px 45px rgba(12,31,54,.09); }
+.energy-category-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:23px; }
+.energy-category-icon { width:55px;height:55px; display:grid;place-items:center; color:#a86e05; background:linear-gradient(145deg,#fff3cd,#fff9e9); border-radius:12px; }
+.energy-category-number { color:#dce2e9; font-size:28px; font-weight:800; }
+.energy-category h3 { color:var(--energy-navy); font-size:20px; line-height:1.3; margin:0 0 10px; }
+.energy-category-description { color:var(--energy-muted); font-size:12px; line-height:1.75; min-height:64px; margin:0 0 23px; }
+.energy-service-list { border-top:1px solid #edf0f3; }
+.energy-service-item { display:grid; grid-template-columns:35px 1fr; gap:12px; padding:17px 0; border-bottom:1px solid #edf0f3; }
+.energy-service-item:last-child { border-bottom:0; padding-bottom:0; }
+.energy-service-icon { width:32px;height:32px; display:grid;place-items:center; color:#bd8514; background:#fff7e4; border-radius:8px; }
+.energy-service-item h4 { margin:1px 0 5px; color:#1c2b40; font-size:12px; font-weight:750; }
+.energy-service-item p { margin:0; color:#778397; font-size:11px; line-height:1.65; }
+.energy-process { background:#fff; }
+.energy-approach-heading { max-width:670px; text-align:center; margin:0 auto 48px; }
+.energy-approach-heading > p { margin-top:14px; }
+.energy-process-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:17px; }
+.energy-process-card { position:relative; padding:28px 23px; border:1px solid #e9edf2; border-radius:9px; transition:transform .3s,box-shadow .3s; }
+.energy-process-card:hover { transform:translateY(-6px); box-shadow:0 16px 34px rgba(12,31,54,.08); }
+.energy-process-number { position:absolute; right:20px;top:17px; color:#e5e9ee; font-size:23px;font-weight:800; }
+.energy-process-icon { width:49px;height:49px; display:grid;place-items:center; color:#a9750c; background:#fff5db; border-radius:10px; margin-bottom:21px; }
+.energy-process-card h3 { margin:0 0 9px; color:var(--energy-navy); font-size:17px; }
+.energy-process-card p { margin:0; color:var(--energy-muted); font-size:12px; line-height:1.8; }
+.energy-benefits { background:linear-gradient(110deg,#0b2039,#153b43); color:#fff; }
+.energy-benefits-inner { display:grid; grid-template-columns:1.1fr .9fr; gap:90px; align-items:center; }
+.energy-benefits h2 { color:#fff; max-width:570px; }
+.energy-benefits-inner > div:first-child > p { color:rgba(255,255,255,.68); max-width:570px; margin-top:18px; }
+.energy-benefit-points { display:grid; gap:16px; }
+.energy-benefit-points > div { display:flex; align-items:center; gap:14px; padding:17px 18px; border:1px solid rgba(255,255,255,.13); border-radius:7px; background:rgba(255,255,255,.045); color:rgba(255,255,255,.85); font-size:13px; }
+.energy-benefit-points svg { flex:none; color:var(--energy-gold); }
+.energy-cta { padding:58px 0; background:linear-gradient(100deg,#fff5d8,#fffaf0); }
+.energy-cta-inner { display:flex; justify-content:space-between; align-items:center; gap:35px; }
+.energy-cta h2 { margin:10px 0 7px; color:var(--energy-navy); font-size:29px; }
+.energy-cta p { margin:0; color:var(--energy-muted); font-size:13px; }
+.energy-contact { background:#f7f8fa; }
+.energy-contact-inner { display:flex; justify-content:space-between; align-items:center; gap:40px; }
+.energy-contact-inner > div { max-width:600px; }
+.energy-contact-inner > div > p { margin-top:14px; }
+.energy-email-link { display:inline-flex; align-items:center; gap:10px; padding:15px 19px; border:1px solid #e4e8ed; border-radius:6px; color:#a8730b; background:#fff; text-decoration:none; font-size:13px; font-weight:750; transition:all .25s; }
+.energy-email-link:hover { transform:translateY(-3px); border-color:var(--energy-gold); box-shadow:0 10px 24px rgba(12,31,54,.07); }
+.energy-reveal { opacity:0; transform:translateY(28px); transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1); }
+.energy-reveal.energy-visible { opacity:1; transform:translateY(0); }
+@keyframes energy-float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-13px)} }
+@keyframes energy-pulse { 0%,100%{transform:scale(.92);opacity:.7} 50%{transform:scale(1.08);opacity:1} }
+@keyframes energy-spin { to{transform:rotate(360deg)} }
+@media (max-width:1050px) {
+  .energy-hero-visual { right:-65px; opacity:.62; transform:translateY(-43%) scale(.82); }
+  .energy-hero-content { z-index:3; }
+  .energy-categories { grid-template-columns:repeat(2,1fr); }
+  .energy-process-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:760px) {
+  .section-padding { padding:75px 0; }
+  .energy-container { width:min(100% - 36px,600px); }
+  .energy-hero { min-height:690px; align-items:flex-start; }
+  .energy-hero-content { padding:95px 0 80px; }
+  .energy-hero h1 { font-size:43px; letter-spacing:-1.7px; }
+  .energy-hero-content > p { font-size:14px; max-width:500px; }
+  .energy-hero-visual { width:260px;height:260px;right:-70px;top:auto;bottom:5px;transform:none;opacity:.3; }
+  .energy-sun-core { width:115px;height:115px; }
+  .energy-sun-core svg { width:57px; }
+  .orbit-one { width:210px;height:210px; }
+  .orbit-two { width:255px;height:255px; }
+  .energy-floating-card { display:none; }
+  .energy-intro-grid,.energy-benefits-inner { grid-template-columns:1fr; gap:28px; }
+  .energy-categories { grid-template-columns:1fr; gap:16px; }
+  .energy-category { padding:25px 22px; }
+  .energy-category-description { min-height:0; }
+  .energy-process-grid { grid-template-columns:1fr 1fr; }
+  .energy-cta-inner,.energy-contact-inner { align-items:flex-start; flex-direction:column; }
+  .energy-cta h2 { font-size:25px; }
+}
+@media (max-width:460px) {
+  .energy-hero h1 { font-size:37px; }
+  .energy-breadcrumb { gap:7px; font-size:10px; }
+  .energy-hero-actions { align-items:stretch; flex-direction:column; max-width:290px; }
+  .energy-primary-btn,.energy-secondary-btn { width:100%; box-sizing:border-box; }
+  .energy-process-grid { grid-template-columns:1fr; }
+  .energy-section-heading h2,.energy-benefits h2,.energy-contact h2 { font-size:31px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .energy-page *, .energy-page *::before, .energy-page *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
+  .energy-reveal { opacity:1; transform:none; }
+}
