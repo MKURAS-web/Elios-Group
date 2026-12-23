@@ -1,14 +1,14 @@
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
+import Home from "./Pages/Home";
+import About from "./Pages/About";
+import Contact from "./Pages/Contact";
 
-import EliosTechnologies from "./pages/divisions/EliosTechnologies";
-import EliosTrade from "./pages/divisions/EliosTrade";
-import EliosEnergies from "./pages/divisions/EliosEnergies";
-import EliosRealEstate from "./pages/divisions/EliosRealEstate";
+import EliosTechnologies from "./Pages/divisions/EliosTechnologies";
+import EliosTrade from "./Pages/divisions/EliosTrade";
+import EliosEnergies from "./Pages/divisions/EliosEnergies";
+import EliosRealEstate from "./Pages/divisions/EliosRealEstate";
 
 function App() {
   return (
