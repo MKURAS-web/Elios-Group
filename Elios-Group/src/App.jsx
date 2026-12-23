@@ -5,10 +5,10 @@ import Home from "./Pages/Home";
 import About from "./Pages/About";
 import Contact from "./Pages/Contact";
 
-import EliosTechnologies from "./Pages/divisions/EliosTechnologies";
-import EliosTrade from "./Pages/divisions/EliosTrade";
-import EliosEnergies from "./Pages/divisions/EliosEnergies";
-import EliosRealEstate from "./Pages/divisions/EliosRealEstate";
+import EliosTechnologies from "./Pages/Divisions/EliosTechnologies";
+import EliosTrade from "./Pages/Divisions/EliosTrade";
+import EliosEnergies from "./Pages/Divisions/EliosEnergies";
+import EliosRealEstate from "./Pages/Divisions/EliosRealEstate";
 
 function App() {
   return (
