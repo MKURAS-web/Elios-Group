@@ -39,7 +39,9 @@ import {
   Mail,
   X,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  Building2,
+  Globe2
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
@@ -78,10 +80,7 @@ function EliosTechnologies() {
 
     elements.forEach((element, index) => {
       element.classList.add("reveal-on-scroll");
-      element.style.setProperty(
-        "--reveal-delay",
-        `${(index % 4) * 100}ms`
-      );
+      element.style.setProperty("--reveal-delay", `${(index % 4) * 100}ms`);
       observer.observe(element);
     });
 
@@ -93,50 +92,50 @@ function EliosTechnologies() {
       number: "01",
       title: "Network and Infrastructure Solutions",
       description:
-        "We design and deliver reliable, secure and scalable infrastructure that connects people, systems and business operations.",
+        "We design, deploy and support reliable, secure and scalable ICT infrastructure that connects people, systems, branches and business operations.",
       icon: Network,
       services: [
         {
           icon: Network,
-          title: "Structured Cabling and LAN/WAN Design and Deployment",
+          title: "Structured Cabling and LAN/WAN Design",
           description:
-            "Copper and fibre-optic cabling, patch panels, racks and cable management for offices, campuses and factories."
+            "Copper and fibre-optic cabling, patch panels, racks and cable management designed for offices, campuses and industrial facilities."
         },
         {
           icon: Wifi,
           title: "Wireless Network (Wi-Fi) Solutions",
           description:
-            "Enterprise Wi-Fi site surveys, network design, deployment, centralised management and high-density coverage."
+            "Site surveys, enterprise Wi-Fi design and deployment, centralised management, guest access and high-density wireless coverage."
         },
         {
           icon: Server,
-          title: "Data Centre and Server Rooms Solutions",
+          title: "Data Centre and Server Room Solutions",
           description:
-            "Server room design, build-out and upgrades, including racks, cooling, power conditioning and monitoring."
+            "Design, construction and upgrades of server rooms, including racks, cooling, power conditioning, UPS and environmental monitoring."
         },
         {
           icon: HardDrive,
           title: "Server, Storage and Virtualisation",
           description:
-            "Physical and virtual servers, SAN/NAS storage and backup systems to improve performance and resilience."
+            "Supply and configuration of physical and virtual servers, SAN/NAS storage and backup systems to consolidate workloads and improve resilience."
         },
         {
           icon: Sun,
           title: "Solar and Backup Power",
           description:
-            "Solar systems, inverters, batteries and UPS solutions that help keep critical ICT equipment running."
+            "Solar systems, inverters, batteries and UPS solutions that help keep critical ICT equipment operational during power interruptions."
         },
         {
           icon: PhoneCall,
           title: "VoIP and Unified Communications",
           description:
-            "IP telephony, call centres, messaging and video collaboration through integrated communication platforms."
+            "IP telephony, call centre solutions, messaging and video collaboration through integrated communication platforms."
         },
         {
           icon: Radio,
           title: "Point-to-Point and Long-Distance Connectivity",
           description:
-            "Wireless links, VPN and SD-WAN solutions connecting branches, remote sites and field operations."
+            "Wireless links, VPN and SD-WAN solutions that connect branch offices, remote sites and field operations."
         }
       ]
     },
@@ -144,89 +143,89 @@ function EliosTechnologies() {
       number: "02",
       title: "Security, Surveillance and Smart Systems",
       description:
-        "We help protect people, facilities and assets through integrated surveillance, access control and smart security technologies.",
+        "We provide integrated security and smart technologies that help organisations monitor facilities, control access and protect people, property and assets.",
       icon: ShieldCheck,
       services: [
         {
           icon: Cctv,
           title: "CCTV and Video Surveillance",
           description:
-            "IP camera systems with remote viewing, recording and video analytics for improved site visibility."
+            "IP camera systems with remote viewing, recording and video analytics to improve visibility and monitoring of facilities."
         },
         {
           icon: Fingerprint,
           title: "Access Control and Time Attendance",
           description:
-            "Biometric and card-based access systems, with attendance solutions that can integrate with HR and payroll."
+            "Biometric, card and facial recognition systems, including attendance solutions that can integrate with HR and payroll platforms."
         },
         {
           icon: Flame,
           title: "Fire Detection and Suppression Systems",
           description:
-            "Coordinated fire monitoring, detection and suppression systems for safer facilities."
+            "Coordinated fire detection, alarm, monitoring and suppression systems designed to support facility safety."
         },
         {
           icon: Radio,
-          title: "Internet of Things (IoT) and Smart Solutions",
+          title: "IoT and Smart Solutions",
           description:
-            "Connected sensors and systems for smart buildings, asset tracking, energy monitoring and automation."
+            "Connected sensors and systems for smart buildings, asset tracking, energy monitoring and industrial automation."
         },
         {
           icon: ShieldCheck,
           title: "Electric Fence Systems",
           description:
-            "Perimeter security systems designed to monitor boundaries, detect intrusion and trigger alerts."
+            "Perimeter security solutions designed to monitor boundaries, detect intrusion and trigger alerts when security events occur."
         },
         {
           icon: Lock,
           title: "Intruder Alarm Systems",
           description:
-            "Alarm and monitoring solutions for homes, offices, warehouses and industrial facilities."
+            "Alarm and monitoring solutions that help detect unauthorised entry at homes, offices, warehouses and industrial facilities."
         },
         {
           icon: ScanLine,
-          title: "X-ray Walk-through and Baggage Scanning Systems",
+          title: "X-ray Walk-through and Baggage Scanning",
           description:
-            "Screening systems for bags and packages at controlled entrances and facilities."
+            "Security screening solutions for personnel, bags and packages at controlled entrances, offices, ports, schools and other facilities."
         }
       ]
     },
     {
       number: "03",
-      title: "Hardware, Devices and Computing",
+      title: "Hardware, Devices and End-User Computing",
       description:
-        "We supply and support the computing equipment and digital tools organisations need for productive daily operations.",
+        "We source, supply and support computing equipment and workplace technology that organisations depend on for productive daily operations.",
       icon: Monitor,
       services: [
         {
           icon: Monitor,
-          title: "Computers, Mobile Devices and Office Automation Equipment",
+          title: "Computers and Mobile Devices",
           description:
-            "Supply of laptops, desktops, tablets and workstations from recognised technology brands."
+            "Supply of laptops, desktops, tablets and workstations from recognised technology manufacturers and suppliers."
         },
         {
           icon: Printer,
           title: "Printing and Imaging",
           description:
-            "Printers, scanners, multifunction devices and managed printing solutions."
+            "Printers, scanners, multifunction devices and managed print services for business and institutional environments."
         },
         {
           icon: HardDrive,
           title: "Peripherals and Accessories",
           description:
-            "Monitors, UPS units, networking devices, storage media and essential computing accessories."
+            "Monitors, UPS units, networking devices, storage media and other essential computing accessories."
         },
         {
           icon: Headphones,
           title: "Audio-Visual and Conferencing",
           description:
-            "Meeting room systems, projectors, interactive displays and video conferencing equipment."
+            "Meeting room systems, projectors, interactive displays and video conferencing equipment for effective collaboration."
         },
         {
           icon: CheckCircle2,
           title: "Hardware Maintenance and Lifecycle Management",
           description:
-            "Warranty support, repairs, asset tagging, refresh planning and responsible equipment lifecycle management."
+            "Warranty support, repairs, asset tagging, equipment refresh planning and responsible end-of-life equipment management."
         }
       ]
     },
@@ -234,32 +233,32 @@ function EliosTechnologies() {
       number: "04",
       title: "Cloud and Managed Services",
       description:
-        "We help organisations adopt cloud technologies and maintain dependable IT operations through ongoing technical support.",
+        "We help organisations adopt cloud technologies, manage their IT environments and maintain dependable systems through ongoing technical support.",
       icon: Cloud,
       services: [
         {
           icon: Cloud,
           title: "Cloud Migration and Consulting",
           description:
-            "Assessment, planning and migration of applications, data and workloads to public, private or hybrid cloud environments."
+            "Assessment, planning and migration of applications, data and workloads to public, private or hybrid cloud environments, with cost optimisation considerations."
         },
         {
           icon: FileText,
           title: "Email and Collaboration Platforms",
           description:
-            "Deployment and administration of business email and collaboration platforms, including migration and user support."
+            "Deployment and administration of Microsoft 365, Google Workspace and similar platforms, including migration, security policies and user training."
         },
         {
           icon: LifeBuoy,
           title: "Managed IT Services",
           description:
-            "Proactive monitoring, helpdesk support, patch management, asset management and regular reporting."
+            "Proactive monitoring, helpdesk support, patch management, asset management and regular reporting under agreed service arrangements."
         },
         {
           icon: Database,
           title: "Backup and Disaster Recovery",
           description:
-            "Automated backup, replication and recovery planning to protect critical data and reduce downtime."
+            "Automated backup, data replication and tested recovery plans that protect critical information and help minimise downtime."
         }
       ]
     },
@@ -267,38 +266,38 @@ function EliosTechnologies() {
       number: "05",
       title: "Cybersecurity and Risk Management",
       description:
-        "We support organisations in protecting their information, infrastructure and reputation against evolving digital threats.",
+        "We help organisations strengthen the protection of their information, systems and reputation through practical cybersecurity and ICT risk management solutions.",
       icon: Lock,
       services: [
         {
           icon: ShieldCheck,
           title: "Network Security",
           description:
-            "Firewalls, intrusion detection and prevention, web and email filtering, and secure remote access."
+            "Next-generation firewalls, intrusion detection and prevention, web and email filtering, and secure remote access solutions."
         },
         {
           icon: Monitor,
           title: "Endpoint Protection",
           description:
-            "Anti-malware, endpoint detection and response, device encryption and mobile device management."
+            "Anti-malware, endpoint detection and response (EDR), device encryption and mobile device management solutions."
         },
         {
           icon: SearchCheck,
           title: "Security Assessments and Penetration Testing",
           description:
-            "Vulnerability scanning, authorised penetration testing and detailed remediation reports."
+            "Vulnerability scanning, authorised security testing and detailed remediation reports to help identify and address weaknesses."
         },
         {
           icon: ClipboardCheck,
           title: "ICT Governance, Risk and Compliance (GRC)",
           description:
-            "Policy development, risk registers, audit support and alignment with recognised ICT security frameworks."
+            "ICT policy development, risk registers and audit support, with reference to frameworks such as ISO 27001, COBIT and NIST, and applicable local data protection requirements."
         },
         {
           icon: GraduationCap,
           title: "Security Awareness Training",
           description:
-            "Staff training and phishing awareness activities that help reduce human-factor security risks."
+            "Staff awareness programmes and phishing simulations designed to reduce human-factor security risks."
         }
       ]
     },
@@ -306,38 +305,38 @@ function EliosTechnologies() {
       number: "06",
       title: "Enterprise Software and Business Systems",
       description:
-        "We implement, develop and integrate business systems that streamline workflows and support better organisational decisions.",
+        "We develop, implement and integrate digital business systems that streamline organisational workflows, improve information management and support better decisions.",
       icon: Workflow,
       services: [
         {
           icon: Workflow,
           title: "ERP Implementation and Support",
           description:
-            "System selection, configuration, customisation, data migration, training and support for business operations."
+            "System selection, configuration, customisation, data migration, user training and support for finance, procurement, inventory, HR and operations."
         },
         {
           icon: Database,
           title: "Customer Relationship Management (CRM)",
           description:
-            "CRM solutions that centralise customer information, track sales pipelines and improve service delivery."
+            "CRM solutions that centralise customer information, track sales pipelines and support improved customer service delivery."
         },
         {
           icon: Code,
           title: "Custom Software and Web Application Development",
           description:
-            "Tailor-made web, desktop and mobile applications designed around organisational workflows."
+            "Tailor-made web, desktop and mobile applications designed around each organisation's operational workflows."
         },
         {
           icon: Plug,
           title: "Systems Integration and APIs",
           description:
-            "Connecting ERP, accounting, e-commerce, payment and third-party platforms to improve information flow."
+            "Integration of ERP, accounting, e-commerce, payment and third-party platforms to reduce manual data entry and improve information flow."
         },
         {
           icon: FileText,
           title: "Workflow Automation and Document Management",
           description:
-            "Digital approvals, e-signatures and document management to reduce paperwork and improve efficiency."
+            "Digital approvals, e-signatures and records management solutions that reduce paperwork and support faster decision-making."
         }
       ]
     }
@@ -348,35 +347,35 @@ function EliosTechnologies() {
       number: "01",
       title: "Discover",
       description:
-        "We study your operations, challenges and business goals.",
+        "We study your operations, challenges and objectives to understand the technology requirements of your organisation.",
       icon: Lightbulb
     },
     {
       number: "02",
       title: "Design",
       description:
-        "We propose a practical solution with clear scope, timelines and costs.",
+        "We propose a right-sized solution with a clear scope, implementation plan, timelines and costs.",
       icon: PenTool
     },
     {
       number: "03",
       title: "Deploy",
       description:
-        "We implement the agreed solution while minimising disruption.",
+        "Our technical team implements the agreed solution while working to minimise disruption to daily operations.",
       icon: Rocket
     },
     {
       number: "04",
       title: "Support",
       description:
-        "We provide training, documentation and ongoing technical support.",
+        "We provide user training, technical documentation and ongoing support under agreed service arrangements.",
       icon: LifeBuoy
     },
     {
       number: "05",
       title: "Improve",
       description:
-        "We review performance and recommend meaningful improvements.",
+        "We review solution performance and recommend enhancements that respond to changing organisational needs.",
       icon: TrendingUp
     }
   ];
@@ -387,50 +386,48 @@ function EliosTechnologies() {
       category: "NETWORK INFRASTRUCTURE",
       title: "Enterprise Networking",
       description:
-        "Reliable connectivity and structured network solutions."
+        "Structured cabling, wireless networks and connectivity solutions."
     },
     {
       image: serverRoomImage,
       category: "DATA CENTRE SOLUTIONS",
       title: "Server Room Infrastructure",
       description:
-        "Modern server, storage and data centre environments."
+        "Server, storage, power and data centre environments."
     },
     {
       image: cybersecurityImage,
       category: "CYBERSECURITY",
       title: "Digital Security",
       description:
-        "Protecting business systems, networks and information."
+        "Security solutions for business systems, networks and information."
     },
     {
       image: cctvImage,
       category: "SECURITY SYSTEMS",
-      title: "CCTV & Surveillance",
+      title: "CCTV and Surveillance",
       description:
-        "Intelligent monitoring and integrated security solutions."
+        "Monitoring, video surveillance and integrated security systems."
     },
     {
       image: fibreOpticImage,
       category: "FIBRE OPTIC TECHNOLOGY",
       title: "Fibre Connectivity",
       description:
-        "High-speed fibre optic connectivity and installations."
+        "Fibre-optic infrastructure and high-speed connectivity."
     },
     {
       image: softwareImage,
       category: "SOFTWARE DEVELOPMENT",
       title: "Digital Applications",
       description:
-        "Custom software and digital solutions for businesses."
+        "Custom software and business applications built around workflows."
     }
   ];
 
   const showNextImage = () => {
     setSelectedImage((current) =>
-      current === null
-        ? 0
-        : (current + 1) % technologyGallery.length
+      current === null ? 0 : (current + 1) % technologyGallery.length
     );
   };
 
@@ -438,12 +435,10 @@ function EliosTechnologies() {
     setSelectedImage((current) =>
       current === null
         ? 0
-        : (current - 1 + technologyGallery.length) %
-          technologyGallery.length
+        : (current - 1 + technologyGallery.length) % technologyGallery.length
     );
   };
 
-  // Keyboard controls and background scroll lock
   useEffect(() => {
     if (selectedImage === null) return;
 
@@ -451,17 +446,9 @@ function EliosTechnologies() {
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        setSelectedImage(null);
-      }
-
-      if (event.key === "ArrowRight") {
-        showNextImage();
-      }
-
-      if (event.key === "ArrowLeft") {
-        showPreviousImage();
-      }
+      if (event.key === "Escape") setSelectedImage(null);
+      if (event.key === "ArrowRight") showNextImage();
+      if (event.key === "ArrowLeft") showPreviousImage();
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -477,8 +464,7 @@ function EliosTechnologies() {
       <Navbar />
 
       <main className="technology-page">
-
-        {/* HERO SECTION - UNCHANGED */}
+        {/* HERO */}
         <section className="technology-hero">
           <div className="technology-hero-overlay"></div>
 
@@ -495,6 +481,10 @@ function EliosTechnologies() {
               ELIOS TECHNOLOGIES
             </span>
 
+            <span className="technology-hero-positioning">
+              SMART DIGITAL SOLUTIONS
+            </span>
+
             <h1>
               Technology That
               <br />
@@ -502,24 +492,19 @@ function EliosTechnologies() {
             </h1>
 
             <p>
-              Smart technology solutions, reliable ICT infrastructure
-              and digital innovation designed to help organisations
-              operate securely, efficiently and confidently.
+              We design, deliver and support smart digital solutions,
+              reliable ICT infrastructure and secure business systems
+              that help organisations operate efficiently, protect
+              information and achieve sustainable growth.
             </p>
 
             <div className="technology-hero-actions">
-              <a
-                href="#technology-services"
-                className="technology-primary-btn"
-              >
+              <a href="#technology-services" className="technology-primary-btn">
                 Explore Our Solutions
                 <ArrowUpRight size={18} />
               </a>
 
-              <a
-                href="#technology-contact"
-                className="technology-secondary-btn"
-              >
+              <a href="#technology-contact" className="technology-secondary-btn">
                 Talk to Our Team
                 <ArrowRight size={18} />
               </a>
@@ -528,7 +513,11 @@ function EliosTechnologies() {
             <div className="technology-hero-tags">
               <span>ICT Infrastructure</span>
               <span>Cybersecurity</span>
-              <span>Digital Solutions</span>
+              <span>Enterprise Systems</span>
+            </div>
+
+            <div className="technology-hero-trust">
+              Trusted partner, Built for the future.
             </div>
           </div>
 
@@ -546,41 +535,67 @@ function EliosTechnologies() {
         {/* INTRODUCTION */}
         <section className="technology-intro section-padding">
           <div className="technology-container technology-intro-grid">
-
             <div className="technology-section-heading">
               <span className="technology-label">
-                ABOUT ELIOS TECHNOLOGY
+                ABOUT ELIOS TECHNOLOGIES
               </span>
 
               <h2>
-                Building the technology foundation for
-                <span> a smarter future.</span>
+                Smart digital solutions for
+                <span> a connected future.</span>
               </h2>
+
+              <p className="technology-intro-highlight">
+                ELIOS Technologies: Smart digital solutions.
+              </p>
             </div>
 
             <div className="technology-intro-text">
               <p>
-                Elios Technologies designs, delivers and supports
+                ELIOS Technologies designs, delivers and supports
                 technology solutions for businesses, government
-                institutions, profit and non-profit organisations.
+                institutions, profit and non-profit organisations
+                and other institutions.
               </p>
 
               <p>
                 We combine technical expertise with a practical
-                understanding of organisational operations, helping
-                technology investments translate into improved
-                efficiency, security and growth.
+                understanding of organisational operations. Our
+                solutions cover ICT infrastructure, security systems,
+                computing equipment, cloud services, cybersecurity
+                and enterprise software.
               </p>
 
-              <a
-                href="#technology-services"
-                className="technology-text-link"
-              >
+              <p>
+                As part of ELIOS GROUP LIMITED, our role is to help
+                clients use technology to improve efficiency,
+                strengthen security, support transparency and enable
+                sustainable growth.
+              </p>
+
+              <a href="#technology-services" className="technology-text-link">
                 Discover our capabilities
                 <ArrowRight size={17} />
               </a>
             </div>
+          </div>
+        </section>
 
+        {/* WHO WE SERVE */}
+        <section className="technology-audience">
+          <div className="technology-container technology-audience-inner">
+            <div>
+              <span className="technology-label">WHO WE SERVE</span>
+              <h2>Technology for organisations that move Tanzania forward.</h2>
+            </div>
+
+            <p>
+              We support the technology needs of private businesses,
+              government institutions, industries, profit and
+              non-profit organisations and other institutional clients.
+              Our solutions are shaped around each client's operations,
+              requirements and objectives.
+            </p>
           </div>
         </section>
 
@@ -590,13 +605,9 @@ function EliosTechnologies() {
           id="technology-services"
         >
           <div className="technology-container">
-
             <div className="technology-services-heading">
               <div>
-                <span className="technology-label">
-                  WHAT WE DO
-                </span>
-
+                <span className="technology-label">WHAT WE DO</span>
                 <h2>
                   Our Technology
                   <span> Solutions</span>
@@ -604,14 +615,14 @@ function EliosTechnologies() {
               </div>
 
               <p>
-                From infrastructure to enterprise applications,
-                we provide integrated technology services that
-                support modern organisations.
+                From the infrastructure that connects an organisation
+                to the software that manages its operations, ELIOS
+                Technologies brings complementary ICT capabilities
+                together under one service portfolio.
               </p>
             </div>
 
             <div className="technology-service-groups">
-
               {serviceGroups.map((group) => {
                 const GroupIcon = group.icon;
 
@@ -621,7 +632,6 @@ function EliosTechnologies() {
                     key={group.number}
                   >
                     <div className="technology-group-heading">
-
                       <div className="technology-group-number">
                         {group.number}
                       </div>
@@ -634,35 +644,30 @@ function EliosTechnologies() {
                         <h3>{group.title}</h3>
                         <p>{group.description}</p>
                       </div>
-
                     </div>
 
                     <div className="technology-service-grid">
-
                       {group.services.map((service, index) => {
                         const ServiceIcon = service.icon;
 
                         return (
                           <div
                             className="technology-service-card technology-card-animate"
-                            key={index}
+                            key={`${group.number}-${index}`}
                           >
                             <div className="technology-service-icon">
                               <ServiceIcon size={21} />
                             </div>
 
                             <h4>{service.title}</h4>
-
                             <p>{service.description}</p>
                           </div>
                         );
                       })}
-
                     </div>
                   </article>
                 );
               })}
-
             </div>
           </div>
         </section>
@@ -670,11 +675,10 @@ function EliosTechnologies() {
         {/* TECHNOLOGY GALLERY */}
         <section className="technology-gallery section-padding">
           <div className="technology-container">
-
             <div className="technology-gallery-heading">
               <div>
                 <span className="technology-label">
-                  OUR TECHNOLOGY IN ACTION
+                  TECHNOLOGY AREAS
                 </span>
 
                 <h2>
@@ -684,13 +688,13 @@ function EliosTechnologies() {
               </div>
 
               <p>
-                Explore the technologies, infrastructure and digital
-                solutions that support modern business operations.
+                A visual overview of technology areas covered by our
+                service portfolio, from network infrastructure and
+                security systems to software and digital applications.
               </p>
             </div>
 
             <div className="technology-gallery-grid">
-
               {technologyGallery.map((item, index) => (
                 <button
                   type="button"
@@ -699,17 +703,11 @@ function EliosTechnologies() {
                   onClick={() => setSelectedImage(index)}
                   aria-label={`View ${item.title}`}
                 >
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    loading="lazy"
-                  />
+                  <img src={item.image} alt={item.title} loading="lazy" />
 
                   <div className="technology-gallery-overlay">
                     <span>{item.category}</span>
-
                     <h3>{item.title}</h3>
-
                     <p>{item.description}</p>
 
                     <div className="technology-gallery-arrow">
@@ -718,7 +716,6 @@ function EliosTechnologies() {
                   </div>
                 </button>
               ))}
-
             </div>
           </div>
         </section>
@@ -763,18 +760,9 @@ function EliosTechnologies() {
               />
 
               <div className="technology-lightbox-caption">
-                <span>
-                  {technologyGallery[selectedImage].category}
-                </span>
-
-                <h3>
-                  {technologyGallery[selectedImage].title}
-                </h3>
-
-                <p>
-                  {technologyGallery[selectedImage].description}
-                </p>
-
+                <span>{technologyGallery[selectedImage].category}</span>
+                <h3>{technologyGallery[selectedImage].title}</h3>
+                <p>{technologyGallery[selectedImage].description}</p>
                 <small>
                   {selectedImage + 1} / {technologyGallery.length}
                 </small>
@@ -798,11 +786,8 @@ function EliosTechnologies() {
         {/* OUR APPROACH */}
         <section className="technology-approach section-padding">
           <div className="technology-container">
-
             <div className="technology-approach-heading">
-              <span className="technology-label">
-                HOW WE WORK
-              </span>
+              <span className="technology-label">HOW WE WORK</span>
 
               <h2>
                 Our Approach to
@@ -810,13 +795,14 @@ function EliosTechnologies() {
               </h2>
 
               <p>
-                We follow a practical process that puts your
-                organisation's needs at the centre of every solution.
+                We follow a structured, client-focused process to
+                ensure that every proposed solution responds to
+                operational needs, agreed requirements and expected
+                outcomes.
               </p>
             </div>
 
             <div className="technology-approach-grid">
-
               {approach.map((item) => {
                 const Icon = item.icon;
 
@@ -831,12 +817,10 @@ function EliosTechnologies() {
                     </div>
 
                     <h3>{item.title}</h3>
-
                     <p>{item.description}</p>
                   </div>
                 );
               })}
-
             </div>
           </div>
         </section>
@@ -844,84 +828,113 @@ function EliosTechnologies() {
         {/* BENEFITS */}
         <section className="technology-benefits section-padding">
           <div className="technology-container technology-benefits-inner">
-
             <div>
-              <span className="technology-label">
-                THE VALUE WE DELIVER
-              </span>
+              <span className="technology-label">THE VALUE WE AIM TO DELIVER</span>
 
               <h2>
                 Technology investments
                 <span> that work for you.</span>
               </h2>
+
+              <p className="technology-benefits-description">
+                Our focus is on practical technology solutions that
+                support better organisational performance and
+                dependable service delivery.
+              </p>
             </div>
 
             <div className="technology-benefits-list">
               <div>
                 <CheckCircle2 size={20} />
-                More efficient operations
+                More efficient organisational operations
               </div>
 
               <div>
                 <CheckCircle2 size={20} />
-                Better access to business information
+                Better access to accurate business information
               </div>
 
               <div>
                 <CheckCircle2 size={20} />
-                Stronger security and resilience
+                Stronger information security and resilience
               </div>
 
               <div>
                 <CheckCircle2 size={20} />
-                Improved service delivery
+                Improved service delivery and transparency
+              </div>
+
+              <div>
+                <CheckCircle2 size={20} />
+                Connected systems and streamlined workflows
+              </div>
+
+              <div>
+                <CheckCircle2 size={20} />
+                Technology solutions aligned with business needs
               </div>
             </div>
+          </div>
+        </section>
 
+        {/* GROUP IDENTITY */}
+        <section className="technology-group-identity">
+          <div className="technology-container technology-group-identity-inner">
+            <span>PART OF ELIOS GROUP LIMITED</span>
+
+            <h2>
+              Trusted partner,
+              <strong> Built for the future.</strong>
+            </h2>
+
+            <p>
+              ELIOS Technologies is one of four complementary business
+              portfolios of ELIOS GROUP LIMITED, bringing smart digital
+              solutions together with the Group's wider commitment to
+              technology, energy, trade and housing.
+            </p>
+
+            <Link to="/" className="technology-group-link">
+              Explore ELIOS Group
+              <ArrowUpRight size={18} />
+            </Link>
           </div>
         </section>
 
         {/* CONTACT CTA */}
         <section className="technology-cta">
           <div className="technology-container technology-cta-inner">
-
             <div>
               <span>LET'S BUILD SOMETHING BETTER</span>
 
               <h2>
-                Ready to transform
+                Ready to move forward
                 <br />
-                your technology?
+                with smarter technology?
               </h2>
 
               <p>
-                Speak to Elios Technologies about your ICT
-                infrastructure, security and digital solutions.
+                Discuss your ICT infrastructure, cybersecurity,
+                business systems or digital transformation requirements
+                with ELIOS Technologies.
               </p>
             </div>
 
-            <a
-              href="#technology-contact"
-              className="technology-cta-btn"
-            >
+            <a href="#technology-contact" className="technology-cta-btn">
               Get in Touch
               <ArrowUpRight size={19} />
             </a>
-
           </div>
         </section>
 
-        {/* TECHNOLOGY CONTACT FORM */}
+        {/* TECHNOLOGY CONTACT */}
         <section
           className="technology-contact"
           id="technology-contact"
         >
           <div className="technology-container">
-
             <div className="technology-contact-heading">
-              <span className="technology-label">
-                GET IN TOUCH
-              </span>
+              <span className="technology-label">GET IN TOUCH</span>
 
               <h2>
                 Let's Discuss Your
@@ -930,16 +943,15 @@ function EliosTechnologies() {
 
               <p>
                 Have a technology project, need technical support or
-                looking for a reliable ICT partner? Send us your inquiry.
-                Our team would be glad to hear from you.
+                looking for an ICT solutions partner? Share your
+                requirements with us. Our team will be glad to receive
+                your inquiry.
               </p>
             </div>
 
             <div className="technology-contact-layout">
-
-              {/* LEFT CONTACT INFORMATION */}
+              {/* CONTACT INFORMATION */}
               <div className="technology-contact-info">
-
                 <span className="technology-contact-tag">
                   ELIOS TECHNOLOGIES
                 </span>
@@ -950,14 +962,13 @@ function EliosTechnologies() {
                 </h3>
 
                 <p className="technology-contact-description">
-                  Whether you are planning a new ICT infrastructure,
-                  strengthening your cybersecurity, implementing
-                  business systems or looking for ongoing IT support,
-                  we are ready to help.
+                  From network infrastructure and cybersecurity to
+                  enterprise software and managed IT services, we
+                  welcome inquiries from businesses, institutions
+                  and organisations seeking practical digital solutions.
                 </p>
 
                 <div className="technology-contact-services">
-
                   <div>
                     <span className="technology-contact-icon">
                       <Network size={21} />
@@ -983,21 +994,18 @@ function EliosTechnologies() {
                     <span className="technology-contact-icon">
                       <Server size={21} />
                     </span>
-                    <span>IT Support & Managed Services</span>
+                    <span>Cloud & Managed IT Services</span>
                   </div>
-
                 </div>
 
-                {/* CONTACT DETAILS */}
                 <div className="technology-contact-details">
-
                   <div className="technology-contact-detail">
                     <span className="technology-contact-email-icon">
                       <Mail size={20} />
                     </span>
 
                     <div>
-                      <small>EMAIL ADDRESS</small>
+                      <small>OFFICIAL EMAIL</small>
                       <a href="mailto:technology@eliosgroups.com">
                         technology@eliosgroups.com
                       </a>
@@ -1010,8 +1018,8 @@ function EliosTechnologies() {
                     </span>
 
                     <div>
-                      <small>PHONE NUMBER</small>
-                      <span>+255 669 088 271</span>
+                      <small>TECHNOLOGY DIVISION PHONE</small>
+                      <a href="tel:+255669088271">+255 669 088 271</a>
                     </div>
                   </div>
 
@@ -1021,8 +1029,8 @@ function EliosTechnologies() {
                     </span>
 
                     <div>
-                      <small>P.O. BOX</small>
-                      <span>P.O. Box 35777</span>
+                      <small>POSTAL ADDRESS</small>
+                      <span>P.O. Box 35777, Dar es Salaam</span>
                     </div>
                   </div>
 
@@ -1032,38 +1040,60 @@ function EliosTechnologies() {
                     </span>
 
                     <div>
-                      <small>OUR LOCATION</small>
-                      <span>Dar es Salaam, Ubungo - UCLAS</span>
+                      <small>OFFICE ADDRESS</small>
+                      <span>Ubungo - UCLAS, Dar es Salaam</span>
                     </div>
                   </div>
 
-                </div>
+                  <div className="technology-contact-detail">
+                    <span className="technology-contact-email-icon">
+                      <Globe2 size={20} />
+                    </span>
 
+                    <div>
+                      <small>OPERATING LOCATIONS</small>
+                      <span>Dar es Salaam & Morogoro</span>
+                    </div>
+                  </div>
+
+                  <div className="technology-contact-detail">
+                    <span className="technology-contact-email-icon">
+                      <Building2 size={20} />
+                    </span>
+
+                    <div>
+                      <small>GROUP WEBSITE</small>
+                      <a
+                        href="https://www.eliosgroups.com"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        www.eliosgroups.com
+                      </a>
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              {/* RIGHT CONTACT FORM */}
+              {/* CONTACT FORM */}
               <div className="technology-contact-form-wrapper">
-
                 <div className="technology-form-heading">
                   <span>TECHNOLOGY INQUIRY</span>
-
                   <h3>Tell us about your project.</h3>
 
                   <p>
-                    Complete the form below and let us know how
-                    we can assist you.
+                    Complete the form below and provide details about
+                    the service or solution you are looking for.
                   </p>
                 </div>
 
                 <form
                   className="technology-contact-form"
-                  action="mailto:info@eliosgroups.com"
+                  action="mailto:technology@eliosgroups.com"
                   method="post"
                   encType="text/plain"
                 >
-
                   <div className="technology-form-row">
-
                     <div className="technology-form-group">
                       <label htmlFor="technology-name">
                         Full Name <span>*</span>
@@ -1090,11 +1120,9 @@ function EliosTechnologies() {
                         placeholder="Your company name"
                       />
                     </div>
-
                   </div>
 
                   <div className="technology-form-row">
-
                     <div className="technology-form-group">
                       <label htmlFor="technology-email">
                         Email Address <span>*</span>
@@ -1122,7 +1150,6 @@ function EliosTechnologies() {
                         required
                       />
                     </div>
-
                   </div>
 
                   <div className="technology-form-group">
@@ -1140,21 +1167,18 @@ function EliosTechnologies() {
                         Select a technology service
                       </option>
 
-                      <option>Network & Infrastructure Solutions</option>
-                      <option>Security & Surveillance Systems</option>
-                      <option>Hardware & Computing Equipment</option>
-                      <option>Cloud & Managed IT Services</option>
-                      <option>Cybersecurity & Risk Management</option>
-                      <option>Enterprise Software Development</option>
-                      <option>IT Support & Maintenance</option>
+                      <option>Network and Infrastructure Solutions</option>
+                      <option>Security, Surveillance and Smart Systems</option>
+                      <option>Hardware, Devices and End-User Computing</option>
+                      <option>Cloud and Managed Services</option>
+                      <option>Cybersecurity and Risk Management</option>
+                      <option>Enterprise Software and Business Systems</option>
                       <option>Other Technology Services</option>
                     </select>
                   </div>
 
                   <div className="technology-form-group">
-                    <label htmlFor="technology-subject">
-                      Subject
-                    </label>
+                    <label htmlFor="technology-subject">Subject</label>
 
                     <input
                       type="text"
@@ -1173,7 +1197,7 @@ function EliosTechnologies() {
                       id="technology-message"
                       name="Project Details"
                       rows="5"
-                      placeholder="Tell us more about your project, requirements or technical needs..."
+                      placeholder="Tell us about your project, requirements or technical needs..."
                       required
                     ></textarea>
                   </div>
@@ -1188,18 +1212,14 @@ function EliosTechnologies() {
 
                   <p className="technology-form-note">
                     By submitting this inquiry, you agree to be
-                    contacted by the Elios Technologies team
-                    regarding your request.
+                    contacted by ELIOS Technologies regarding your
+                    request.
                   </p>
-
                 </form>
-
               </div>
-
             </div>
           </div>
         </section>
-
       </main>
 
       <Footer />

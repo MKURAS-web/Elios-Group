@@ -30,7 +30,7 @@ import tradeImage from "../assets/images/building1.jpg";
 import energiesImage from "../assets/images/building2.jpg";
 import realEstateImage from "../assets/images/building3.jpg";
 
-import arnoldImage from "../assets/images/anord.jpg";
+import arnoldImage from "../assets/images/Anord.jpg";
 import paulinaImage from "../assets/images/paulina.jpg";
 
 import "./About.css";
