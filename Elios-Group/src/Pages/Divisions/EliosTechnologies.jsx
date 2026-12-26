@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 
 import {
@@ -703,17 +702,26 @@ function EliosTechnologies() {
                   onClick={() => setSelectedImage(index)}
                   aria-label={`View ${item.title}`}
                 >
-                  <img src={item.image} alt={item.title} loading="lazy" />
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                  />
 
-                  <div className="technology-gallery-overlay">
-                    <span>{item.category}</span>
-                    <h3>{item.title}</h3>
-                    <p>{item.description}</p>
+                  {/* Dark image overlay */}
+                  <span className="technology-gallery-overlay"></span>
 
-                    <div className="technology-gallery-arrow">
-                      <ArrowUpRight size={22} />
-                    </div>
-                  </div>
+                  {/* Caption - same structure as Elios Energies */}
+                  <span className="technology-gallery-caption">
+                    <small>{item.category}</small>
+
+                    <strong>{item.title}</strong>
+
+                    <span className="technology-gallery-view">
+                      View image
+                      <ArrowUpRight size={16} />
+                    </span>
+                  </span>
                 </button>
               ))}
             </div>
@@ -829,7 +837,9 @@ function EliosTechnologies() {
         <section className="technology-benefits section-padding">
           <div className="technology-container technology-benefits-inner">
             <div>
-              <span className="technology-label">THE VALUE WE AIM TO DELIVER</span>
+              <span className="technology-label">
+                THE VALUE WE AIM TO DELIVER
+              </span>
 
               <h2>
                 Technology investments
@@ -950,7 +960,6 @@ function EliosTechnologies() {
             </div>
 
             <div className="technology-contact-layout">
-              {/* CONTACT INFORMATION */}
               <div className="technology-contact-info">
                 <span className="technology-contact-tag">
                   ELIOS TECHNOLOGIES
@@ -1056,22 +1065,7 @@ function EliosTechnologies() {
                     </div>
                   </div>
 
-                  <div className="technology-contact-detail">
-                    <span className="technology-contact-email-icon">
-                      <Building2 size={20} />
-                    </span>
-
-                    <div>
-                      <small>GROUP WEBSITE</small>
-                      <a
-                        href="https://www.eliosgroups.com"
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        www.eliosgroups.com
-                      </a>
-                    </div>
-                  </div>
+              
                 </div>
               </div>
 

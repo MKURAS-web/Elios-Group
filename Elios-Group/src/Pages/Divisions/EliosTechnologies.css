@@ -45,9 +45,7 @@
   padding-bottom: 110px;
 }
 
-/* =========================================
-   SHARED LABELS
-========================================= */
+/* SHARED LABELS */
 
 .technology-label {
   display: inline-block;
@@ -58,9 +56,7 @@
   text-transform: uppercase;
 }
 
-/* =========================================
-   HERO
-========================================= */
+/* HERO */
 
 .technology-hero {
   min-height: 730px;
@@ -71,7 +67,6 @@
   overflow: hidden;
   isolation: isolate;
   color: #fff;
-
   background:
     linear-gradient(
       90deg,
@@ -325,9 +320,7 @@
   );
 }
 
-/* =========================================
-   INTRODUCTION
-========================================= */
+/* INTRODUCTION */
 
 .technology-intro {
   position: relative;
@@ -423,9 +416,7 @@
   transform: translateY(-3px);
 }
 
-/* =========================================
-   WHO WE SERVE
-========================================= */
+/* WHO WE SERVE */
 
 .technology-audience {
   position: relative;
@@ -485,17 +476,15 @@
   line-height: 1.95;
 }
 
-/* =========================================
-   SERVICES
-========================================= */
+/* SERVICES */
 
 .technology-services {
   padding: 110px 0 120px;
   background:
     linear-gradient(
       110deg,
-      rgba(7,24,45,.93),
-      rgba(9,38,68,.89)
+      rgba(7,24,45,.73),
+      rgba(9,38,68,.79)
     ),
     url("../../assets/images/building1.jpg") center/cover fixed;
 }
@@ -545,6 +534,7 @@
 
 .technology-service-group:hover {
   box-shadow: 0 18px 48px rgba(0,0,0,.17);
+  transform: translateY(-3px);
 }
 
 .technology-group-heading {
@@ -670,7 +660,7 @@
 
 /* =========================================
    TECHNOLOGY GALLERY
-   3 EQUAL IMAGES PER ROW
+   ELIOS ENERGIES STYLE
 ========================================= */
 
 .technology-gallery {
@@ -702,35 +692,38 @@
   line-height: 1.9;
 }
 
-/* Main gallery grid */
+/* =========================================
+   TECHNOLOGY GALLERY
+   BOTTOM WHITE IMAGE CAPTIONS
+========================================= */
 
 .technology-gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: 280px;
-  gap: 24px;
+  grid-auto-rows: 285px;
+  gap: 18px;
   width: 100%;
   align-items: stretch;
 }
-
-/* All images have exactly the same size */
 
 .technology-gallery-item {
   position: relative;
   display: block;
   width: 100%;
-  height: 280px;
+  height: 100%;
   min-width: 0;
-  min-height: 280px;
+  min-height: 285px;
+  padding: 0;
   overflow: hidden;
-  border-radius: 12px;
+  border: 0;
+  border-radius: 7px;
   background: #071B35;
+  text-align: left;
   cursor: pointer;
+  isolation: isolate;
   box-shadow: 0 8px 25px rgba(7,27,53,.12);
   transition: transform .35s ease, box-shadow .35s ease;
 }
-
-/* Remove previous special sizing */
 
 .gallery-item-1,
 .gallery-item-2,
@@ -748,55 +741,134 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transition: transform .6s ease;
+  transition: transform .65s cubic-bezier(.2,.7,.2,1);
 }
 
 .technology-gallery-item:hover {
-  transform: translateY(-6px);
+  transform: translateY(-5px);
   box-shadow: 0 16px 35px rgba(7,27,53,.20);
 }
 
 .technology-gallery-item:hover img {
-  transform: scale(1.08);
+  transform: scale(1.075);
 }
+
+/* DARK IMAGE OVERLAY */
 
 .technology-gallery-overlay {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 22px;
+  z-index: 1;
+  display: block;
   background: linear-gradient(
-    to top,
-    rgba(4,18,38,.93) 0%,
-    rgba(4,18,38,.45) 48%,
-    rgba(4,18,38,.02) 100%
+    180deg,
+    rgba(7,23,42,.02) 15%,
+    rgba(7,23,42,.18) 45%,
+    rgba(7,23,42,.90) 100%
   );
-  color: #fff;
-  opacity: 1;
-  transition: background .35s ease;
+  transition: background .3s ease;
 }
 
 .technology-gallery-item:hover .technology-gallery-overlay {
   background: linear-gradient(
-    to top,
-    rgba(4,18,38,.97) 0%,
-    rgba(4,18,38,.55) 55%,
-    rgba(4,18,38,.10) 100%
+    180deg,
+    rgba(7,23,42,.08),
+    rgba(7,23,42,.90)
   );
 }
+
+/* CAPTIONS AT THE BOTTOM */
+
+.technology-gallery-caption {
+  position: absolute;
+  z-index: 2;
+  left: 23px;
+  right: 20px;
+  bottom: 21px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 8px;
+
+  color: #fff;
+  text-align: left;
+}
+
+/* CATEGORY */
+
+.technology-gallery-caption small {
+  display: block;
+  color: #ffd16a;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.8px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* IMAGE TITLE */
+
+.technology-gallery-caption h3,
+.technology-gallery-caption h4,
+.technology-gallery-caption strong {
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  color: #fff !important;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* DESCRIPTION */
+
+.technology-gallery-caption p {
+  max-width: 100%;
+  margin: 0;
+  color: rgba(255,255,255,.88) !important;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* VIEW IMAGE */
+
+.technology-gallery-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 3px;
+
+  color: rgba(255,255,255,.85) !important;
+  font-size: 11px;
+  font-weight: 700;
+
+  opacity: 0;
+  transform: translateY(7px);
+  transition: all .3s ease;
+}
+
+.technology-gallery-item:hover .technology-gallery-view,
+.technology-gallery-item:focus-visible .technology-gallery-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ARROW */
 
 .technology-gallery-arrow {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+
   border: 1px solid rgba(255,255,255,.65);
   border-radius: 50%;
+
   color: #fff;
   background: rgba(255,255,255,.12);
   transition: all .3s ease;
@@ -808,9 +880,75 @@
   transform: translate(3px,-3px);
 }
 
-/* =========================================
-   IMAGE LIGHTBOX
-========================================= */
+/* TABLET */
+
+@media (max-width: 900px) {
+  .technology-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    grid-auto-rows: 270px;
+    gap: 20px;
+  }
+
+  .technology-gallery-item {
+    min-height: 270px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .technology-gallery-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 285px;
+    gap: 18px;
+  }
+
+  .technology-gallery-item {
+    min-height: 285px;
+  }
+
+  .technology-gallery-caption {
+    left: 17px;
+    right: 17px;
+    bottom: 17px;
+    gap: 7px;
+  }
+
+  .technology-gallery-caption h3,
+  .technology-gallery-caption h4,
+  .technology-gallery-caption strong {
+    font-size: 17px;
+  }
+
+  .technology-gallery-caption p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .technology-gallery-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 420px) {
+  .technology-gallery-caption {
+    left: 14px;
+    right: 14px;
+    bottom: 15px;
+  }
+
+  .technology-gallery-caption h3,
+  .technology-gallery-caption h4,
+  .technology-gallery-caption strong {
+    font-size: 16px;
+  }
+
+  .technology-gallery-caption p {
+    font-size: 11px;
+  }
+}
+/* IMAGE LIGHTBOX */
 
 .technology-lightbox {
   position: fixed;
@@ -923,9 +1061,7 @@
   right: 25px;
 }
 
-/* =========================================
-   OUR APPROACH
-========================================= */
+/* OUR APPROACH */
 
 .technology-approach {
   padding: 115px 0 120px;
@@ -1002,9 +1138,7 @@
   line-height: 1.85;
 }
 
-/* =========================================
-   BENEFITS
-========================================= */
+/* BENEFITS */
 
 .technology-benefits {
   position: relative;
@@ -1012,8 +1146,8 @@
   background:
     linear-gradient(
       90deg,
-      rgba(6,15,47,.94),
-      rgba(5,25,45,.90)
+      rgba(6,15,47,.74),
+      rgba(5,25,45,.70)
     ),
     url("../../assets/images/image.jpg") center/cover no-repeat;
 }
@@ -1067,9 +1201,7 @@
   color: var(--tech-light-blue);
 }
 
-/* =========================================
-   GROUP IDENTITY
-========================================= */
+/* GROUP IDENTITY */
 
 .technology-group-identity {
   position: relative;
@@ -1112,6 +1244,7 @@
   position: relative;
   z-index: 1;
   max-width: 850px;
+  margin: 0 auto;
 }
 
 .technology-group-identity-inner > span {
@@ -1167,9 +1300,7 @@
   box-shadow: 0 8px 22px rgba(22,119,200,.12);
 }
 
-/* =========================================
-   CTA
-========================================= */
+/* CTA */
 
 .technology-cta {
   position: relative;
@@ -1248,9 +1379,7 @@
   box-shadow: 0 10px 25px rgba(69,182,232,.2);
 }
 
-/* =========================================
-   CONTACT SECTION
-========================================= */
+/* CONTACT */
 
 .technology-contact {
   position: relative;
@@ -1480,9 +1609,7 @@
   color: var(--tech-light-blue);
 }
 
-/* =========================================
-   CONTACT FORM
-========================================= */
+/* CONTACT FORM */
 
 .technology-contact-form-wrapper {
   min-width: 0;
@@ -1631,9 +1758,7 @@
   margin: -4px 0 0;
 }
 
-/* =========================================
-   MOTION
-========================================= */
+/* MOTION */
 
 .technology-hero-content {
   animation: eliosHeroIn 900ms cubic-bezier(.2,.75,.25,1) both;
@@ -1760,9 +1885,7 @@
   }
 }
 
-/* =========================================
-   RESPONSIVE
-========================================= */
+/* RESPONSIVE */
 
 @media (max-width: 1050px) {
   .technology-hero-decoration {
@@ -1787,47 +1910,35 @@
     gap: 20px;
   }
 
-  .technology-contact-info {
-    padding: 38px 28px;
-  }
-
+  .technology-contact-info,
   .technology-contact-form-wrapper {
     padding: 38px 28px;
   }
 
-  .technology-audience-inner {
-    gap: 40px;
-  }
-
+  .technology-audience-inner,
   .technology-benefits-inner {
     gap: 40px;
   }
 }
-
-/* Tablet */
 
 @media (max-width: 900px) {
   .technology-contact-layout {
     grid-template-columns: 1fr;
   }
 
-  .technology-contact-info {
-    padding: 42px;
-  }
-
+  .technology-contact-info,
   .technology-contact-form-wrapper {
     padding: 42px;
   }
 
   .technology-gallery-grid {
     grid-template-columns: repeat(2, minmax(0,1fr));
-    grid-auto-rows: 260px;
-    gap: 20px;
+    grid-auto-rows: 285px;
+    gap: 18px;
   }
 
   .technology-gallery-item {
-    height: 260px;
-    min-height: 260px;
+    min-height: 285px;
   }
 
   .technology-audience-inner {
@@ -1839,8 +1950,6 @@
     max-width: 700px;
   }
 }
-
-/* Mobile */
 
 @media (max-width: 700px) {
   .technology-container {
@@ -1995,13 +2104,29 @@
 
   .technology-gallery-grid {
     grid-template-columns: 1fr;
-    grid-auto-rows: 270px;
+    grid-auto-rows: 285px;
     gap: 18px;
   }
 
   .technology-gallery-item {
-    height: 270px;
-    min-height: 270px;
+    min-height: 285px;
+  }
+
+  .technology-gallery-caption {
+    left: 23px;
+    right: 20px;
+    bottom: 21px;
+  }
+
+  .technology-gallery-caption h3,
+  .technology-gallery-caption h4,
+  .technology-gallery-caption strong {
+    font-size: 18px;
+  }
+
+  .technology-gallery-view {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -2097,11 +2222,29 @@
   .technology-group-title p {
     font-size: 11px;
   }
+
+  .technology-gallery-caption {
+    left: 16px;
+    right: 16px;
+    bottom: 17px;
+  }
+
+  .technology-gallery-caption h3,
+  .technology-gallery-caption h4,
+  .technology-gallery-caption strong {
+    font-size: 16px;
+  }
+
+  .technology-gallery-caption small {
+    font-size: 8px;
+  }
+
+  .technology-gallery-view {
+    font-size: 10px;
+  }
 }
 
-/* =========================================
-   ACCESSIBILITY
-========================================= */
+/* ACCESSIBILITY */
 
 .technology-page button:focus-visible,
 .technology-page a:focus-visible {
