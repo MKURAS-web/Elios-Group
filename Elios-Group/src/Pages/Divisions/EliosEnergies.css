@@ -63,10 +63,10 @@
 .energy-orb-two { width:130px;height:130px; right:2%;bottom:-70px;background:rgba(242,138,24,.13); }
 .energy-rainbow-line { position:absolute; bottom:0; left:0; width:100%; height:4px; background:linear-gradient(90deg,#e94747,#f28a18,#f6c744,#70a94b,#3184c9,#6656a5,#a64d9a); }
 
-/* INTRO */
+/* INTRO — plain white background, no image */
 .energy-intro {
   position:relative;
-  background:linear-gradient(rgba(255,255,255,.91),rgba(255,255,255,.91)),url("../../assets/images/energies.jpg") center/cover no-repeat;
+  background:#ffffff;
 }
 .energy-intro-grid { display:grid; grid-template-columns:1fr 1fr; gap:90px; align-items:start; }
 .energy-section-heading h2,.energy-benefits h2,.energy-contact h2 {
@@ -94,7 +94,7 @@
 /* SERVICES */
 .energy-services {
   position:relative;
-  background:linear-gradient(rgba(246,248,250,.93),rgba(246,248,250,.93)),url("../../assets/images/building1.jpg") center/cover no-repeat;
+  background:linear-gradient(rgba(5,22,43,.49),rgba(5,22,43,.49)),url("../../assets/images/building1.jpg") center/cover no-repeat;
 }
 .energy-services-heading { max-width:650px; margin:0 auto 48px; text-align:center; }
 .energy-services-heading > p { margin-top:15px; }
@@ -152,7 +152,7 @@
 
 /* PROCESS */
 .energy-process {
-  background:linear-gradient(rgba(255,255,255,.92),rgba(255,255,255,.92)),url("../../assets/images/building2.jpg") center/cover no-repeat;
+  background:linear-gradient(rgba(5,22,43,.48),rgba(5,22,43,.48)),url("../../assets/images/building2.jpg") center/cover no-repeat;
 }
 .energy-approach-heading { max-width:670px; text-align:center; margin:0 auto 48px; }
 .energy-approach-heading > p { margin-top:14px; }
@@ -181,8 +181,27 @@
 
 /* CONTACT */
 .energy-contact {
-  background:linear-gradient(rgba(246,248,250,.94),rgba(246,248,250,.94)),url("../../assets/images/image.jpg") center/cover no-repeat;
+  background:linear-gradient(rgba(5,22,43,.40),rgba(5,22,43,.40)),url("../../assets/images/image.jpg") center/cover no-repeat;
 }
+
+/* Light typography on the dark photo-backed sections only */
+.energy-services-heading h2,
+.energy-approach-heading h2,
+.energy-contact-heading h2 { color:#fff; }
+
+.energy-services-heading > p,
+.energy-approach-heading > p,
+.energy-contact-heading > p { color:rgba(255,255,255,.78); }
+
+.energy-services-heading h2 span,
+.energy-approach-heading h2 span,
+.energy-contact-heading h2 span { color:var(--energy-gold); }
+
+/* INTRO remains white with the original dark text */
+.energy-intro .energy-section-heading h2 { color:var(--energy-navy); }
+.energy-intro .energy-section-heading h2 span { color:#d99512; }
+.energy-intro .energy-intro-text p { color:var(--energy-muted); }
+.energy-intro .energy-text-link { color:#a8730b; }
 .energy-contact-heading { max-width:690px; margin:0 auto 42px; text-align:center; }
 .energy-contact-heading h2 { margin:13px 0 12px; }
 .energy-contact-heading > p { margin:0; }

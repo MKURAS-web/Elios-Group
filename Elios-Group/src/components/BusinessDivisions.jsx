@@ -11,30 +11,30 @@ import "./BusinessDivisions.css";
 
 const divisions = [
   {
-    title: "Elios Technologies",
+    title: "ELIOS Technologies",
     description:
-      "Smart technology solutions, software development, ICT consultancy, networking, cybersecurity and digital systems.",
+      "ICT infrastructure, networking, cybersecurity, surveillance and smart systems, hardware solutions, and enterprise software designed to improve business efficiency and digital transformation.",
     image: technologiesImage,
     path: "/portfolio/technologies"
   },
   {
-    title: "Elios Trade & General Supplies",
+    title: "ELIOS Trade and Supplies",
     description:
-      "General trading, procurement, wholesale and retail supplies, logistics and institutional supply solutions.",
+      "Dependable procurement and sourcing of office, stationery, industrial, engineering, construction and safety supplies, supported by logistics and institutional supply solutions.",
     image: tradeImage,
     path: "/portfolio/trade"
   },
   {
-    title: "Elios Energies",
+    title: "ELIOS Energies",
     description:
-      "Energy solutions covering petroleum products, gas, solar systems, generators, inverters and power backup.",
+      "Energy solutions covering petroleum products, lubricants, solar power systems, generators, inverters and backup power solutions for businesses and communities.",
     image: energiesImage,
     path: "/portfolio/energies"
   },
   {
-    title: "Elios Real Estate & Housing",
+    title: "ELIOS Real Estate and Housing",
     description:
-      "Property acquisition, real estate development, property management, sales and letting solutions.",
+      "Land acquisition, property development, land administration, valuation, real estate sales, leasing, property management and advisory services.",
     image: realEstateImage,
     path: "/portfolio/real-estate"
   }
@@ -47,6 +47,8 @@ function BusinessDivisions() {
       id="portfolio"
     >
       <div className="container">
+
+        {/* Section Heading */}
         <div className="divisions-heading reveal reveal-up">
           <span className="divisions-label">
             OUR BUSINESS PORTFOLIO
@@ -59,12 +61,15 @@ function BusinessDivisions() {
           </h2>
 
           <p>
-            Through our four business divisions, ELIOS Group brings
-            together complementary capabilities to deliver reliable
-            solutions across multiple industries.
+            ELIOS Group Limited operates through four complementary
+            business portfolios, bringing together technology,
+            trade and supplies, energy, and real estate to provide
+            integrated solutions to businesses, institutions
+            and individuals.
           </p>
         </div>
 
+        {/* Business Divisions */}
         <div className="divisions-grid">
           {divisions.map((division, index) => (
             <article
@@ -97,6 +102,7 @@ function BusinessDivisions() {
             </article>
           ))}
         </div>
+
       </div>
     </section>
   );

@@ -374,7 +374,7 @@
 .trade-services-heading > p {
   max-width: 440px;
   margin: 0 0 4px;
-  color: var(--trade-text);
+  color: white;
   font-size: 14px;
   line-height: 1.85;
 }
@@ -504,7 +504,7 @@
 .trade-approach-heading p {
   margin: 17px auto 0;
   max-width: 600px;
-  color: var(--trade-text);
+  color: white;
   font-size: 14px;
   line-height: 1.8;
 }
@@ -1553,13 +1553,13 @@
 
 .trade-services {
   background:
-    linear-gradient(rgba(247,248,250,.71), rgba(247,248,250,.91)),
+    linear-gradient(rgba(7, 25, 62, 0.272), rgba(5, 21, 53, 0.326)),
     url("../../assets/images/building1.jpg") center/cover fixed no-repeat;
 }
 
 .trade-process {
   background:
-    linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,.40)),
+    linear-gradient(rgba(6, 9, 53, 0.313), rgba(26, 7, 59, 0.08)),
     url("../../assets/images/building2.jpg") center/cover no-repeat;
 }
 

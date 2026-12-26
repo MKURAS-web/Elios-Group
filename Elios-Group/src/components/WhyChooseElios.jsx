@@ -8,44 +8,46 @@ import {
   Target
 } from "lucide-react";
 
+import { Link } from "react-router-dom";
+
 import "./WhyChooseElios.css";
 
 const reasons = [
   {
     icon: Layers3,
-    title: "Integrated Solutions",
+    title: "Integrated Business Solutions",
     description:
-      "Technology, trade, energy and real estate capabilities brought together under one group."
+      "We bring technology, products, services and infrastructure together across four complementary business portfolios, giving clients one accountable business partner."
   },
   {
     icon: ShieldCheck,
-    title: "Integrity & Compliance",
+    title: "Integrity & Transparency",
     description:
-      "A commitment to honest business practices, transparent dealings and applicable regulatory requirements."
+      "We believe in honest business practices, transparent contracts, responsible decisions and compliance with applicable laws and regulations."
   },
   {
     icon: ClipboardCheck,
-    title: "Quality Assurance",
+    title: "Quality & Accountability",
     description:
-      "An approach built around quality checks, proper documentation, traceability and responsible delivery."
+      "Our approach emphasizes quality assurance, proper documentation, traceability, safety controls and delivery according to agreed specifications."
   },
   {
     icon: Handshake,
-    title: "Long-term Partnerships",
+    title: "Trusted Partnerships",
     description:
-      "Building lasting relationships with clients, suppliers, institutions and business partners."
+      "We build long-term relationships with clients, suppliers, public institutions and strategic partners through cooperation and mutual trust."
   },
   {
     icon: Lightbulb,
-    title: "Innovation",
+    title: "Innovation & Efficiency",
     description:
-      "Using technology and practical ideas to improve efficiency and service delivery."
+      "We use technology and practical innovation to improve business processes, service delivery, operational efficiency and reporting."
   },
   {
     icon: Target,
-    title: "Reliability",
+    title: "Reliability & Responsibility",
     description:
-      "A commitment to delivering agreed solutions responsibly, on time and to specification."
+      "We are committed to responsible service delivery, keeping our promises and protecting people, property and the environment."
   }
 ];
 
@@ -72,15 +74,20 @@ function WhyChooseElios() {
           </h2>
 
           <p>
-            We bring complementary business capabilities together
-            to help businesses and institutions access practical,
-            reliable solutions through one accountable group.
+            What makes ELIOS different is our ability to combine
+            technology capabilities with products, services and
+            infrastructure under one group. This gives our clients
+            access to complementary solutions through one accountable
+            business partner.
           </p>
 
-          <a href="#contact" className="why-choose-button">
+          <Link
+            to="/contact"
+            className="why-choose-button"
+          >
             Partner With Us
             <span>↗</span>
-          </a>
+          </Link>
 
         </div>
 
@@ -102,10 +109,6 @@ function WhyChooseElios() {
                 </div>
 
                 <div>
-                  {/* <span className="why-choose-number">
-                    0{index + 1}
-                  </span> */}
-
                   <h3>{reason.title}</h3>
 
                   <p>{reason.description}</p>

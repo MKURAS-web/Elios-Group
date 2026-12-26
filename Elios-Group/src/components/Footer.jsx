@@ -48,10 +48,7 @@ function Footer() {
       ref={footerRef}
     >
 
-      {/* =====================================
-          FULL WIDTH LAYERED WAVES
-      ====================================== */}
-
+      {/* FULL WIDTH LAYERED WAVES */}
       <div className="footer-wave" aria-hidden="true">
         <svg viewBox="0 0 1440 180" preserveAspectRatio="none">
 
@@ -91,12 +88,8 @@ function Footer() {
         </svg>
       </div>
 
-      {/* =====================================
-          FLOATING ELIOS LOGO
-      ====================================== */}
-
+      {/* FLOATING ELIOS LOGO */}
       <div className="footer-floating-brand">
-
         <div className="footer-floating-brand-inner">
 
           <img
@@ -117,13 +110,9 @@ function Footer() {
           </div>
 
         </div>
-
       </div>
 
-      {/* =====================================
-          DARK FOOTER SECTION
-      ====================================== */}
-
+      {/* DARK FOOTER SECTION */}
       <div className="footer-dark-section">
 
         <div className="footer-container">
@@ -200,12 +189,12 @@ function Footer() {
                 <Phone size={17} />
                 <span>+255 669 088 270</span>
               </div>
-{/*               
-              <div className="footer-location">
-                <Document size={17} />
-                <span>P.O. Box 35777</span>
-              </div> */}
 
+              {/* P.O. BOX */}
+              <div className="footer-location">
+                <MapPin size={17} />
+                <span>P.O. Box 35777</span>
+              </div>
 
               {/* LOCATION */}
               <div className="footer-location">
@@ -223,7 +212,6 @@ function Footer() {
           </div>
 
           {/* FOOTER BOTTOM */}
-
           <div className="footer-bottom footer-animate footer-up delay-3">
 
             <p>

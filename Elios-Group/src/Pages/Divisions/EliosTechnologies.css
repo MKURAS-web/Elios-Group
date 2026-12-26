@@ -116,7 +116,7 @@
 .technology-label {
   display: inline-block;
   color: var(--tech-blue);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 2.2px;
   text-transform: uppercase;
@@ -361,7 +361,7 @@
 .technology-services-heading > p {
   max-width: 440px;
   margin: 0 0 5px;
-  color: var(--tech-text);
+  color: white;
   font-size: 14px;
   line-height: 1.9;
 }
@@ -616,7 +616,7 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  color: var(--tech-navy);
+  color: white;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.7;
@@ -624,7 +624,7 @@
 
 .technology-benefits-list svg {
   flex-shrink: 0;
-  color: var(--tech-blue);
+  color: white;
 }
 
 /* =========================================
@@ -1444,8 +1444,8 @@
 .technology-services {
   background:
     linear-gradient(
-      rgba(242, 250, 252, 0.719),
-      rgba(242, 247, 252, 0.58)
+      rgba(5, 45, 55, 0.119),
+      rgba(5, 29, 53, 0.28)
     ),
     url("../../assets/images/building1.jpg") center/cover fixed;
 }
@@ -1456,8 +1456,8 @@
   background:
     linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.414),
-      rgba(239,247,255,0.22)
+      rgba(6, 5, 47, 0.185),
+      rgba(5, 25, 45, 0.778)
     ),
     url("../../assets/images/image.jpg") center/cover no-repeat;
 }

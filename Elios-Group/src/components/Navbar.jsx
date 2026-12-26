@@ -59,6 +59,15 @@ function Navbar() {
   const isPortfolio = location.pathname.startsWith("/portfolio");
   const isContact = location.pathname === "/contact";
 
+  // Check kama mtumiaji yupo kwenye Real Estate
+  const isRealEstate =
+    location.pathname === "/portfolio/real-estate";
+
+  // Get in Touch destination
+  const getInTouchLink = isRealEstate
+    ? "#estate-contact"
+    : "/contact";
+
   return (
     <header className="navbar">
       <div className="navbar-container">
@@ -120,7 +129,6 @@ function Navbar() {
               />
             </button>
 
-            {/* SIMPLE SMALL DROPDOWN */}
             <div className="portfolio-dropdown">
               <div className="portfolio-simple-list">
 
@@ -158,13 +166,14 @@ function Navbar() {
         </nav>
 
         {/* CTA BUTTON */}
-        <a
-          href="mailto:info@eliosgroups.com"
+        <Link
+          to={getInTouchLink}
           className="navbar-cta"
+          onClick={closeMenu}
         >
           Get in Touch
           <ArrowUpRight size={17} />
-        </a>
+        </Link>
 
         {/* MOBILE MENU BUTTON */}
         <button

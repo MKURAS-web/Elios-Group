@@ -1,5 +1,6 @@
 
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { Link } from "react-router-dom";
 import "./Introduction.css";
 
 function Introduction() {
@@ -22,41 +23,50 @@ function Introduction() {
           </h2>
 
           <p className="introduction-description">
-            ELIOS Group Limited is a diversified business group
-            established in Tanzania, bringing together complementary
-            business divisions to deliver integrated solutions
-            across different sectors.
+            ELIOS Group Limited is a Tanzanian holding and operating
+            company established in 2026. We bring together complementary
+            businesses under one corporate structure, guided by shared
+            governance, professional standards and a commitment to
+            responsible business.
           </p>
 
           <p className="introduction-description">
-            Through technology, trade and general supplies, energy,
-            and real estate, we aim to provide reliable products
-            and services that support businesses, institutions,
-            and communities.
+            Our four business portfolios — ELIOS Technologies,
+            ELIOS Trade and Supplies, ELIOS Energies, and ELIOS
+            Real Estate and Housing — provide integrated products
+            and services to businesses, public institutions,
+            organizations and individuals.
+          </p>
+
+          <p className="introduction-description">
+            By combining technology capabilities with products,
+            services and infrastructure, we aim to provide clients
+            with one accountable partner while creating lasting
+            value through reliable and innovative solutions.
           </p>
 
           {/* Introduction Points */}
           <div className="introduction-points">
             <div>
               <CheckCircle2 size={19} />
-              <span>Integrated Business Solutions</span>
+              <span>Integrity and Responsible Business</span>
             </div>
 
             <div>
               <CheckCircle2 size={19} />
-              <span>Quality and Reliability</span>
+              <span>Reliable and Quality Solutions</span>
             </div>
 
             <div>
               <CheckCircle2 size={19} />
-              <span>Long-term Partnerships</span>
+              <span>Innovation and Long-term Partnerships</span>
             </div>
           </div>
 
-          <a href="/about" className="introduction-link">
+          <Link to="/about" className="introduction-link">
             Discover Our Story
             <ArrowUpRight size={18} />
-          </a>
+          </Link>
 
         </div>
 
@@ -69,7 +79,7 @@ function Introduction() {
 
           <div className="introduction-image-caption">
             <span>ELIOS GROUP LIMITED</span>
-            <p>Reliable by Design.</p>
+            <p>Diversified Strength, Unified Excellence.</p>
           </div>
 
           <div className="introduction-accent"></div>

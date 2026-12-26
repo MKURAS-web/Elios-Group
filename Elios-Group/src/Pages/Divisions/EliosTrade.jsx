@@ -314,9 +314,9 @@ function EliosTrade() {
                 Explore Our Supplies <ArrowUpRight size={18} />
               </a>
 
-              <Link to="/contact" className="trade-secondary-btn">
+              <a href="#trade-contact" className="trade-secondary-btn">
                 Talk to Our Team <ArrowRight size={18} />
-              </Link>
+              </a>
             </div>
 
             <div className="trade-hero-tags">

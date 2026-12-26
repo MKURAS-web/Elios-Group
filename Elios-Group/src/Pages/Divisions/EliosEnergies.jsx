@@ -191,7 +191,7 @@ function EliosEnergies() {
             </p>
             <div className="energy-hero-actions">
               <a href="#energy-services" className="energy-primary-btn">Explore Energy Solutions <ArrowUpRight size={18} /></a>
-              <Link to="/contact" className="energy-secondary-btn">Talk to Our Team <ArrowRight size={18} /></Link>
+              <a href="#energy-contact" className="energy-secondary-btn">Talk to Our Team <ArrowRight size={18} /></a>
             </div>
             <div className="energy-hero-tags">
               <span>Solar Energy</span><span>Fuel and Lubricants</span><span>Backup Power</span>
@@ -349,7 +349,7 @@ function EliosEnergies() {
           </div>
         </section>
 
-        <section className="energy-contact section-padding">
+        <section className="energy-contact section-padding" id="energy-contact">
           <div className="energy-container">
             <div className="energy-contact-heading">
               <span className="energy-label">GET IN TOUCH</span>
@@ -369,6 +369,14 @@ function EliosEnergies() {
                   <div className="energy-contact-detail">
                     <span className="energy-contact-detail-icon"><Mail size={19} /></span>
                     <div><small>EMAIL ADDRESS</small><strong>energy@eliosgroups.com</strong></div>
+                  </div>
+                  <div className="energy-contact-detail">
+                    <span className="energy-contact-detail-icon"><Phone size={19} /></span>
+                    <div><small>PHONE NUMBER</small><strong>+255 669 088 273</strong></div>
+                  </div>
+                  <div className="energy-contact-detail">
+                    <span className="energy-contact-detail-icon"><Building2 size={19} /></span>
+                    <div><small>P.O. BOX</small><strong>P.O Box 35777</strong></div>
                   </div>
                   <div className="energy-contact-detail">
                     <span className="energy-contact-detail-icon"><MapPin size={19} /></span>

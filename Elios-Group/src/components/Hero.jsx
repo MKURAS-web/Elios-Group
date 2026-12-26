@@ -26,7 +26,7 @@ const slides = [
       </>
     ),
     description:
-      "Welcome to ELIOS Group Limited. We bring together technology, trade and supplies, energy, and real estate solutions under one trusted group — delivering reliable solutions that power business and life."
+      "Welcome to ELIOS Group Limited, a Tanzanian diversified business group established in 2026. We bring together technology, energy, trade and supplies, and real estate under one group, delivering integrated solutions that create lasting value for businesses and communities."
   },
   {
     id: "technologies",
@@ -34,7 +34,7 @@ const slides = [
     label: "TECHNOLOGY",
     heading: (
       <>
-        Powering Business
+        Empowering Business
         <br />
         Through <span>Smart</span>
         <br />
@@ -42,7 +42,7 @@ const slides = [
       </>
     ),
     description:
-      "We deliver innovative ICT solutions, networking infrastructure, cybersecurity, smart systems and software development to connect businesses and drive digital transformation."
+      "Through ELIOS Technologies, we provide ICT infrastructure, networking, cybersecurity, surveillance and smart systems, hardware solutions, and enterprise software to improve efficiency and support digital transformation."
   },
   {
     id: "trade",
@@ -50,15 +50,15 @@ const slides = [
     label: "TRADE & SUPPLIES",
     heading: (
       <>
-        Reliable Supply.
+        Dependable Supply.
         <br />
-        <span>Stronger</span> Business
+        <span>Quality</span> Products.
         <br />
-        Connections.
+        Stronger Partnerships.
       </>
     ),
     description:
-      "From procurement and logistics to office, industrial, construction and safety supplies, we provide dependable sourcing solutions that keep businesses moving."
+      "ELIOS Trade and Supplies focuses on dependable sourcing and supply of office, industrial, engineering, construction and safety products, supported by procurement, logistics and responsible business partnerships."
   },
   {
     id: "energies",
@@ -74,7 +74,7 @@ const slides = [
       </>
     ),
     description:
-      "We support homes and businesses with energy solutions including solar power, petroleum products, lubricants, generators and dependable backup power systems."
+      "ELIOS Energies focuses on petroleum products, lubricants, solar energy systems, generators, inverters and backup power solutions to support reliable and sustainable energy access."
   },
   {
     id: "real-estate",
@@ -82,15 +82,15 @@ const slides = [
     label: "REAL ESTATE",
     heading: (
       <>
-        Building Value.
+        Creating Value.
         <br />
-        Creating <span>Better</span>
+        Developing <span>Better</span>
         <br />
         Spaces.
       </>
     ),
     description:
-      "We deliver real estate solutions through land acquisition, property development, sales, management and advisory services — creating opportunities for lasting value."
+      "ELIOS Real Estate and Housing provides solutions in land acquisition, property development, land administration, property sales, leasing, management and advisory services."
   }
 ];
 
@@ -136,8 +136,9 @@ function Hero() {
           className="hero-label hero-slide-text"
         >
           <span></span>
+
           {currentSlide.id === "welcome"
-            ? "TANZANIA'S DIVERSIFIED BUSINESS GROUP"
+            ? "TANZANIAN DIVERSIFIED BUSINESS GROUP"
             : `ELIOS ${currentSlide.label}`}
         </div>
 
@@ -173,7 +174,7 @@ function Hero() {
         </div>
 
         <div className="hero-bottom">
-          <span>RELIABLE BY DESIGN</span>
+          <span>DIVERSIFIED STRENGTH, UNIFIED EXCELLENCE.</span>
           <span className="hero-bottom-line"></span>
           <span>EST. 2026</span>
         </div>

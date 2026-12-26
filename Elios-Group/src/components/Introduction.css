@@ -1,4 +1,10 @@
 
+/* =========================================
+   ELIOS GROUP - INTRODUCTION SECTION
+   Updated company information
+   Original design preserved
+========================================= */
+
 .introduction {
   background: #ffffff;
   overflow: hidden;
@@ -14,6 +20,10 @@
 .introduction-content {
   max-width: 560px;
 }
+
+/* =========================================
+   SECTION LABEL
+========================================= */
 
 .introduction-label {
   display: inline-flex;
@@ -33,6 +43,10 @@
   background: var(--gold);
 }
 
+/* =========================================
+   HEADING
+========================================= */
+
 .introduction-content h2 {
   font-family: "Manrope", sans-serif;
   color: var(--navy);
@@ -46,12 +60,20 @@
   color: #b58a32;
 }
 
+/* =========================================
+   DESCRIPTION
+========================================= */
+
 .introduction-description {
   color: var(--text-muted);
   font-size: 15px;
   line-height: 1.9;
   margin-bottom: 17px;
 }
+
+/* =========================================
+   INTRODUCTION POINTS
+========================================= */
 
 .introduction-points {
   display: grid;
@@ -73,8 +95,12 @@
   flex-shrink: 0;
 }
 
+/* =========================================
+   DISCOVER OUR STORY BUTTON
+========================================= */
+
 .introduction-link {
-   display: flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   gap: 13px;
@@ -86,16 +112,20 @@
   font-size: 13px;
   font-weight: 700;
   border-radius: 3px;
-  width:200px;
+  width: 200px;
 
+  text-decoration: none;
   transition: 0.3s ease;
 }
 
 .introduction-link:hover {
   color: #b58a32;
-  /* gap: 17px; */
   background-color: rgb(20, 24, 58);
 }
+
+/* =========================================
+   INTRODUCTION VISUAL
+========================================= */
 
 .introduction-visual {
   position: relative;
@@ -106,20 +136,32 @@
 .introduction-image {
   position: absolute;
   inset: 0 0 30px 30px;
+
   background:
-    linear-gradient(rgba(16, 29, 53, 0.08), rgba(16, 29, 53, 0.15)),
+    linear-gradient(
+      rgba(16, 29, 53, 0.08),
+      rgba(16, 29, 53, 0.15)
+    ),
     url("../assets/images/introduction.jpg") center/cover no-repeat;
+
   border-radius: 4px;
 }
+
+/* =========================================
+   IMAGE CAPTION
+========================================= */
 
 .introduction-image-caption {
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 230px;
+
+  width: 270px;
   padding: 25px;
+
   background: var(--navy);
   color: white;
+
   border-left: 4px solid var(--gold);
 }
 
@@ -131,21 +173,34 @@
 
 .introduction-image-caption p {
   font-family: "Manrope", sans-serif;
-  font-size: 20px;
+  font-size: 17px;
+  line-height: 1.5;
   font-weight: 700;
   margin-top: 8px;
+  margin-bottom: 0;
 }
+
+/* =========================================
+   GOLD DECORATIVE ACCENT
+========================================= */
 
 .introduction-accent {
   position: absolute;
   top: -12px;
   right: -12px;
+
   width: 100px;
   height: 100px;
+
   border-top: 3px solid var(--gold);
   border-right: 3px solid var(--gold);
+
   z-index: 1;
 }
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
 
 @media (max-width: 900px) {
   .introduction-container {
@@ -162,6 +217,10 @@
   }
 }
 
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
 @media (max-width: 600px) {
   .introduction-content h2 {
     font-size: 36px;
@@ -176,7 +235,11 @@
   }
 
   .introduction-image-caption {
-    width: 195px;
+    width: 230px;
     padding: 19px;
+  }
+
+  .introduction-image-caption p {
+    font-size: 15px;
   }
 }

@@ -1,3 +1,4 @@
+
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 
@@ -7,7 +8,6 @@ import {
   Lightbulb,
   Target,
   Award,
-  Scale,
   Code,
   Truck,
   Zap,
@@ -29,6 +29,9 @@ import technologiesImage from "../assets/images/building.jpg";
 import tradeImage from "../assets/images/building1.jpg";
 import energiesImage from "../assets/images/building2.jpg";
 import realEstateImage from "../assets/images/building3.jpg";
+
+import arnoldImage from "../assets/images/anord.jpg";
+import paulinaImage from "../assets/images/paulina.jpg";
 
 import "./About.css";
 
@@ -63,37 +66,31 @@ function About() {
       icon: ShieldCheck,
       title: "Integrity",
       description:
-        "We uphold honesty, transparency and ethical conduct in every business relationship."
-    },
-    {
-      icon: Scale,
-      title: "Compliance",
-      description:
-        "We are committed to applicable laws, regulations and responsible business practices."
+        "We uphold honest dealing, transparency and ethical conduct in our business relationships and contracts."
     },
     {
       icon: Target,
       title: "Reliability",
       description:
-        "We focus on dependable solutions, consistent service and delivering on our commitments."
-    },
-    {
-      icon: Handshake,
-      title: "Partnership",
-      description:
-        "We build meaningful relationships through collaboration, trust and mutual growth."
-    },
-    {
-      icon: Lightbulb,
-      title: "Innovation",
-      description:
-        "We embrace new ideas and practical technologies to create better solutions."
+        "We are committed to delivering on our promises, meeting agreed specifications and providing dependable services."
     },
     {
       icon: Award,
       title: "Safety & Responsibility",
       description:
-        "We promote responsible operations, safety awareness and quality in our work."
+        "We promote safe operations and responsible practices that protect people, property and the environment."
+    },
+    {
+      icon: Handshake,
+      title: "Partnership",
+      description:
+        "We build long-term relationships with clients, suppliers, institutions and strategic partners."
+    },
+    {
+      icon: Lightbulb,
+      title: "Innovation",
+      description:
+        "We embrace practical technology and new ideas to improve efficiency, service delivery and business performance."
     }
   ];
 
@@ -102,68 +99,68 @@ function About() {
     {
       number: "01",
       icon: Code,
-      title: "Elios Technologies",
+      title: "ELIOS Technologies",
       path: "/portfolio/technologies",
       description:
-        "Delivering technology-driven solutions that help businesses and institutions operate efficiently, securely and intelligently.",
+        "Delivering smart digital solutions, ICT infrastructure and technology services that help businesses and institutions operate efficiently and securely.",
       image: technologiesImage,
       services: [
         "Software development and digital systems",
-        "ICT consultancy and technical support",
-        "Network infrastructure and cybersecurity",
-        "Cloud, databases and enterprise systems",
-        "Hardware, software and physical security solutions"
+        "ICT infrastructure and networking",
+        "Cybersecurity and technical support",
+        "Surveillance and smart systems",
+        "Hardware and enterprise solutions"
       ],
       color: "technology"
     },
     {
       number: "02",
       icon: Truck,
-      title: "Elios Trade & General Supplies",
+      title: "ELIOS Trade and Supplies",
       path: "/portfolio/trade",
       description:
-        "Supporting organisations through the sourcing and supply of essential products, equipment and institutional requirements.",
+        "Providing dependable sourcing, procurement and supply services for businesses, institutions and organisations.",
       image: tradeImage,
       services: [
         "General trading and procurement",
-        "Wholesale, retail, import and export",
-        "Office and industrial supplies",
-        "Engineering and institutional supplies",
-        "Health, safety and logistics support"
+        "Office and stationery supplies",
+        "Industrial and engineering supplies",
+        "Construction and safety supplies",
+        "Import, export and logistics support"
       ],
       color: "trade"
     },
     {
       number: "03",
       icon: Zap,
-      title: "Elios Energies",
+      title: "ELIOS Energies",
       path: "/portfolio/energies",
       description:
-        "Providing energy-related products and solutions designed to support reliable power access and business continuity.",
+        "Supporting reliable and sustainable energy through petroleum products, energy equipment and power solutions.",
       image: energiesImage,
       services: [
         "Petroleum and gas-related business",
+        "Fuel and lubricants",
         "Solar energy solutions",
         "Generators and power backup systems",
-        "Inverters and UPS solutions",
-        "Related energy products and services"
+        "Inverters and UPS solutions"
       ],
       color: "energy"
     },
     {
       number: "04",
       icon: Building2,
-      title: "Elios Real Estate & Housing",
+      title: "ELIOS Real Estate and Housing",
       path: "/portfolio/real-estate",
       description:
-        "Focused on property-related opportunities, development and management for residential and commercial needs.",
+        "Creating quality and affordable spaces through property acquisition, development, management and real estate services.",
       image: realEstateImage,
       services: [
         "Land and property acquisition",
-        "Building and property development",
-        "Property management",
-        "Property sales and letting",
-        "Residential and commercial real estate"
+        "Property development",
+        "Land administration and planning",
+        "Property sales and leasing",
+        "Property management and advisory"
       ],
       color: "real-estate"
     }
@@ -171,38 +168,38 @@ function About() {
 
   // STRATEGIC OBJECTIVES
   const objectives = [
-    "Deliver reliable products and professional services that respond to customer and institutional needs.",
-    "Build sustainable business relationships through partnerships, agencies, distributorships and joint ventures.",
-    "Promote quality assurance, traceability and proper documentation across business activities.",
-    "Apply responsible business practices, safety controls and compliance with applicable laws.",
-    "Develop business opportunities in Tanzania and other markets where legally permitted."
+    "Develop diversified and complementary business portfolios that respond to market opportunities and customer needs.",
+    "Serve private businesses, public institutions, industries and individuals through reliable products and professional services.",
+    "Build sustainable business relationships through contracts, agencies, distributorships, partnerships and joint ventures.",
+    "Promote quality assurance, traceability, proper documentation and safety controls across business activities.",
+    "Pursue lawful business opportunities in Tanzania and regional or international markets where legally permitted."
   ];
 
-  // CLIENT GROUPS
+  // CLIENT GROUPS AND TARGET SECTORS
   const clientGroups = [
     {
       icon: BriefcaseBusiness,
-      title: "Private Companies",
+      title: "Businesses & Organisations",
       description:
-        "Businesses seeking dependable products, services, technology and operational solutions."
+        "Private companies and organisations seeking dependable supplies, technology, energy and operational solutions."
     },
     {
       icon: Building2,
-      title: "Public Institutions",
+      title: "Government & Institutions",
       description:
-        "Institutions requiring professional supplies, procurement and integrated business solutions."
+        "Public institutions and government organisations requiring professional supplies, procurement and integrated services."
     },
     {
       icon: Network,
-      title: "Industries",
+      title: "Industrial Sectors",
       description:
-        "Industrial organisations with technology, energy, equipment and infrastructure needs."
+        "Mining, construction, agriculture, transport and manufacturing sectors with infrastructure, equipment and energy needs."
     },
     {
       icon: Users,
-      title: "Individuals",
+      title: "Individuals & Communities",
       description:
-        "Individuals seeking relevant products, property opportunities and selected services."
+        "Individuals and communities seeking relevant products, property opportunities, housing and selected services."
     }
   ];
 
@@ -212,25 +209,25 @@ function About() {
       icon: CheckCircle2,
       title: "Integrated Solutions",
       description:
-        "Bringing complementary business capabilities together under one group."
+        "Bringing technology, products, services and infrastructure capabilities together under one group."
     },
     {
       icon: FileCheck,
       title: "Quality & Accountability",
       description:
-        "Emphasising quality assurance, traceability and proper documentation."
+        "Emphasising quality assurance, traceability, documentation and responsible service delivery."
     },
     {
       icon: Handshake,
       title: "Long-term Partnerships",
       description:
-        "Building relationships based on trust, collaboration and shared value."
+        "Building lasting relationships with clients, suppliers, institutions and strategic partners."
     },
     {
       icon: Lightbulb,
       title: "Technology-driven Approach",
       description:
-        "Using practical technology and digital systems to support business operations."
+        "Using practical technology and digital systems to track, manage and report business operations."
     }
   ];
 
@@ -259,9 +256,9 @@ function About() {
 
             <p>
               Discover who we are, what we stand for
-              and how we bring together different
-              business capabilities to deliver integrated
-              solutions.
+              and how we bring together technology,
+              energy, trade and real estate to create
+              lasting value.
             </p>
 
             <div className="about-breadcrumb">
@@ -287,28 +284,27 @@ function About() {
               </h2>
 
               <p>
-                ELIOS GROUP LIMITED is a Tanzanian
-                private company limited by shares,
-                incorporated in 2026. It is a diversified
-                business group bringing together
-                complementary capabilities across
-                technology, trade and general supplies,
-                energy, and real estate.
+                ELIOS GROUP LIMITED is a Tanzanian private
+                company limited by shares, incorporated in
+                2026 under the Companies Act of Tanzania.
+                The company brings together four complementary
+                business portfolios: technology, trade and
+                supplies, energy, and real estate and housing.
               </p>
 
               <p>
-                Our business approach focuses on
-                delivering reliable products, professional
-                services and practical solutions that
-                support businesses, public institutions,
-                industries and individuals.
+                Our business approach focuses on delivering
+                reliable products, professional services and
+                practical solutions to private businesses,
+                public institutions, industries and individuals.
               </p>
 
               <p>
-                By bringing different areas of business
-                under one group, we aim to simplify
-                customer needs, encourage collaboration
-                and build lasting business relationships.
+                Through shared governance, professional
+                standards and responsible business practices,
+                we aim to simplify customer needs and provide
+                one accountable partner across complementary
+                business areas.
               </p>
 
               <div className="about-overview-facts">
@@ -330,7 +326,7 @@ function About() {
                     />
                   </strong>
                   <span className="about-fact-label">
-                    Business Divisions
+                    Business Portfolios
                   </span>
                 </div>
 
@@ -343,7 +339,7 @@ function About() {
                     />
                   </strong>
                   <span className="about-fact-label">
-                    Integrated Group
+                    Unified Group
                   </span>
                 </div>
               </div>
@@ -353,8 +349,8 @@ function About() {
               <div className="about-overview-image"></div>
 
               <div className="about-overview-caption">
-                <span>OUR COMMITMENT</span>
-                <h3>Reliable by Design.</h3>
+                <span>OUR GROUP IDENTITY</span>
+                <h3>Diversified Strength, Unified Excellence.</h3>
               </div>
             </div>
           </div>
@@ -374,8 +370,9 @@ function About() {
               </h2>
 
               <p>
-                Our vision and mission define the direction
-                of our business and the value we seek to deliver.
+                Our vision and mission define our direction
+                and the value we seek to create for customers,
+                partners and communities.
               </p>
             </div>
 
@@ -388,7 +385,9 @@ function About() {
                 <span>OUR VISION</span>
 
                 <h3>
-                  One trusted group for every business.
+                  Your trusted partner in progress:
+                  technology, energy, trade and housing,
+                  to build lasting value for all.
                 </h3>
               </div>
 
@@ -400,17 +399,15 @@ function About() {
                 <span>OUR MISSION</span>
 
                 <h3>
-                  We deliver reliable energy, smart
-                  technology, quality supplies and
-                  lasting solutions to power business
-                  and life.
+                  Empowering lives with smart technology,
+                  reliable energy, and quality supplies.
                 </h3>
               </div>
             </div>
 
             <div className="about-tagline reveal reveal-up">
-              <span>OUR PROMISE</span>
-              <h3>RELIABLE BY DESIGN</h3>
+              <span>OUR GROUP PROMISE</span>
+              <h3>DIVERSIFIED STRENGTH, UNIFIED EXCELLENCE.</h3>
             </div>
           </div>
         </section>
@@ -429,7 +426,8 @@ function About() {
 
               <p>
                 The principles that shape our decisions,
-                relationships and commitment to excellence.
+                relationships and commitment to responsible
+                business.
               </p>
             </div>
 
@@ -440,7 +438,7 @@ function About() {
                 return (
                   <div
                     className="about-value-card reveal reveal-up"
-                    key={index}
+                    key={value.title}
                     style={{ transitionDelay: `${index * 0.12}s` }}
                   >
                     <div className="about-value-icon">
@@ -472,9 +470,9 @@ function About() {
               </h2>
 
               <p>
-                Four complementary business areas working
-                towards one vision: becoming one trusted
-                group for every business.
+                Four complementary business portfolios
+                working towards one vision: becoming your
+                trusted partner in progress.
               </p>
             </div>
 
@@ -551,9 +549,9 @@ function About() {
               </h2>
 
               <p>
-                We are guided by clear business objectives
-                that shape how we pursue opportunities,
-                serve customers and develop partnerships.
+                Our objectives guide how we develop our
+                business portfolios, pursue opportunities,
+                serve customers and establish partnerships.
               </p>
 
               <div className="objectives-highlight">
@@ -562,8 +560,9 @@ function About() {
                 <div>
                   <strong>Our Market Focus</strong>
                   <span>
-                    Tanzania and, where legally permitted,
-                    regional and international markets.
+                    Tanzania and regional or international
+                    markets where business activities are
+                    legally permitted.
                   </span>
                 </div>
               </div>
@@ -589,7 +588,7 @@ function About() {
           <div className="container">
             <div className="about-clients-heading reveal reveal-up">
               <span className="about-section-label">
-                OUR CUSTOMERS
+                OUR CUSTOMERS & TARGET SECTORS
               </span>
 
               <h2>
@@ -597,9 +596,10 @@ function About() {
               </h2>
 
               <p>
-                Our business capabilities are intended
-                to serve a broad range of customers
-                across different sectors.
+                Our business portfolios are designed to
+                serve different customer groups and sectors
+                through relevant products and professional
+                services.
               </p>
             </div>
 
@@ -610,7 +610,7 @@ function About() {
                 return (
                   <div
                     className="about-client-card reveal reveal-up"
-                    key={index}
+                    key={client.title}
                     style={{ transitionDelay: `${index * 0.12}s` }}
                   >
                     <div className="client-icon">
@@ -641,9 +641,12 @@ function About() {
               </h2>
 
               <p>
-                Our strength lies in bringing complementary
-                capabilities together and creating opportunities
-                for more connected business solutions.
+                Our strength lies in combining technology
+                capabilities with products, services and
+                infrastructure, supported by digital systems
+                that help track, manage and report operations.
+                This creates an opportunity for clients to
+                work with one accountable business partner.
               </p>
             </div>
 
@@ -654,7 +657,7 @@ function About() {
                 return (
                   <div
                     className="about-commitment-card reveal reveal-up"
-                    key={index}
+                    key={item.title}
                     style={{ transitionDelay: `${index * 0.12}s` }}
                   >
                     <div className="commitment-icon">
@@ -679,10 +682,10 @@ function About() {
                 </h3>
               </div>
 
-              <a href="mailto:info@eliosgroups.com">
+              <Link to="/contact">
                 Partner With Us
                 <ArrowUpRight size={18} />
-              </a>
+              </Link>
             </div>
           </div>
         </section>
@@ -690,60 +693,168 @@ function About() {
         {/* LEADERSHIP */}
         <section className="about-leadership section-padding">
           <div className="container">
+
+            <div className="about-leadership-heading reveal reveal-up">
+              <span className="about-section-label">
+                OUR LEADERSHIP
+              </span>
+
+              <h2>
+                Driven by Experience.
+                <br />
+                <span>Focused on the Future.</span>
+              </h2>
+
+              <p>
+                Our leadership brings together professional
+                experience, strategic direction and responsible
+                management to guide the growth of ELIOS GROUP LIMITED.
+              </p>
+            </div>
+
             <div className="about-leadership-grid">
-              <div className="leadership-visual reveal reveal-left">
-                <div className="leadership-image"></div>
 
-                <div className="leadership-image-caption">
-                  <span>ELIOS GROUP LIMITED</span>
-                  <p>Leadership with Purpose.</p>
+              {/* ARNOLD */}
+              <div className="leadership-profile reveal reveal-left">
+
+                <div className="leadership-profile-image">
+                  <img
+                    src={arnoldImage}
+                    alt="Arnold - Founder, Managing Director and Chairman"
+                  />
+
+                  <div className="leadership-profile-overlay">
+                    <span>ELIOS GROUP LIMITED</span>
+                    <h3>Leadership with Purpose.</h3>
+                  </div>
                 </div>
-              </div>
 
-              <div className="leadership-content reveal reveal-right">
-                <span className="about-section-label">
-                  OUR LEADERSHIP
-                </span>
+                <div className="leadership-profile-content">
 
-                <h2>
-                  Driven by Experience.
-                  <br />
-                  <span>Focused on the Future.</span>
-                </h2>
-
-                <p>
-                  ELIOS Group is led by its Founder,
-                  Managing Director and Chairman,
-                  Arnold, a technology and management
-                  professional with over 13 years of
-                  progressive professional experience
-                  across international corporates and
-                  development organisations in Tanzania
-                  and across Africa.
-                </p>
-
-                <p>
-                  His professional background includes
-                  an MBA in Information Technology and
-                  Certified Director qualification from
-                  the Institute of Directors Tanzania
-                  (IoDT).
-                </p>
-
-                <p>
-                  This leadership experience provides
-                  a foundation for strategic direction,
-                  responsible governance and the
-                  group's long-term ambitions.
-                </p>
-
-                <div className="leadership-role">
-                  <span>ARNOLD</span>
-                  <small>
+                  <span className="leadership-position">
                     FOUNDER | MANAGING DIRECTOR | CHAIRMAN
-                  </small>
+                  </span>
+
+                  <h3>Arnold</h3>
+
+                  <p>
+                    Arnold is a senior technology and management
+                    professional with over 13 years of progressive
+                    professional experience across international
+                    corporates and development organisations in
+                    Tanzania and other African countries.
+                  </p>
+
+                  <p>
+                    He holds an MBA in Information Technology and
+                    is a Certified Director of the Institute of
+                    Directors Tanzania (IoDT).
+                  </p>
+
+                  <p>
+                    His professional experience covers corporate
+                    governance, board leadership, strategic direction,
+                    technology leadership, financial management and
+                    risk management.
+                  </p>
+
+                  <div className="leadership-expertise">
+                    <span>AREAS OF EXPERIENCE</span>
+
+                    <ul>
+                      <li>
+                        <CheckCircle2 size={16} />
+                        Strategic Leadership
+                      </li>
+                      <li>
+                        <CheckCircle2 size={16} />
+                        Corporate Governance
+                      </li>
+                      <li>
+                        <CheckCircle2 size={16} />
+                        Technology Management
+                      </li>
+                      <li>
+                        <CheckCircle2 size={16} />
+                        Financial and Risk Management
+                      </li>
+                    </ul>
+                  </div>
+
                 </div>
               </div>
+
+              {/* PAULINA */}
+              <div className="leadership-profile reveal reveal-right">
+
+                <div className="leadership-profile-image">
+                  <img
+                    src={paulinaImage}
+                    alt="Paulina - Real Estate Director and Secretary"
+                  />
+
+                  <div className="leadership-profile-overlay">
+                    <span>ELIOS GROUP LIMITED</span>
+                    <h3>Experience. Integrity. Responsibility.</h3>
+                  </div>
+                </div>
+
+                <div className="leadership-profile-content">
+
+                  <span className="leadership-position">
+                    REAL ESTATE DIRECTOR | SECRETARY
+                  </span>
+
+                  <h3>Paulina</h3>
+
+                  <p>
+                    Paulina is a Senior Land Officer with over
+                    10 years of professional experience in land
+                    administration, land use planning and
+                    land management.
+                  </p>
+
+                  <p>
+                    Her professional background includes supporting
+                    proper land administration, responsible land use
+                    planning and the management of land-related
+                    information and records.
+                  </p>
+
+                  <p>
+                    She brings valuable experience in supporting
+                    lawful, properly documented property transactions
+                    and reliable land records, contributing to the
+                    responsible development of ELIOS Real Estate
+                    and Housing.
+                  </p>
+
+                  <div className="leadership-expertise">
+                    <span>AREAS OF EXPERIENCE</span>
+
+                    <ul>
+                      <li>
+                        <CheckCircle2 size={16} />
+                        Land Administration
+                      </li>
+                      <li>
+                        <CheckCircle2 size={16} />
+                        Land Use Planning
+                      </li>
+                      <li>
+                        <CheckCircle2 size={16} />
+                        Land Management
+                      </li>
+                      <li>
+                        <CheckCircle2 size={16} />
+                        Property Documentation
+                      </li>
+                    </ul>
+                  </div>
+
+                </div>
+              </div>
+
             </div>
           </div>
         </section>
@@ -762,13 +873,14 @@ function About() {
             <p>
               Connect with ELIOS GROUP LIMITED to explore
               business opportunities, partnerships and
-              integrated solutions.
+              integrated solutions across technology,
+              energy, trade and real estate.
             </p>
 
-            <a href="mailto:info@eliosgroups.com">
+            <Link to="/contact">
               Get in Touch
               <ArrowUpRight size={18} />
-            </a>
+            </Link>
           </div>
         </section>
       </main>
