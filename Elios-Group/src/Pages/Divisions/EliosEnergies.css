@@ -357,3 +357,89 @@
   }
   .energy-reveal { opacity:1; transform:none; }
 }
+
+
+
+/* =========================================================
+   ELIOS ENERGIES — UPDATED SERVICE GRID
+   Supports four service categories.
+========================================================= */
+
+.energy-categories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.energy-category {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.energy-category-description {
+  min-height: auto;
+  margin-bottom: 23px;
+}
+
+/* Improved service item readability */
+.energy-service-item {
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 13px;
+}
+
+.energy-service-item h4 {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.energy-service-item p {
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+/* Category cards */
+.energy-category:hover .energy-category-icon {
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    var(--energy-orange),
+    var(--energy-gold)
+  );
+}
+
+.energy-category-icon {
+  transition: color .3s ease, background .3s ease;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .energy-categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .energy-categories {
+    grid-template-columns: 1fr;
+  }
+
+  .energy-category {
+    padding: 25px 22px;
+  }
+
+  .energy-service-item {
+    grid-template-columns: 35px minmax(0, 1fr);
+  }
+
+  .energy-service-item h4 {
+    font-size: 12px;
+  }
+
+  .energy-service-item p {
+    font-size: 11px;
+  }
+}
+

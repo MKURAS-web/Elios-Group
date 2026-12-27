@@ -1,13 +1,16 @@
-/* =========================================
+
+/* =========================================================
    ELIOS TRADE AND SUPPLIES
-   Corporate navy + orange/gold identity
-========================================= */
+   Premium Corporate Design
+   Navy Blue + Orange / Gold
+========================================================= */
 
 .trade-page {
   --trade-accent: #d88a1d;
   --trade-accent-dark: #a95f0d;
   --trade-accent-light: #f5bd58;
   --trade-navy: #0b1d35;
+  --trade-navy-light: #173957;
   --trade-text: #526174;
   --trade-border: #e7ebf0;
   color: var(--trade-navy);
@@ -27,10 +30,14 @@
   text-decoration: none;
 }
 
-/* HERO */
+/* =========================================================
+   HERO
+========================================================= */
 
 .trade-hero {
   min-height: 690px;
+  padding-top: 60px;
+  box-sizing: border-box;
   position: relative;
   display: flex;
   align-items: center;
@@ -67,7 +74,9 @@
   right: 8%;
   top: 8%;
   border: 1px solid rgba(245, 189, 88, .25);
-  box-shadow: 0 0 90px rgba(216, 138, 29, .12), inset 0 0 70px rgba(216, 138, 29, .07);
+  box-shadow:
+    0 0 90px rgba(216, 138, 29, .12),
+    inset 0 0 70px rgba(216, 138, 29, .07);
 }
 
 .trade-orb-two {
@@ -163,7 +172,10 @@
   border-radius: 4px;
   font-size: 14px;
   font-weight: 700;
-  transition: transform .35s ease, box-shadow .35s ease, background .35s ease;
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    background .35s ease;
 }
 
 .trade-primary-btn {
@@ -202,7 +214,7 @@
   border: 1px solid rgba(255,255,255,.17);
   border-radius: 30px;
   color: rgba(255,255,255,.75);
-  font-size: 14px;
+  font-size: 13px;
   letter-spacing: .4px;
 }
 
@@ -246,9 +258,15 @@
   display: grid;
   place-items: center;
   border-radius: 35px;
-  background: linear-gradient(145deg, rgba(245,189,88,.22), rgba(255,255,255,.06));
+  background: linear-gradient(
+    145deg,
+    rgba(245,189,88,.22),
+    rgba(255,255,255,.06)
+  );
   border: 1px solid rgba(245,189,88,.4);
-  box-shadow: 0 20px 80px rgba(0,0,0,.2), inset 0 0 35px rgba(245,189,88,.08);
+  box-shadow:
+    0 20px 80px rgba(0,0,0,.2),
+    inset 0 0 35px rgba(245,189,88,.08);
   animation: tradeFloat 5s ease-in-out infinite;
 }
 
@@ -289,13 +307,26 @@
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(90deg, #e53935, #f28c28, #f4d03f, #36a852, #2585d8, #6045a5, #9b59b6);
+  background: linear-gradient(
+    90deg,
+    #e53935,
+    #f28c28,
+    #f4d03f,
+    #36a852,
+    #2585d8,
+    #6045a5,
+    #9b59b6
+  );
 }
 
-/* INTRO */
+/* =========================================================
+   INTRODUCTION
+========================================================= */
 
 .trade-intro {
-  background: #fff;
+  background:
+    linear-gradient(rgba(255,255,255,.90), rgba(255,255,255,.90)),
+    url("../../assets/images/trade.jpg") center/cover no-repeat;
 }
 
 .trade-intro-grid {
@@ -333,23 +364,38 @@
   align-items: center;
   gap: 9px;
   margin-top: 9px;
+  padding: 12px 17px;
+  border: 1.5px solid var(--trade-accent-dark);
+  border-radius: 4px;
   color: var(--trade-accent-dark);
   font-size: 14px;
   font-weight: 750;
+  transition: all .3s ease;
 }
 
 .trade-text-link svg {
   transition: transform .3s ease;
 }
 
-.trade-text-link:hover svg {
-  transform: translateX(6px);
+.trade-text-link:hover {
+  color: #fff;
+  background: var(--trade-accent-dark);
+  border-color: var(--trade-accent-dark);
+  transform: translateY(-3px);
 }
 
-/* SERVICES */
+.trade-text-link:hover svg {
+  transform: translateX(5px);
+}
+
+/* =========================================================
+   SERVICES
+========================================================= */
 
 .trade-services {
-  background: #f7f8fa;
+  background:
+    linear-gradient(rgba(7, 25, 62, .82), rgba(5, 21, 53, .88)),
+    url("../../assets/images/building1.jpg") center/cover fixed no-repeat;
 }
 
 .trade-services-heading {
@@ -364,17 +410,17 @@
   margin-top: 16px;
   font-size: clamp(31px, 3.5vw, 44px);
   letter-spacing: -1.2px;
-  color: var(--trade-navy);
+  color: #fff;
 }
 
 .trade-services-heading h2 span {
-  color: var(--trade-accent-dark);
+  color: var(--trade-accent-light);
 }
 
 .trade-services-heading > p {
   max-width: 440px;
   margin: 0 0 4px;
-  color: white;
+  color: rgba(255,255,255,.78);
   font-size: 14px;
   line-height: 1.85;
 }
@@ -394,7 +440,7 @@
 }
 
 .trade-category:hover {
-  box-shadow: 0 18px 45px rgba(14,35,58,.075);
+  box-shadow: 0 18px 45px rgba(14,35,58,.12);
   transform: translateY(-3px);
 }
 
@@ -449,7 +495,10 @@
   border: 1px solid #edf0f3;
   border-radius: 6px;
   background: #fff;
-  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    border-color .35s ease;
 }
 
 .trade-service-card:hover {
@@ -489,442 +538,9 @@
   line-height: 1.75;
 }
 
-/* PROCESS */
-
-.trade-process {
-  background: #fff;
-}
-
-.trade-approach-heading {
-  max-width: 700px;
-  margin: 0 auto 48px;
-  text-align: center;
-}
-
-.trade-approach-heading p {
-  margin: 17px auto 0;
-  max-width: 600px;
-  color: white;
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-.trade-process-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 15px;
-}
-
-.trade-process-card {
-  padding: 24px 20px;
-  min-height: 215px;
-  border: 1px solid var(--trade-border);
-  border-radius: 7px;
-  background: #fff;
-  transition: transform .35s ease, box-shadow .35s ease;
-}
-
-.trade-process-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 15px 35px rgba(14,35,58,.08);
-}
-
-.trade-process-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 28px;
-  color: var(--trade-accent-dark);
-}
-
-.trade-process-top span {
-  color: #c4cbd3;
-  font-size: 14px;
-  font-weight: 800;
-}
-
-.trade-process-card h3 {
-  margin: 0 0 10px;
-  color: var(--trade-navy);
-  font-size: 18px;
-}
-
-.trade-process-card p {
-  margin: 0;
-  color: var(--trade-text);
-  font-size: 14px;
-  line-height: 1.75;
-}
-
-/* BENEFITS */
-
-.trade-benefits {
-  background: #f7f8fa;
-}
-
-.trade-benefits-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 80px;
-}
-
-.trade-benefits-list {
-  display: grid;
-  gap: 19px;
-}
-
-.trade-benefits-list div {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  color: #34465a;
-  font-size: 14px;
-}
-
-.trade-benefits-list svg {
-  flex-shrink: 0;
-  color: var(--trade-accent-dark);
-}
-
-/* CTA */
-
-.trade-cta {
-  position: relative;
-  overflow: hidden;
-  padding: 82px 0;
-  color: #fff;
-  background:
-    radial-gradient(circle at 90% 20%, rgba(245,189,88,.18), transparent 28%),
-    linear-gradient(115deg, #0a1b31, #153957);
-}
-
-.trade-cta::after {
-  content: "";
-  position: absolute;
-  width: 380px;
-  height: 380px;
-  right: -100px;
-  bottom: -250px;
-  border: 1px solid rgba(245,189,88,.25);
-  border-radius: 50%;
-  box-shadow: 0 0 0 35px rgba(245,189,88,.035), 0 0 0 75px rgba(245,189,88,.025);
-}
-
-.trade-cta-inner {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 40px;
-}
-
-.trade-cta-inner > div > span {
-  color: var(--trade-accent-light);
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.trade-cta h2 {
-  margin: 17px 0 13px;
-  font-size: clamp(32px, 4vw, 47px);
-  line-height: 1.15;
-  letter-spacing: -1px;
-}
-
-.trade-cta p {
-  max-width: 560px;
-  margin: 0;
-  color: rgba(255,255,255,.72);
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-.trade-cta-btn {
-  flex-shrink: 0;
-  background: var(--trade-accent);
-  color: #fff;
-}
-
-/* CONTACT */
-
-.trade-contact {
-  padding: 42px 0;
-  background: #fff;
-}
-
-.trade-contact-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 35px;
-}
-
-.trade-contact-inner h3 {
-  margin: 10px 0 6px;
-  color: var(--trade-navy);
-  font-size: 21px;
-}
-
-.trade-contact-inner p {
-  margin: 0;
-  color: var(--trade-text);
-  font-size: 14px;
-}
-
-.trade-contact-details {
-  display: grid;
-  gap: 8px;
-  text-align: right;
-  color: var(--trade-text);
-  font-size: 14px;
-}
-
-.trade-contact-details a {
-  color: var(--trade-accent-dark);
-  font-weight: 700;
-}
-
-/* SCROLL REVEAL */
-
-.trade-reveal {
-  opacity: 0;
-  transform: translateY(38px);
-  transition: opacity .8s ease, transform .8s cubic-bezier(.22,1,.36,1);
-}
-
-.trade-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.trade-hero-content > * {
-  animation: tradeHeroEnter .85s ease both;
-}
-
-.trade-hero-content > *:nth-child(1) { animation-delay: .08s; }
-.trade-hero-content > *:nth-child(2) { animation-delay: .2s; }
-.trade-hero-content > *:nth-child(3) { animation-delay: .34s; }
-.trade-hero-content > *:nth-child(4) { animation-delay: .48s; }
-.trade-hero-content > *:nth-child(5) { animation-delay: .62s; }
-.trade-hero-content > *:nth-child(6) { animation-delay: .76s; }
-
-@keyframes tradeHeroEnter {
-  from { opacity: 0; transform: translateY(28px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes tradeFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-13px); }
-}
-
-@keyframes tradeRotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 1050px) {
-  .trade-hero-visual {
-    right: -55px;
-    opacity: .55;
-    transform: translateY(-43%) scale(.85);
-  }
-
-  .trade-hero-content {
-    max-width: 100%;
-  }
-
-  .trade-process-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 760px) {
-  .trade-page .section-padding {
-    padding: 72px 0;
-  }
-
-  .trade-container {
-    width: min(100% - 36px, 600px);
-  }
-
-  .trade-hero {
-    min-height: 680px;
-  }
-
-  .trade-hero-content {
-    padding-top: 55px;
-    padding-bottom: 75px;
-  }
-
-  .trade-hero-visual {
-    width: 260px;
-    height: 260px;
-    top: auto;
-    bottom: -38px;
-    right: -70px;
-    opacity: .22;
-    transform: none;
-  }
-
-  .ring-one { width: 230px; height: 230px; }
-  .ring-two { width: 175px; height: 175px; }
-  .trade-visual-icon { width: 105px; height: 105px; }
-  .trade-floating-card { display: none; }
-
-  .trade-hero h1 {
-    font-size: clamp(39px, 10vw, 54px);
-    letter-spacing: -1.8px;
-  }
-
-  .trade-hero-content > p {
-    font-size: 15px;
-  }
-
-  .trade-intro-grid,
-  .trade-benefits-inner {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .trade-services-heading {
-    display: block;
-  }
-
-  .trade-services-heading > p {
-    margin-top: 17px;
-  }
-
-  .trade-category {
-    padding: 23px 18px;
-  }
-
-  .trade-category-heading {
-    grid-template-columns: 30px 48px 1fr;
-    gap: 11px;
-  }
-
-  .trade-category-icon {
-    width: 48px;
-    height: 48px;
-  }
-
-  .trade-category-title h3 {
-    font-size: 17px;
-  }
-
-  .trade-service-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px;
-  }
-
-  .trade-service-card {
-    padding: 17px 14px;
-  }
-
-  .trade-process-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .trade-cta-inner,
-  .trade-contact-inner {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .trade-contact-details {
-    text-align: left;
-  }
-}
-
-@media (max-width: 460px) {
-  .trade-hero-actions {
-    align-items: stretch;
-    flex-direction: column;
-    max-width: 280px;
-  }
-
-  .trade-service-grid,
-  .trade-process-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .trade-category-heading {
-    grid-template-columns: 28px 1fr;
-  }
-
-  .trade-category-icon {
-    display: none;
-  }
-
-  .trade-category-title {
-    grid-column: 2;
-  }
-}
-
-/* REDUCED MOTION ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-  .trade-page *,
-  .trade-page *::before,
-  .trade-page *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  .trade-reveal {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* FIX: NAVBAR AND HERO OVERLAP */
-
-.trade-hero {
-  padding-top: 60px;
-  box-sizing: border-box;
-}
-
-@media (max-width: 760px) {
-  .trade-hero {
-    padding-top: 85px;
-  }
-}
-
-
-
-/* =========================================
-   TRADE INTRO BUTTON
-========================================= */
-
-.trade-text-link {
-  padding: 12px 17px;
-  border: 1.5px solid var(--trade-accent-dark);
-  border-radius: 4px;
-  transition: all .3s ease;
-}
-
-.trade-text-link:hover {
-  color: #fff;
-  background: var(--trade-accent-dark);
-  border-color: var(--trade-accent-dark);
-  transform: translateY(-3px);
-}
-
-.trade-text-link:hover svg {
-  transform: translateX(5px);
-}
-
-/* =========================================
-   TRADE GALLERY
-========================================= */
+/* =========================================================
+   GALLERY
+========================================================= */
 
 .trade-gallery {
   position: relative;
@@ -1074,9 +690,9 @@
   transform: rotate(45deg);
 }
 
-/* =========================================
+/* =========================================================
    IMAGE LIGHTBOX
-========================================= */
+========================================================= */
 
 .trade-lightbox {
   position: fixed;
@@ -1203,9 +819,201 @@
   }
 }
 
-/* =========================================
-   TRADE CONTACT HEADING AND LAYOUT
-========================================= */
+/* =========================================================
+   PROCESS
+========================================================= */
+
+.trade-process {
+  background:
+    linear-gradient(rgba(6, 9, 53, .78), rgba(26, 7, 59, .72)),
+    url("../../assets/images/building2.jpg") center/cover no-repeat;
+}
+
+.trade-approach-heading {
+  max-width: 700px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.trade-approach-heading .trade-label {
+  color: var(--trade-accent-light);
+}
+
+.trade-approach-heading h2 {
+  color: #fff;
+}
+
+.trade-approach-heading h2 span {
+  color: var(--trade-accent-light);
+}
+
+.trade-approach-heading p {
+  margin: 17px auto 0;
+  max-width: 600px;
+  color: rgba(255,255,255,.78);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.trade-process-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.trade-process-card {
+  padding: 24px 20px;
+  min-height: 235px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 7px;
+  background: rgba(255,255,255,.96);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.trade-process-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(0,0,0,.16);
+}
+
+.trade-process-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  color: var(--trade-accent-dark);
+}
+
+.trade-process-top span {
+  color: #c4cbd3;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.trade-process-card h3 {
+  margin: 0 0 10px;
+  color: var(--trade-navy);
+  font-size: 18px;
+}
+
+.trade-process-card p {
+  margin: 0;
+  color: var(--trade-text);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+/* =========================================================
+   BENEFITS
+========================================================= */
+
+.trade-benefits {
+  background:
+    linear-gradient(rgba(247,248,250,.92), rgba(247,248,250,.92)),
+    url("../../assets/images/trade.jpg") center/cover no-repeat;
+}
+
+.trade-benefits-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+}
+
+.trade-benefits-description {
+  max-width: 500px;
+  margin: 20px 0 0;
+  color: var(--trade-text);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.trade-benefits-list {
+  display: grid;
+  gap: 19px;
+}
+
+.trade-benefits-list div {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #34465a;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.trade-benefits-list svg {
+  flex-shrink: 0;
+  color: var(--trade-accent-dark);
+}
+
+/* =========================================================
+   CTA
+========================================================= */
+
+.trade-cta {
+  position: relative;
+  overflow: hidden;
+  padding: 82px 0;
+  color: #fff;
+  background:
+    radial-gradient(circle at 90% 20%, rgba(245,189,88,.18), transparent 28%),
+    linear-gradient(115deg, #0a1b31, #153957);
+}
+
+.trade-cta::after {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  right: -100px;
+  bottom: -250px;
+  border: 1px solid rgba(245,189,88,.25);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgba(245,189,88,.035),
+    0 0 0 75px rgba(245,189,88,.025);
+}
+
+.trade-cta-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.trade-cta-inner > div > span {
+  color: var(--trade-accent-light);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.trade-cta h2 {
+  margin: 17px 0 13px;
+  font-size: clamp(32px, 4vw, 47px);
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.trade-cta p {
+  max-width: 560px;
+  margin: 0;
+  color: rgba(255,255,255,.72);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.trade-cta-btn {
+  flex-shrink: 0;
+  background: var(--trade-accent);
+  color: #fff;
+}
+
+/* =========================================================
+   CONTACT SECTION
+========================================================= */
 
 .trade-contact {
   position: relative;
@@ -1245,6 +1053,8 @@
   gap: 28px;
   align-items: stretch;
 }
+
+/* CONTACT INFORMATION */
 
 .trade-contact-info {
   position: relative;
@@ -1332,6 +1142,8 @@
 }
 
 .trade-contact-details {
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: 19px;
   text-align: left;
@@ -1379,9 +1191,9 @@
   color: var(--trade-accent-light);
 }
 
-/* =========================================
-   TRADE CONTACT FORM
-========================================= */
+/* =========================================================
+   CONTACT FORM
+========================================================= */
 
 .trade-contact-form-wrapper {
   padding: 40px;
@@ -1454,7 +1266,10 @@
   outline: none;
   font-family: inherit;
   font-size: 12px;
-  transition: border-color .3s ease, box-shadow .3s ease, background .3s ease;
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease,
+    background .3s ease;
 }
 
 .trade-form-group input,
@@ -1522,9 +1337,9 @@
   text-align: center;
 }
 
-/* =========================================
+/* =========================================================
    SCROLL REVEAL
-========================================= */
+========================================================= */
 
 .trade-reveal {
   opacity: 0;
@@ -1540,38 +1355,96 @@
   transform: translateY(0);
 }
 
-/* =========================================
-   SECTION BACKGROUND IMAGE EFFECTS
-   HERO REMAINS UNCHANGED
-========================================= */
+/* HERO ANIMATION */
 
-.trade-intro {
-  background:
-    linear-gradient(rgba(255,255,255,.88), rgba(255,255,255,.88)),
-    url("../../assets/images/trade.jpg") center/cover no-repeat;
+.trade-hero-content > * {
+  animation: tradeHeroEnter .85s ease both;
 }
 
-.trade-services {
-  background:
-    linear-gradient(rgba(7, 25, 62, 0.272), rgba(5, 21, 53, 0.326)),
-    url("../../assets/images/building1.jpg") center/cover fixed no-repeat;
+.trade-hero-content > *:nth-child(1) {
+  animation-delay: .08s;
 }
 
-.trade-process {
-  background:
-    linear-gradient(rgba(6, 9, 53, 0.313), rgba(26, 7, 59, 0.08)),
-    url("../../assets/images/building2.jpg") center/cover no-repeat;
+.trade-hero-content > *:nth-child(2) {
+  animation-delay: .2s;
 }
 
-.trade-benefits {
-  background:
-    linear-gradient(rgba(247,248,250,.89), rgba(247,248,250,.89)),
-    url("../../assets/images/trade.jpg") center/cover no-repeat;
+.trade-hero-content > *:nth-child(3) {
+  animation-delay: .34s;
 }
 
-/* =========================================
-   RESPONSIVE
-========================================= */
+.trade-hero-content > *:nth-child(4) {
+  animation-delay: .48s;
+}
+
+.trade-hero-content > *:nth-child(5) {
+  animation-delay: .62s;
+}
+
+.trade-hero-content > *:nth-child(6) {
+  animation-delay: .76s;
+}
+
+@keyframes tradeHeroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tradeFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-13px);
+  }
+}
+
+@keyframes tradeRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   RESPONSIVE — TABLETS
+========================================================= */
+
+@media (max-width: 1050px) {
+  .trade-hero-visual {
+    right: -55px;
+    opacity: .55;
+    transform: translateY(-43%) scale(.85);
+  }
+
+  .trade-hero-content {
+    max-width: 100%;
+  }
+
+  .trade-process-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .trade-intro-grid,
+  .trade-benefits-inner {
+    gap: 45px;
+  }
+
+  .trade-contact-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+}
 
 @media (max-width: 900px) {
   .trade-gallery-grid {
@@ -1586,7 +1459,127 @@
   .trade-contact-info {
     padding: 35px;
   }
+
+  .trade-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 760px) {
+  .trade-page .section-padding {
+    padding: 72px 0;
+  }
+
+  .trade-container {
+    width: min(100% - 36px, 600px);
+  }
+
+  .trade-hero {
+    min-height: 680px;
+    padding-top: 85px;
+  }
+
+  .trade-hero-content {
+    padding-top: 55px;
+    padding-bottom: 75px;
+  }
+
+  .trade-hero-visual {
+    width: 260px;
+    height: 260px;
+    top: auto;
+    bottom: -38px;
+    right: -70px;
+    opacity: .22;
+    transform: none;
+  }
+
+  .ring-one {
+    width: 230px;
+    height: 230px;
+  }
+
+  .ring-two {
+    width: 175px;
+    height: 175px;
+  }
+
+  .trade-visual-icon {
+    width: 105px;
+    height: 105px;
+  }
+
+  .trade-floating-card {
+    display: none;
+  }
+
+  .trade-hero h1 {
+    font-size: clamp(39px, 10vw, 54px);
+    letter-spacing: -1.8px;
+  }
+
+  .trade-hero-content > p {
+    font-size: 15px;
+  }
+
+  .trade-intro-grid,
+  .trade-benefits-inner {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .trade-services-heading {
+    display: block;
+  }
+
+  .trade-services-heading > p {
+    margin-top: 17px;
+  }
+
+  .trade-category {
+    padding: 23px 18px;
+  }
+
+  .trade-category-heading {
+    grid-template-columns: 30px 48px 1fr;
+    gap: 11px;
+  }
+
+  .trade-category-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .trade-category-title h3 {
+    font-size: 17px;
+  }
+
+  .trade-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .trade-service-card {
+    padding: 17px 14px;
+  }
+
+  .trade-process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trade-cta-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE — SMALL MOBILE
+========================================================= */
 
 @media (max-width: 600px) {
   .trade-gallery-heading {
@@ -1665,13 +1658,51 @@
   }
 }
 
+@media (max-width: 460px) {
+  .trade-hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+    max-width: 280px;
+  }
+
+  .trade-service-grid,
+  .trade-process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trade-category-heading {
+    grid-template-columns: 28px 1fr;
+  }
+
+  .trade-category-icon {
+    display: none;
+  }
+
+  .trade-category-title {
+    grid-column: 2;
+  }
+
+  .trade-hero-tags {
+    gap: 7px;
+  }
+
+  .trade-hero-tags span {
+    font-size: 11px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
 @media (prefers-reduced-motion: reduce) {
-  .trade-gallery-item,
-  .trade-gallery-item *,
-  .trade-lightbox *,
-  .trade-reveal {
-    animation: none !important;
-    transition: none !important;
+  .trade-page *,
+  .trade-page *::before,
+  .trade-page *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
   }
 
   .trade-reveal {

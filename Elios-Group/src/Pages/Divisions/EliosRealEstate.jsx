@@ -1,10 +1,13 @@
+
 import { useEffect, useState } from "react";
 import {
-  ArrowUpRight, ArrowRight, MapPinned, Trees, Building2, Factory,
+  ArrowUpRight, ArrowRight, MapPinned, Trees, Building2,
   ClipboardCheck, Search, Handshake, Home, Store, Warehouse,
-  Ruler, FileCheck2, Scale, TrendingUp, Landmark, Map, ShieldCheck,
-  CheckCircle2, Compass, BriefcaseBusiness, Users, X, ChevronLeft,
-  ChevronRight, Mail, Phone, MapPin, Send, Building, User, MessageSquare
+  Ruler, FileCheck2, Scale, TrendingUp, Landmark, Map,
+  ShieldCheck, CheckCircle2, Compass, BriefcaseBusiness,
+  Users, X, ChevronLeft, ChevronRight, Mail, Phone,
+  MapPin, Send, Building, User, MessageSquare, KeyRound,
+  ClipboardList
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import Navbar from "../../components/Navbar";
@@ -22,32 +25,38 @@ const galleryImages = [
   {
     src: landImage,
     title: "Land Acquisition",
-    description: "Land opportunities and plots for different development needs."
+    description:
+      "Land sourcing, surveyed plots and property opportunities for different development needs."
   },
   {
     src: residentialImage,
     title: "Residential Development",
-    description: "Residential spaces shaped around location and housing needs."
+    description:
+      "Residential spaces shaped around housing needs, location and intended use."
   },
   {
     src: commercialImage,
     title: "Commercial Properties",
-    description: "Property opportunities for offices, retail and business activities."
+    description:
+      "Property opportunities for offices, retail, shops and business activities."
   },
   {
     src: industrialImage,
     title: "Industrial & Logistics",
-    description: "Spaces for industrial, storage and logistics requirements."
+    description:
+      "Spaces for warehousing, industrial operations and logistics requirements."
   },
   {
     src: propertyImage,
     title: "Property Investment",
-    description: "Real estate opportunities supported by informed consideration."
+    description:
+      "Real estate opportunities supported by research and informed consideration."
   },
   {
     src: planningImage,
     title: "Land Use & Planning",
-    description: "Planning concepts that consider access, land use and facilities."
+    description:
+      "Planning concepts that consider land use, access and supporting facilities."
   }
 ];
 
@@ -134,20 +143,20 @@ function EliosRealEstate() {
     };
   }, [activeImage]);
 
-  // SERVICES
+  // REAL ESTATE SERVICES
   const services = [
     {
       number: "01",
-      title: "Land Acquisition, Planning and Sale",
+      title: "Land Sales & Acquisition",
       description:
-        "Land sourcing and transaction support, with attention to documentation, location and customer requirements.",
+        "Land sourcing, acquisition and transaction support guided by location, documentation and client requirements.",
       icon: MapPinned,
       items: [
         {
           icon: FileCheck2,
           title: "Surveyed and Titled Plots",
           description:
-            "Support in identifying plots with relevant survey and title documentation for review."
+            "Support in identifying surveyed plots with relevant title documentation for review."
         },
         {
           icon: Map,
@@ -157,15 +166,15 @@ function EliosRealEstate() {
         },
         {
           icon: Search,
-          title: "Land Sourcing for clients",
+          title: "Land Sourcing & Acquisition",
           description:
-            "Identification and sourcing of land opportunities according to location, size and intended use."
+            "Identification and sourcing of land according to location, size, budget and intended use."
         },
         {
           icon: ShieldCheck,
           title: "Land Due Diligence",
           description:
-            "Coordination of preliminary documentation checks and due diligence processes before decisions are made."
+            "Coordination of title searches, ownership checks, boundary reviews, zoning and permit-related checks."
         }
       ]
     },
@@ -173,53 +182,92 @@ function EliosRealEstate() {
       number: "02",
       title: "Property Development",
       description:
-        "Property development interests across residential, commercial and industrial or logistics spaces.",
+        "Development interests covering residential, commercial, industrial and logistics property opportunities.",
       icon: Building2,
       items: [
         {
           icon: Home,
           title: "Residential Development",
           description:
-            "Residential property development opportunities designed around housing needs and location."
+            "Residential development opportunities shaped around housing needs, location and affordability."
         },
         {
           icon: Store,
           title: "Commercial Development",
           description:
-            "Commercial property opportunities for businesses, offices and service-oriented activities."
+            "Commercial property opportunities for offices, retail, shops and business activities."
         },
         {
           icon: Warehouse,
-          title: "Industrial and Logistics Facilities",
+          title: "Industrial & Logistics Facilities",
           description:
-            "Property development opportunities for industrial, storage and logistics requirements."
+            "Development opportunities for warehouses, storage, distribution and industrial requirements."
         },
         {
           icon: Trees,
           title: "Master-Planned Communities",
           description:
-            "Planning-oriented development concepts that consider land use, access and supporting facilities."
+            "Planning-oriented development concepts considering land use, access and supporting facilities."
         },
         {
           icon: Handshake,
           title: "Development Partnerships",
           description:
-            "Exploration of partnerships with landowners, investors and other development stakeholders."
+            "Exploration of development partnerships with landowners, investors and relevant stakeholders."
         }
       ]
     },
     {
       number: "03",
-      title: "Valuation, Research and Advisory",
+      title: "Property Sales, Letting & Management",
       description:
-        "Property information and advisory support to help inform real estate decisions and investment planning.",
+        "Support relating to the sale, purchase, leasing, letting and management of residential and commercial property.",
+      icon: KeyRound,
+      items: [
+        {
+          icon: Home,
+          title: "Property Sales & Purchase",
+          description:
+            "Assistance in exploring residential and commercial property sale and purchase opportunities."
+        },
+        {
+          icon: KeyRound,
+          title: "Property Leasing & Letting",
+          description:
+            "Support for leasing and letting requirements involving suitable property spaces."
+        },
+        {
+          icon: Building,
+          title: "Residential & Commercial Premises",
+          description:
+            "Property interests including homes, offices, shops, showrooms and business premises."
+        },
+        {
+          icon: Warehouse,
+          title: "Warehouses & Distribution Centres",
+          description:
+            "Property sourcing and letting considerations for storage and distribution requirements."
+        },
+        {
+          icon: ClipboardList,
+          title: "Property Management",
+          description:
+            "Property management support and coordination based on the agreed scope of engagement."
+        }
+      ]
+    },
+    {
+      number: "04",
+      title: "Valuation, Research & Advisory",
+      description:
+        "Property research and advisory support to help clients assess opportunities and make informed real estate decisions.",
       icon: Scale,
       items: [
         {
           icon: ClipboardCheck,
           title: "Property Valuation",
           description:
-            "Property valuation coordination and related assessment services through appropriate professionals."
+            "Valuation coordination and related assessment services through appropriately qualified professionals."
         },
         {
           icon: TrendingUp,
@@ -231,11 +279,17 @@ function EliosRealEstate() {
           icon: Ruler,
           title: "Feasibility Assessment",
           description:
-            "Assessment of project considerations, intended use and potential development requirements."
+            "Review of project considerations, intended use and potential development requirements."
+        },
+        {
+          icon: Compass,
+          title: "Highest-and-Best-Use Analysis",
+          description:
+            "Assessment of potential land or property uses in relation to relevant site and market considerations."
         },
         {
           icon: BriefcaseBusiness,
-          title: "Land and properties Investment Advisory",
+          title: "Investment Advisory",
           description:
             "Real estate investment guidance and advisory coordination based on client objectives."
         }
@@ -243,7 +297,7 @@ function EliosRealEstate() {
     }
   ];
 
-  // PROCESS
+  // OUR APPROACH
   const process = [
     {
       number: "01",
@@ -256,14 +310,14 @@ function EliosRealEstate() {
       number: "02",
       title: "Explore",
       description:
-        "We identify relevant land or property opportunities for further consideration.",
+        "We identify relevant land, property or development opportunities for consideration.",
       icon: Search
     },
     {
       number: "03",
       title: "Review",
       description:
-        "We encourage appropriate documentation review and due diligence before commitments.",
+        "We encourage appropriate documentation checks and due diligence before commitments.",
       icon: FileCheck2
     },
     {
@@ -297,7 +351,7 @@ function EliosRealEstate() {
 Company: ${form.company}
 Email: ${form.email}
 Phone: ${form.phone}
-Service: ${form.service}
+Area of Interest: ${form.service}
 
 Message:
 ${form.message}`
@@ -328,7 +382,6 @@ ${form.message}`
           <div className="estate-glow estate-glow-two" />
 
           <div className="estate-container estate-hero-content">
-
             <div className="estate-breadcrumb">
               <Link to="/">Home</Link>
               <span>/</span>
@@ -338,7 +391,7 @@ ${form.message}`
             </div>
 
             <span className="estate-eyebrow">
-              ELIOS REAL ESTATE
+              ELIOS REAL ESTATE & HOUSING
             </span>
 
             <h1>
@@ -348,35 +401,31 @@ ${form.message}`
             </h1>
 
             <p>
-              Real estate interests spanning land acquisition, property
-              development, valuation, market research and investment advisory.
+              Quality, affordable spaces where people build, live, work and
+              grow. We focus on land acquisition, property development,
+              property sales and letting, management, research and advisory.
             </p>
 
             <div className="estate-hero-actions">
-
               <a href="#estate-services" className="estate-primary-btn">
                 Explore Our Services
                 <ArrowUpRight size={18} />
               </a>
 
-              {/* TALK TO OUR TEAM - SCROLLS TO ELIOS REAL ESTATE CONTACT */}
               <a href="#estate-contact" className="estate-secondary-btn">
                 Talk to Our Team
                 <ArrowRight size={18} />
               </a>
-
             </div>
 
             <div className="estate-hero-tags">
-              <span>Land Opportunities</span>
+              <span>Land & Acquisition</span>
               <span>Property Development</span>
-              <span>Real Estate Advisory</span>
+              <span>Sales, Letting & Management</span>
             </div>
-
           </div>
 
           <div className="estate-hero-visual" aria-hidden="true">
-
             <div className="estate-building-back building-back-one" />
             <div className="estate-building-back building-back-two" />
 
@@ -405,47 +454,50 @@ ${form.message}`
               <TrendingUp size={18} />
               <span>Development Potential</span>
             </div>
-
           </div>
 
           <div className="estate-rainbow-line" />
         </section>
 
-        {/* INTRO */}
+        {/* INTRODUCTION */}
         <section className="estate-intro section-padding">
           <div className="estate-container estate-intro-grid">
-
             <div className="estate-section-heading">
               <span className="estate-label">
                 ABOUT THE DIVISION
               </span>
 
               <h2>
-                Real estate opportunities shaped by
-                <span> informed decisions.</span>
+                Quality spaces.
+                <span> Informed property decisions.</span>
               </h2>
             </div>
 
             <div className="estate-intro-text">
-
               <p>
-                Elios Real Estate focuses on land acquisition and sale,
-                property development, and valuation, research and advisory services.
+                ELIOS Real Estate and Housing focuses on land sales and
+                acquisition, property development, property sales, leasing,
+                letting and management, as well as valuation, research and
+                advisory services.
               </p>
 
               <p>
-                Our approach is grounded in understanding each client's
-                objectives, considering relevant property information and
-                encouraging proper review before important real estate decisions.
+                Our approach is built around understanding client requirements,
+                considering relevant property information and encouraging
+                responsible review of documentation before important real
+                estate decisions.
+              </p>
+
+              <p>
+                We aim to support access to quality, affordable spaces for
+                residential, commercial, industrial and other property needs.
               </p>
 
               <a href="#estate-services" className="estate-text-link">
                 Discover our capabilities
                 <ArrowRight size={17} />
               </a>
-
             </div>
-
           </div>
         </section>
 
@@ -455,7 +507,6 @@ ${form.message}`
           id="estate-services"
         >
           <div className="estate-container">
-
             <div className="estate-section-heading estate-services-heading">
               <div>
                 <span className="estate-label">WHAT WE DO</span>
@@ -467,13 +518,12 @@ ${form.message}`
               </div>
 
               <p>
-                Explore our key areas of focus across land, property and
-                real estate advisory.
+                Explore our areas of focus across land acquisition, property
+                development, property transactions and real estate advisory.
               </p>
             </div>
 
             <div className="estate-service-grid">
-
               {services.map((service) => {
                 const ServiceIcon = service.icon;
 
@@ -482,7 +532,6 @@ ${form.message}`
                     className="estate-service-card"
                     key={service.number}
                   >
-
                     <div className="estate-service-card-head">
                       <div className="estate-service-main-icon">
                         <ServiceIcon size={28} />
@@ -498,7 +547,6 @@ ${form.message}`
                     </p>
 
                     <div className="estate-service-items">
-
                       {service.items.map((item) => {
                         const ItemIcon = item.icon;
 
@@ -518,12 +566,10 @@ ${form.message}`
                           </div>
                         );
                       })}
-
                     </div>
                   </article>
                 );
               })}
-
             </div>
           </div>
         </section>
@@ -531,7 +577,6 @@ ${form.message}`
         {/* GALLERY */}
         <section className="estate-gallery-section section-padding">
           <div className="estate-container">
-
             <div className="estate-section-heading estate-gallery-heading">
               <span className="estate-label">
                 PROPERTY & DEVELOPMENT
@@ -543,13 +588,12 @@ ${form.message}`
               </h2>
 
               <p>
-                A visual look at the types of land and property opportunities
-                within our areas of interest.
+                A visual look at the types of land, property and development
+                opportunities within our areas of interest.
               </p>
             </div>
 
             <div className="estate-gallery-grid">
-
               {galleryImages.map((item, index) => (
                 <button
                   className={`estate-gallery-card estate-gallery-card-${index + 1}`}
@@ -572,7 +616,6 @@ ${form.message}`
                   </span>
                 </button>
               ))}
-
             </div>
           </div>
         </section>
@@ -580,7 +623,6 @@ ${form.message}`
         {/* PROCESS */}
         <section className="estate-process section-padding">
           <div className="estate-container">
-
             <div className="estate-section-heading estate-process-heading">
               <span className="estate-label">OUR APPROACH</span>
 
@@ -590,13 +632,12 @@ ${form.message}`
               </h2>
 
               <p>
-                A considered process helps keep property discussions clear
-                and organised.
+                A considered process helps keep property discussions clear,
+                organised and focused on the client's requirements.
               </p>
             </div>
 
             <div className="estate-process-grid">
-
               {process.map((step) => {
                 const StepIcon = step.icon;
 
@@ -618,7 +659,6 @@ ${form.message}`
                   </article>
                 );
               })}
-
             </div>
           </div>
         </section>
@@ -626,7 +666,6 @@ ${form.message}`
         {/* VALUES */}
         <section className="estate-values section-padding">
           <div className="estate-container estate-values-inner">
-
             <div>
               <span className="estate-label">
                 THE ELIOS APPROACH
@@ -638,13 +677,14 @@ ${form.message}`
               </h2>
 
               <p>
-                We value transparency, responsible engagement and clear
-                communication when exploring land and property opportunities.
+                We value integrity, reliability, responsible engagement and
+                clear communication when exploring land and property
+                opportunities. Our approach encourages proper documentation
+                review and collaboration with relevant professionals.
               </p>
             </div>
 
             <div className="estate-value-points">
-
               <div>
                 <ShieldCheck size={22} />
                 <span>Attention to documentation and due diligence</span>
@@ -665,6 +705,15 @@ ${form.message}`
                 <span>Long-term perspective on property value</span>
               </div>
 
+              <div>
+                <CheckCircle2 size={22} />
+                <span>Integrity and responsible business practices</span>
+              </div>
+
+              <div>
+                <Users size={22} />
+                <span>Client-focused property solutions</span>
+              </div>
             </div>
           </div>
         </section>
@@ -672,7 +721,6 @@ ${form.message}`
         {/* CTA */}
         <section className="estate-cta">
           <div className="estate-container estate-cta-inner">
-
             <div>
               <span className="estate-label">
                 LET'S EXPLORE THE POSSIBILITIES
@@ -682,7 +730,7 @@ ${form.message}`
 
               <p>
                 Tell us what you are looking for and start a conversation
-                with Elios Real Estate.
+                with ELIOS Real Estate and Housing.
               </p>
             </div>
 
@@ -690,11 +738,10 @@ ${form.message}`
               Contact Elios
               <ArrowUpRight size={18} />
             </a>
-
           </div>
         </section>
 
-        {/* ELIOS REAL ESTATE CONTACT */}
+        {/* CONTACT */}
         <section
           className="estate-contact section-padding"
           id="estate-contact"
@@ -703,7 +750,6 @@ ${form.message}`
 
             {/* CONTACT INFORMATION */}
             <div className="estate-contact-copy">
-
               <span className="estate-label">
                 CONTACT ELIOS REAL ESTATE
               </span>
@@ -715,12 +761,11 @@ ${form.message}`
 
               <p>
                 Have a question, land requirement, development idea or
-                investment opportunity? Send our team a message.
+                property management enquiry? Send our team a message.
                 We would be glad to hear from you.
               </p>
 
               <div className="estate-contact-details">
-
                 <div>
                   <span className="estate-contact-icon">
                     <Mail size={19} />
@@ -728,7 +773,11 @@ ${form.message}`
 
                   <span>
                     <small>EMAIL ADDRESS</small>
-                    <strong>estate@eliosgroups.com</strong>
+                    <strong>
+                      <a href="mailto:estate@eliosgroups.com">
+                        estate@eliosgroups.com
+                      </a>
+                    </strong>
                   </span>
                 </div>
 
@@ -765,17 +814,15 @@ ${form.message}`
 
                   <span>
                     <small>POSTAL ADDRESS</small>
-                    <strong>P.O Box 35777</strong>
+                    <strong>P.O. Box 35777, Dar es Salaam</strong>
                   </span>
                 </div>
-
               </div>
 
               <div className="estate-contact-note">
                 <CheckCircle2 size={18} />
                 Clear communication. Responsible property engagement.
               </div>
-
             </div>
 
             {/* CONTACT FORM */}
@@ -783,7 +830,6 @@ ${form.message}`
               className="estate-contact-form"
               onSubmit={submitForm}
             >
-
               <div className="estate-form-heading">
                 <span>PROPERTY ENQUIRY</span>
                 <h3>Send us a message</h3>
@@ -794,7 +840,6 @@ ${form.message}`
               </div>
 
               <div className="estate-form-grid">
-
                 <label>
                   <span>Full Name *</span>
 
@@ -802,10 +847,12 @@ ${form.message}`
                     <User size={17} />
 
                     <input
+                      type="text"
                       name="name"
                       value={form.name}
                       onChange={updateForm}
                       placeholder="Your full name"
+                      autoComplete="name"
                       required
                     />
                   </div>
@@ -818,10 +865,12 @@ ${form.message}`
                     <Building size={17} />
 
                     <input
+                      type="text"
                       name="company"
                       value={form.company}
                       onChange={updateForm}
                       placeholder="Company name"
+                      autoComplete="organization"
                     />
                   </div>
                 </label>
@@ -838,6 +887,7 @@ ${form.message}`
                       value={form.email}
                       onChange={updateForm}
                       placeholder="name@example.com"
+                      autoComplete="email"
                       required
                     />
                   </div>
@@ -855,6 +905,7 @@ ${form.message}`
                       value={form.phone}
                       onChange={updateForm}
                       placeholder="+255 ..."
+                      autoComplete="tel"
                     />
                   </div>
                 </label>
@@ -869,11 +920,18 @@ ${form.message}`
                     required
                   >
                     <option value="">Select a service</option>
-                    <option>Land Acquisition, Planning and Sale</option>
+                    <option>Land Sales and Acquisition</option>
+                    <option>Land Due Diligence</option>
                     <option>Residential Property Development</option>
                     <option>Commercial Property Development</option>
                     <option>Industrial and Logistics Facilities</option>
-                    <option>Valuation, Research and Advisory</option>
+                    <option>Property Sales and Purchase</option>
+                    <option>Property Leasing and Letting</option>
+                    <option>Property Management</option>
+                    <option>Property Valuation</option>
+                    <option>Market Research and Feasibility</option>
+                    <option>Highest-and-Best-Use Analysis</option>
+                    <option>Real Estate Investment Advisory</option>
                     <option>Development Partnership</option>
                     <option>Other Enquiry</option>
                   </select>
@@ -884,6 +942,7 @@ ${form.message}`
 
                   <input
                     className="estate-plain-input"
+                    type="text"
                     name="subject"
                     value={form.subject}
                     onChange={updateForm}
@@ -907,7 +966,6 @@ ${form.message}`
                     />
                   </div>
                 </label>
-
               </div>
 
               <button type="submit" className="estate-submit-btn">
@@ -916,14 +974,12 @@ ${form.message}`
               </button>
 
               <small className="estate-form-disclaimer">
-                Your email application will open with your enquiry details ready to send.
+                Your email application will open with your enquiry details
+                ready to send.
               </small>
-
             </form>
-
           </div>
         </section>
-
       </main>
 
       {/* IMAGE LIGHTBOX */}
@@ -935,11 +991,11 @@ ${form.message}`
           aria-label="Real estate gallery image"
           onClick={() => setActiveImage(null)}
         >
-
           <button
             className="estate-lightbox-close"
             onClick={() => setActiveImage(null)}
             aria-label="Close image viewer"
+            type="button"
           >
             <X size={25} />
           </button>
@@ -951,6 +1007,7 @@ ${form.message}`
               changeImage(-1);
             }}
             aria-label="Previous image"
+            type="button"
           >
             <ChevronLeft size={30} />
           </button>
@@ -966,7 +1023,6 @@ ${form.message}`
 
             <div>
               <strong>{galleryImages[activeImage].title}</strong>
-
               <p>{galleryImages[activeImage].description}</p>
 
               <small>
@@ -982,10 +1038,10 @@ ${form.message}`
               changeImage(1);
             }}
             aria-label="Next image"
+            type="button"
           >
             <ChevronRight size={30} />
           </button>
-
         </div>
       )}
 
