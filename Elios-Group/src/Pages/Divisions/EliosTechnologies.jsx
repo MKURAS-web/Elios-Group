@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 
 import {
@@ -39,7 +40,6 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
-  Building2,
   Globe2
 } from "lucide-react";
 
@@ -60,6 +60,85 @@ import "./EliosTechnologies.css";
 function EliosTechnologies() {
   const [selectedImage, setSelectedImage] = useState(null);
 
+  // TECHNOLOGY CONTACT FORM STATES
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+
+  // TECHNOLOGY CONTACT FORM SUBMISSION
+  const handleTechnologySubmit = async (event) => {
+    event.preventDefault();
+
+    setIsSubmitting(true);
+    setSubmitted(false);
+    setErrorMessage("");
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    const name = formData.get("name")?.trim();
+    const email = formData.get("email")?.trim();
+    const phone = formData.get("phone")?.trim();
+    const company = formData.get("company")?.trim();
+    const service = formData.get("service")?.trim();
+    const subject = formData.get("subject")?.trim();
+    const projectDetails = formData.get("message")?.trim();
+
+    const message = `
+Service Required: ${service}
+
+Company / Organisation: ${company || "Not provided"}
+
+Project Details:
+${projectDetails}
+    `.trim();
+
+    try {
+      const response = await fetch(
+        "http://127.0.0.1:8000/api/contact",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            phone,
+            division: "technology",
+            subject: subject || service,
+            message,
+          }),
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.message ||
+            "Failed to submit your technology inquiry."
+        );
+      }
+
+      setSubmitted(true);
+      form.reset();
+
+    } catch (error) {
+      console.error("Technology inquiry error:", error);
+
+      setErrorMessage(
+        error.message ||
+          "Something went wrong. Please try again later."
+      );
+
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  // SCROLL ANIMATIONS
   useEffect(() => {
     const elements = document.querySelectorAll(
       ".technology-intro-grid > *, .technology-services-heading > *, .technology-service-group, .technology-gallery-heading > *, .technology-gallery-item, .technology-approach-heading, .technology-approach-card, .technology-benefits-inner > *, .technology-cta-inner > *, .technology-contact-heading > *, .technology-contact-layout > *"
@@ -79,13 +158,17 @@ function EliosTechnologies() {
 
     elements.forEach((element, index) => {
       element.classList.add("reveal-on-scroll");
-      element.style.setProperty("--reveal-delay", `${(index % 4) * 100}ms`);
+      element.style.setProperty(
+        "--reveal-delay",
+        `${(index % 4) * 100}ms`
+      );
       observer.observe(element);
     });
 
     return () => observer.disconnect();
   }, []);
 
+  // TECHNOLOGY SERVICE GROUPS
   const serviceGroups = [
     {
       number: "01",
@@ -341,6 +424,7 @@ function EliosTechnologies() {
     }
   ];
 
+  // OUR APPROACH
   const approach = [
     {
       number: "01",
@@ -379,6 +463,7 @@ function EliosTechnologies() {
     }
   ];
 
+  // TECHNOLOGY GALLERY
   const technologyGallery = [
     {
       image: networkingImage,
@@ -424,6 +509,7 @@ function EliosTechnologies() {
     }
   ];
 
+  // GALLERY NAVIGATION
   const showNextImage = () => {
     setSelectedImage((current) =>
       current === null ? 0 : (current + 1) % technologyGallery.length
@@ -434,10 +520,12 @@ function EliosTechnologies() {
     setSelectedImage((current) =>
       current === null
         ? 0
-        : (current - 1 + technologyGallery.length) % technologyGallery.length
+        : (current - 1 + technologyGallery.length) %
+          technologyGallery.length
     );
   };
 
+  // LIGHTBOX KEYBOARD CONTROLS
   useEffect(() => {
     if (selectedImage === null) return;
 
@@ -463,6 +551,7 @@ function EliosTechnologies() {
       <Navbar />
 
       <main className="technology-page">
+
         {/* HERO */}
         <section className="technology-hero">
           <div className="technology-hero-overlay"></div>
@@ -585,7 +674,9 @@ function EliosTechnologies() {
           <div className="technology-container technology-audience-inner">
             <div>
               <span className="technology-label">WHO WE SERVE</span>
-              <h2>Technology for organisations that move Tanzania forward.</h2>
+              <h2>
+                Technology for organisations that move Tanzania forward.
+              </h2>
             </div>
 
             <p>
@@ -708,10 +799,8 @@ function EliosTechnologies() {
                     loading="lazy"
                   />
 
-                  {/* Dark image overlay */}
                   <span className="technology-gallery-overlay"></span>
 
-                  {/* Caption - same structure as Elios Energies */}
                   <span className="technology-gallery-caption">
                     <small>{item.category}</small>
 
@@ -960,6 +1049,8 @@ function EliosTechnologies() {
             </div>
 
             <div className="technology-contact-layout">
+
+              {/* CONTACT INFORMATION */}
               <div className="technology-contact-info">
                 <span className="technology-contact-tag">
                   ELIOS TECHNOLOGIES
@@ -1028,7 +1119,9 @@ function EliosTechnologies() {
 
                     <div>
                       <small>TECHNOLOGY DIVISION PHONE</small>
-                      <a href="tel:+255669088271">+255 669 088 271</a>
+                      <a href="tel:+255669088271">
+                        +255 669 088 271
+                      </a>
                     </div>
                   </div>
 
@@ -1064,12 +1157,10 @@ function EliosTechnologies() {
                       <span>Dar es Salaam & Morogoro</span>
                     </div>
                   </div>
-
-              
                 </div>
               </div>
 
-              {/* CONTACT FORM */}
+              {/* TECHNOLOGY CONTACT FORM */}
               <div className="technology-contact-form-wrapper">
                 <div className="technology-form-heading">
                   <span>TECHNOLOGY INQUIRY</span>
@@ -1083,9 +1174,7 @@ function EliosTechnologies() {
 
                 <form
                   className="technology-contact-form"
-                  action="mailto:technology@eliosgroups.com"
-                  method="post"
-                  encType="text/plain"
+                  onSubmit={handleTechnologySubmit}
                 >
                   <div className="technology-form-row">
                     <div className="technology-form-group">
@@ -1096,7 +1185,7 @@ function EliosTechnologies() {
                       <input
                         type="text"
                         id="technology-name"
-                        name="Full Name"
+                        name="name"
                         placeholder="Enter your full name"
                         required
                       />
@@ -1110,7 +1199,7 @@ function EliosTechnologies() {
                       <input
                         type="text"
                         id="technology-company"
-                        name="Company"
+                        name="company"
                         placeholder="Your company name"
                       />
                     </div>
@@ -1125,7 +1214,7 @@ function EliosTechnologies() {
                       <input
                         type="email"
                         id="technology-email"
-                        name="Email"
+                        name="email"
                         placeholder="example@company.com"
                         required
                       />
@@ -1139,7 +1228,7 @@ function EliosTechnologies() {
                       <input
                         type="tel"
                         id="technology-phone"
-                        name="Phone Number"
+                        name="phone"
                         placeholder="+255 ..."
                         required
                       />
@@ -1153,7 +1242,7 @@ function EliosTechnologies() {
 
                     <select
                       id="technology-service"
-                      name="Service Required"
+                      name="service"
                       defaultValue=""
                       required
                     >
@@ -1172,12 +1261,14 @@ function EliosTechnologies() {
                   </div>
 
                   <div className="technology-form-group">
-                    <label htmlFor="technology-subject">Subject</label>
+                    <label htmlFor="technology-subject">
+                      Subject
+                    </label>
 
                     <input
                       type="text"
                       id="technology-subject"
-                      name="Subject"
+                      name="subject"
                       placeholder="What is your inquiry about?"
                     />
                   </div>
@@ -1189,19 +1280,42 @@ function EliosTechnologies() {
 
                     <textarea
                       id="technology-message"
-                      name="Project Details"
+                      name="message"
                       rows="5"
                       placeholder="Tell us about your project, requirements or technical needs..."
                       required
                     ></textarea>
                   </div>
 
+                  {/* SUCCESS MESSAGE */}
+                  {submitted && (
+                    <div className="technology-form-success">
+                      <CheckCircle2 size={20} />
+                      <span>
+                        Your technology inquiry has been submitted
+                        successfully. Our team will get back to you.
+                      </span>
+                    </div>
+                  )}
+
+                  {/* ERROR MESSAGE */}
+                  {errorMessage && (
+                    <div className="technology-form-error">
+                      {errorMessage}
+                    </div>
+                  )}
+
+                  {/* SUBMIT BUTTON */}
                   <button
                     type="submit"
                     className="technology-form-submit"
+                    disabled={isSubmitting}
                   >
-                    Send Technology Inquiry
-                    <ArrowRight size={19} />
+                    {isSubmitting
+                      ? "Sending..."
+                      : "Send Technology Inquiry"}
+
+                    {!isSubmitting && <ArrowRight size={19} />}
                   </button>
 
                   <p className="technology-form-note">

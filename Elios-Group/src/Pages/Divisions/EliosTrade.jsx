@@ -432,6 +432,78 @@ const gallery = [
 function EliosTrade() {
   const [selectedImage, setSelectedImage] = useState(null);
 
+  // FORM SUBMISSION STATES
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+
+  // TRADE CONTACT FORM SUBMISSION
+  const handleTradeSubmit = async (event) => {
+    event.preventDefault();
+
+    setIsSubmitting(true);
+    setSubmitted(false);
+    setErrorMessage("");
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    const payload = {
+      name: formData.get("Full Name")?.trim(),
+      email: formData.get("Email")?.trim(),
+      phone: formData.get("Phone Number")?.trim(),
+      division: "trade",
+      subject:
+        formData.get("Subject")?.trim() ||
+        formData.get("Supply Category"),
+      message: [
+        `Company / Organisation: ${formData.get("Company") || "Not provided"}`,
+        `Supply Category: ${formData.get("Supply Category")}`,
+        "",
+        "Product Specifications / Requirements:",
+        formData.get("Requirements")
+      ].join("\n")
+    };
+
+    try {
+      const response = await fetch("http://127.0.0.1:8000/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        if (response.status === 422 && result.errors) {
+          const firstError = Object.values(result.errors).flat()[0];
+
+          throw new Error(
+            firstError || "Please check the information you entered."
+          );
+        }
+
+        throw new Error(
+          result.message ||
+            "Unable to send your supply inquiry. Please try again."
+        );
+      }
+
+      setSubmitted(true);
+      form.reset();
+    } catch (error) {
+      setErrorMessage(
+        error.message ||
+          "Something went wrong. Please try again later."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   // SCROLL REVEAL
   useEffect(() => {
     const elements = document.querySelectorAll(`
@@ -1086,9 +1158,7 @@ function EliosTrade() {
 
                 <form
                   className="trade-contact-form"
-                  action="mailto:info@eliosgroups.com"
-                  method="post"
-                  encType="text/plain"
+                  onSubmit={handleTradeSubmit}
                 >
                   <div className="trade-form-row">
                     <div className="trade-form-group">
@@ -1201,9 +1271,40 @@ function EliosTrade() {
                     />
                   </div>
 
-                  <button type="submit" className="trade-form-submit">
-                    Send Supply Inquiry
-                    <ArrowRight size={19} />
+                  {/* SUCCESS MESSAGE */}
+                  {submitted && (
+                    <div
+                      className="trade-form-success"
+                      role="status"
+                    >
+                      <CheckCircle2 size={19} />
+                      <span>
+                        Your supply inquiry has been submitted successfully.
+                        Our team will contact you soon.
+                      </span>
+                    </div>
+                  )}
+
+                  {/* ERROR MESSAGE */}
+                  {errorMessage && (
+                    <div
+                      className="trade-form-error"
+                      role="alert"
+                    >
+                      {errorMessage}
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    className="trade-form-submit"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting
+                      ? "Sending Inquiry..."
+                      : "Send Supply Inquiry"}
+
+                    {!isSubmitting && <ArrowRight size={19} />}
                   </button>
 
                   <p className="trade-form-note">

@@ -73,6 +73,11 @@ function EliosRealEstate() {
     message: ""
   });
 
+  // FORM SUBMISSION STATES
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+
   // SCROLL REVEAL
   useEffect(() => {
     const elements = document.querySelectorAll(`
@@ -337,28 +342,83 @@ function EliosRealEstate() {
       ...previousForm,
       [name]: value
     }));
+
+    setSubmitted(false);
+    setErrorMessage("");
   };
 
-  const submitForm = (event) => {
+  // SEND ENQUIRY TO LARAVEL API
+  const submitForm = async (event) => {
     event.preventDefault();
 
-    const subject = encodeURIComponent(
-      form.subject || "Real Estate Enquiry"
-    );
+    setIsSubmitting(true);
+    setSubmitted(false);
+    setErrorMessage("");
 
-    const body = encodeURIComponent(
-      `Name: ${form.name}
-Company: ${form.company}
-Email: ${form.email}
-Phone: ${form.phone}
-Area of Interest: ${form.service}
+    const payload = {
+      name: form.name.trim(),
+      email: form.email.trim(),
+      phone: form.phone.trim(),
+      division: "real-estate",
+      subject: form.subject.trim() || form.service,
+      message: [
+        `Company / Organisation: ${form.company.trim() || "Not provided"}`,
+        `Area of Interest: ${form.service}`,
+        "",
+        "Message:",
+        form.message.trim()
+      ].join("\n")
+    };
 
-Message:
-${form.message}`
-    );
+    try {
+      const response = await fetch(
+        "http://127.0.0.1:8000/api/contact",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify(payload)
+        }
+      );
 
-    window.location.href =
-      `mailto:estate@eliosgroups.com?subject=${subject}&body=${body}`;
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        if (response.status === 422 && result.errors) {
+          const firstError = Object.values(result.errors).flat()[0];
+
+          throw new Error(
+            firstError || "Please check the information you entered."
+          );
+        }
+
+        throw new Error(
+          result.message ||
+          "Unable to send your enquiry. Please try again."
+        );
+      }
+
+      setSubmitted(true);
+
+      setForm({
+        name: "",
+        company: "",
+        email: "",
+        phone: "",
+        service: "",
+        subject: "",
+        message: ""
+      });
+    } catch (error) {
+      setErrorMessage(
+        error.message ||
+        "Something went wrong. Please try again later."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   // GALLERY NAVIGATION
@@ -835,7 +895,8 @@ ${form.message}`
                 <h3>Send us a message</h3>
 
                 <p>
-                  Fill in the details below and our team can follow up with you.
+                  Complete the form below and our team will receive your
+                  enquiry directly.
                 </p>
               </div>
 
@@ -968,14 +1029,44 @@ ${form.message}`
                 </label>
               </div>
 
-              <button type="submit" className="estate-submit-btn">
-                Send Enquiry
-                <Send size={17} />
+              {/* SUCCESS MESSAGE */}
+              {submitted && (
+                <div
+                  className="estate-form-success"
+                  role="status"
+                >
+                  <CheckCircle2 size={19} />
+
+                  <span>
+                    Your real estate enquiry has been submitted successfully.
+                    Our team will contact you soon.
+                  </span>
+                </div>
+              )}
+
+              {/* ERROR MESSAGE */}
+              {errorMessage && (
+                <div
+                  className="estate-form-error"
+                  role="alert"
+                >
+                  {errorMessage}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                className="estate-submit-btn"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? "Sending Enquiry..." : "Send Enquiry"}
+
+                {!isSubmitting && <Send size={17} />}
               </button>
 
               <small className="estate-form-disclaimer">
-                Your email application will open with your enquiry details
-                ready to send.
+                Your enquiry will be sent directly to the ELIOS Real Estate
+                team.
               </small>
             </form>
           </div>

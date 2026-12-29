@@ -23,7 +23,7 @@ const divisions = [
     name: "Elios Technologies",
     description:
       "Technology solutions, ICT infrastructure, networking, software development, cybersecurity and smart systems.",
-    email: "techonology@eliosgroups.com",
+    email: "technology@eliosgroups.com",
     phone: "+255 669 088 271",
     phoneLink: "+255669088271",
     path: "/portfolio/technologies#technology-contact",
@@ -74,7 +74,10 @@ function Contact() {
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // HANDLE FORM INPUTS
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -82,19 +85,69 @@ function Contact() {
       ...previous,
       [name]: value
     }));
+
+    setSubmitted(false);
+    setErrorMessage("");
   };
 
-  const handleSubmit = (e) => {
+  // SUBMIT FORM TO LARAVEL API
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const mailSubject = encodeURIComponent(formData.subject);
-    const mailBody = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    );
+    setIsSubmitting(true);
+    setSubmitted(false);
+    setErrorMessage("");
 
-    window.location.href = `mailto:info@eliosgroups.com?subject=${mailSubject}&body=${mailBody}`;
+    try {
+      const response = await fetch(
+        "http://127.0.0.1:8000/api/contact",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            ...formData,
+            division: "general"
+          })
+        }
+      );
 
-    setSubmitted(true);
+      const result = await response.json();
+
+      if (!response.ok) {
+        const validationError = result.errors
+          ? Object.values(result.errors)[0][0]
+          : null;
+
+        throw new Error(
+          validationError ||
+          result.message ||
+          "Something went wrong. Please try again."
+        );
+      }
+
+      setSubmitted(true);
+
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: ""
+      });
+
+    } catch (error) {
+      console.error("Contact form error:", error);
+
+      setErrorMessage(
+        error.message ||
+        "Unable to send your message. Please try again."
+      );
+
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -323,11 +376,19 @@ function Contact() {
                 <p>Fill in the form below and tell us how we can help.</p>
               </div>
 
+              {/* SUCCESS MESSAGE */}
               {submitted && (
                 <div className="contact-success-message">
                   <CheckCircle2 size={19} />
-                  Your email application has been opened. Please send
-                  the prepared message from your email application.
+                  Your message has been submitted successfully.
+                  Our team will get back to you soon.
+                </div>
+              )}
+
+              {/* ERROR MESSAGE */}
+              {errorMessage && (
+                <div className="contact-error-message">
+                  {errorMessage}
                 </div>
               )}
 
@@ -337,6 +398,7 @@ function Contact() {
 
                   <div className="contact-field">
                     <label htmlFor="contact-name">Full Name *</label>
+
                     <input
                       type="text"
                       id="contact-name"
@@ -350,6 +412,7 @@ function Contact() {
 
                   <div className="contact-field">
                     <label htmlFor="contact-email">Email Address *</label>
+
                     <input
                       type="email"
                       id="contact-email"
@@ -365,6 +428,7 @@ function Contact() {
 
                 <div className="contact-field">
                   <label htmlFor="contact-subject">Subject *</label>
+
                   <input
                     type="text"
                     id="contact-subject"
@@ -378,6 +442,7 @@ function Contact() {
 
                 <div className="contact-field">
                   <label htmlFor="contact-message">Your Message *</label>
+
                   <textarea
                     id="contact-message"
                     name="message"
@@ -389,14 +454,18 @@ function Contact() {
                   ></textarea>
                 </div>
 
-                <button type="submit" className="contact-submit-btn">
-                  Send Message
-                  <Send size={17} />
+                <button
+                  type="submit"
+                  className="contact-submit-btn"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? "Sending..." : "Send Message"}
+
+                  {!isSubmitting && <Send size={17} />}
                 </button>
 
                 <p className="contact-form-note">
-                  Your inquiry will be prepared using your default email
-                  application.
+                  Your enquiry will be sent directly to the ELIOS GROUP LIMITED team.
                 </p>
 
               </form>
@@ -500,7 +569,6 @@ function Contact() {
               </p>
             </div>
 
-            {/* GET IN TOUCH - SCROLLS TO CONTACT FORM */}
             <a
               href="#contact-form"
               className="contact-cta-btn"

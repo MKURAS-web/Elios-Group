@@ -631,3 +631,27 @@
     font-size: 29px;
   }
 }
+
+.contact-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.contact-error-banner {
+  display: flex;
+  align-items: center;
+  padding: 13px 16px;
+  margin-top: 15px;
+  border-radius: 6px;
+  background: #fff0f0;
+  border: 1px solid #f2b8b8;
+  color: #b42318;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.contact-success-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}

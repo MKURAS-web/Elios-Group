@@ -443,3 +443,43 @@
   }
 }
 
+
+
+/* =========================================
+   ELIOS ENERGIES - FORM API FEEDBACK
+========================================= */
+
+.energy-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.energy-form-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 16px;
+  margin: 16px 0;
+  border: 1px solid #b7e4c7;
+  border-radius: 7px;
+  background: #effaf3;
+  color: #176b3a;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.energy-form-success svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.energy-form-error {
+  padding: 13px 16px;
+  margin: 16px 0;
+  border: 1px solid #f2b8b8;
+  border-radius: 7px;
+  background: #fff0f0;
+  color: #b42318;
+  font-size: 14px;
+  line-height: 1.5;
+}

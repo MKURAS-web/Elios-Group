@@ -2267,3 +2267,43 @@
     transform: none;
   }
 }
+
+
+
+/* =========================================
+   TECHNOLOGY CONTACT FORM - API FEEDBACK
+========================================= */
+
+.technology-form-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.technology-form-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border-radius: 6px;
+  background: #eaf8ef;
+  border: 1px solid #b7e4c7;
+  color: #18743a;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.technology-form-success svg {
+  flex-shrink: 0;
+}
+
+.technology-form-error {
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border-radius: 6px;
+  background: #fff0f0;
+  border: 1px solid #f2b8b8;
+  color: #b42318;
+  font-size: 14px;
+  line-height: 1.5;
+}

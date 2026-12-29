@@ -23,6 +23,11 @@ import batteryImage from "../../assets/images/energy-gallery/battery.jpg";
 function EliosEnergies() {
   const [selectedGalleryItem, setSelectedGalleryItem] = useState(null);
 
+  // FORM SUBMISSION STATES
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+
   const gallery = [
     {
       image: solarPanelsImage,
@@ -62,6 +67,74 @@ function EliosEnergies() {
     }
   ];
 
+  // ENERGY CONTACT FORM SUBMISSION
+  const handleEnergySubmit = async (event) => {
+    event.preventDefault();
+
+    setIsSubmitting(true);
+    setSubmitted(false);
+    setErrorMessage("");
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    const payload = {
+      name: formData.get("Full Name")?.trim(),
+      email: formData.get("Email")?.trim(),
+      phone: formData.get("Phone")?.trim(),
+      division: "energy",
+      subject:
+        formData.get("Subject")?.trim() ||
+        formData.get("Energy Service"),
+      message: [
+        `Company / Organisation: ${formData.get("Company") || "Not provided"}`,
+        `Energy Service: ${formData.get("Energy Service")}`,
+        "",
+        "Customer Message:",
+        formData.get("Message")
+      ].join("\n")
+    };
+
+    try {
+      const response = await fetch("http://127.0.0.1:8000/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        if (response.status === 422 && result.errors) {
+          const firstError = Object.values(result.errors).flat()[0];
+
+          throw new Error(
+            firstError || "Please check the information you entered."
+          );
+        }
+
+        throw new Error(
+          result.message ||
+            "Unable to send your energy inquiry. Please try again."
+        );
+      }
+
+      setSubmitted(true);
+      form.reset();
+    } catch (error) {
+      setErrorMessage(
+        error.message ||
+          "Something went wrong. Please try again later."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  // SCROLL REVEAL
   useEffect(() => {
     const elements = document.querySelectorAll(`
       .energy-intro-grid > *,
@@ -93,6 +166,7 @@ function EliosEnergies() {
     return () => observer.disconnect();
   }, []);
 
+  // LIGHTBOX KEYBOARD AND SCROLL CONTROL
   useEffect(() => {
     if (selectedGalleryItem === null) return undefined;
 
@@ -704,16 +778,14 @@ function EliosEnergies() {
                   <h3>Tell us about your requirement</h3>
 
                   <p>
-                    Complete the form below and your email application
-                    will open with the inquiry details.
+                    Complete the form below and our team will receive
+                    your inquiry directly.
                   </p>
                 </div>
 
                 <form
                   className="energy-contact-form"
-                  action="mailto:energy@eliosgroups.com"
-                  method="post"
-                  encType="text/plain"
+                  onSubmit={handleEnergySubmit}
                 >
                   <div className="energy-form-row">
                     <label>
@@ -780,7 +852,6 @@ function EliosEnergies() {
                         type="text"
                         name="Subject"
                         placeholder="Inquiry subject"
-                        required
                       />
                     </label>
                   </div>
@@ -795,14 +866,37 @@ function EliosEnergies() {
                     />
                   </label>
 
-                  <button type="submit" className="energy-submit-btn">
-                    Send Inquiry <Send size={17} />
+                  {/* SUCCESS MESSAGE */}
+                  {submitted && (
+                    <div className="energy-form-success" role="status">
+                      <CheckCircle2 size={19} />
+                      <span>
+                        Your energy inquiry has been submitted successfully.
+                        Our team will contact you soon.
+                      </span>
+                    </div>
+                  )}
+
+                  {/* ERROR MESSAGE */}
+                  {errorMessage && (
+                    <div className="energy-form-error" role="alert">
+                      {errorMessage}
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    className="energy-submit-btn"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? "Sending Inquiry..." : "Send Inquiry"}
+                    {!isSubmitting && <Send size={17} />}
                   </button>
                 </form>
 
                 <p className="energy-form-disclaimer">
-                  This form uses your device's default email application.
-                  It is not connected to a website database.
+                  Your inquiry will be submitted securely through the
+                  ELIOS contact system.
                 </p>
               </div>
             </div>
