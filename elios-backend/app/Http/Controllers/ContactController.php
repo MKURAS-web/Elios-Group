@@ -34,12 +34,12 @@ class ContactController extends Controller
         ]);
 
         // 2. Map divisions to their official email addresses
-  $recipients = [
-    'general' => 'eliudevelian@gmail.com',
-    'technology' => 'eliudevelian@gmail.com',
-    'trade' => 'eliudevelian@gmail.com',
-    'energy' => 'eliudevelian@gmail.com',
-    'real-estate' => 'eliudevelian@gmail.com',
+$recipients = [
+    'general' => 'info@eliosgroups.com',
+    'technology' => 'technology@eliosgroups.com',
+    'trade' => 'supply@eliosgroups.com',
+    'energy' => 'energy@eliosgroups.com',
+    'real-estate' => 'estate@eliosgroups.com',
 ];
 
         // 3. Save enquiry in database

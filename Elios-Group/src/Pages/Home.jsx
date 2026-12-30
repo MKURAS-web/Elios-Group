@@ -6,6 +6,7 @@ import BusinessDivisions from "../components/BusinessDivisions";
 import WhyChooseElios from "../components/WhyChooseElios";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
+import VideoSection from "../components/VideoSection";
 
 import useScrollReveal from "../hooks/useScrollReveal";
 
@@ -22,6 +23,7 @@ function Home() {
       <main>
         <Hero />
         <Introduction />
+        <VideoSection />
         <BusinessDivisions />
         <WhyChooseElios />
         <Contact />

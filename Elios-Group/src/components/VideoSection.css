@@ -1,0 +1,396 @@
+
+/* =====================================
+   ELIOS GROUP VIDEO SECTION
+===================================== */
+
+.elios-video-section {
+  width: 100%;
+  padding: 100px 6%;
+  background: #f5f7fa;
+  overflow: hidden;
+}
+
+.elios-video-container {
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+/* HEADING */
+
+.elios-video-heading {
+  max-width: 780px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.elios-video-label {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #b58a35;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.elios-video-heading h2 {
+  margin: 0 0 18px;
+  color: #102b50;
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.elios-video-heading h2 span {
+  color: #b58a35;
+}
+
+.elios-video-heading p {
+  max-width: 680px;
+  margin: 0 auto;
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* VIDEO FRAME */
+
+.elios-video-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #07182e;
+  border: 3px solid #c5a04b;
+  border-radius: 20px;
+
+  box-shadow:
+    0 25px 60px rgba(16, 43, 80, 0.20),
+    0 0 0 8px rgba(197, 160, 75, 0.10);
+
+  transition: box-shadow 0.3s ease;
+}
+
+.elios-video-wrapper:hover {
+  box-shadow:
+    0 30px 70px rgba(16, 43, 80, 0.25),
+    0 0 0 10px rgba(197, 160, 75, 0.15);
+}
+
+/* VIDEO */
+
+.elios-promo-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #07182e;
+}
+
+/* CENTER PLAY / PAUSE */
+
+.elios-video-toggle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+
+  color: white;
+  background: rgba(16, 43, 80, 0.92);
+  backdrop-filter: blur(10px);
+
+  cursor: pointer;
+  z-index: 5;
+
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s ease,
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.elios-video-toggle:hover {
+  background: #b58a35;
+  border-color: white;
+  box-shadow: 0 0 35px rgba(181, 138, 53, 0.45);
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.elios-video-toggle:active {
+  transform: translate(-50%, -50%) scale(0.94);
+}
+
+.elios-video-toggle svg {
+  margin-left: 3px;
+}
+
+/* HIDE CENTER BUTTON WHILE PLAYING */
+
+.elios-video-wrapper.is-playing:not(:hover) .elios-video-toggle {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.elios-video-wrapper.is-playing:hover .elios-video-toggle {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.elios-video-wrapper.is-paused .elios-video-toggle {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* VIDEO CONTROLS BAR */
+
+.elios-video-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 35px 22px 18px;
+
+  background: linear-gradient(
+    to top,
+    rgba(4, 15, 30, 0.96),
+    rgba(4, 15, 30, 0.75),
+    transparent
+  );
+
+  z-index: 6;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* Show controls on hover or when paused */
+
+.elios-video-wrapper:hover .elios-video-controls,
+.elios-video-wrapper.is-paused .elios-video-controls {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* CONTROL BUTTONS */
+
+.elios-video-control-buttons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 13px;
+}
+
+.elios-video-control-buttons button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+  padding: 0;
+
+  color: white;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.elios-video-control-buttons button:hover {
+  color: #d8b45e;
+  transform: scale(1.15);
+}
+
+.elios-video-control-buttons button span {
+  position: absolute;
+  font-size: 9px;
+  font-weight: 800;
+  color: white;
+  pointer-events: none;
+}
+
+.elios-video-time {
+  margin-left: auto;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* PROGRESS BAR */
+
+.elios-video-progress {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin: 0;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  border-radius: 10px;
+  outline: none;
+  cursor: pointer;
+
+  background: linear-gradient(
+    to right,
+    #c5a04b 0%,
+    #c5a04b var(--video-progress),
+    rgba(255, 255, 255, 0.35) var(--video-progress),
+    rgba(255, 255, 255, 0.35) 100%
+  );
+}
+
+.elios-video-progress::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+
+  background: #d8b45e;
+  border: 2px solid white;
+
+  box-shadow: 0 0 8px rgba(197, 160, 75, 0.6);
+
+  transition: transform 0.2s ease;
+}
+
+.elios-video-progress::-webkit-slider-thumb:hover {
+  transform: scale(1.3);
+}
+
+.elios-video-progress::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+
+  background: #d8b45e;
+  border: 2px solid white;
+
+  box-shadow: 0 0 8px rgba(197, 160, 75, 0.6);
+}
+
+/* ACCESSIBILITY */
+
+.elios-video-toggle:focus-visible,
+.elios-video-control-buttons button:focus-visible {
+  outline: 3px solid #c5a04b;
+  outline-offset: 5px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+  .elios-video-section {
+    padding: 65px 5%;
+  }
+
+  .elios-video-heading {
+    margin-bottom: 30px;
+  }
+
+  .elios-video-heading h2 {
+    font-size: 30px;
+  }
+
+  .elios-video-heading p {
+    font-size: 14px;
+  }
+
+  .elios-video-wrapper {
+    border-width: 2px;
+    border-radius: 13px;
+  }
+
+  .elios-video-toggle {
+    width: 64px;
+    height: 64px;
+  }
+
+  .elios-video-toggle svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .elios-video-controls {
+    padding: 28px 13px 12px;
+  }
+
+  .elios-video-control-buttons {
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .elios-video-control-buttons button {
+    width: 32px;
+    height: 32px;
+  }
+
+  .elios-video-time {
+    font-size: 11px;
+  }
+
+  .elios-video-progress {
+    height: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .elios-video-section {
+    padding: 50px 4%;
+  }
+
+  .elios-video-heading h2 {
+    font-size: 26px;
+  }
+
+  .elios-video-label {
+    font-size: 11px;
+  }
+
+  .elios-video-toggle {
+    width: 56px;
+    height: 56px;
+  }
+
+  .elios-video-controls {
+    padding: 25px 10px 10px;
+  }
+
+  .elios-video-control-buttons {
+    gap: 8px;
+  }
+}
