@@ -10,7 +10,7 @@
   align-items: center;
   background:
     linear-gradient(90deg, rgba(9, 21, 42, 0.96), rgba(9, 21, 42, 0.68)),
-    url("../assets/images/building.jpg") center/cover no-repeat;
+    url("../assets/images/introduction.jpeg") center/cover no-repeat;
   overflow: hidden;
 }
 
@@ -129,7 +129,7 @@
   inset: 0 0 25px 25px;
   background:
     linear-gradient(rgba(16, 29, 53, 0.1), rgba(16, 29, 53, 0.15)),
-    url("../assets/images/building2.jpg") center/cover no-repeat;
+    url("../assets/images/trade.jpeg") center/cover no-repeat;
   border-radius: 4px;
 }
 
@@ -1041,7 +1041,7 @@
   overflow: hidden;
   background:
     linear-gradient(90deg, rgba(10, 23, 43, 0.97), rgba(10, 23, 43, 0.88)),
-    url("../assets/images/building.jpg") center/cover no-repeat;
+    url("../assets/images/trade.jpeg") center/cover no-repeat;
   padding: 100px 0;
   text-align: center;
 }

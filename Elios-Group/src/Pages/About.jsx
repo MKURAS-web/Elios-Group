@@ -25,13 +25,10 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Counter from "../components/Counter";
 
-import technologiesImage from "../assets/images/building.jpg";
-import tradeImage from "../assets/images/building1.jpg";
-import energiesImage from "../assets/images/building2.jpg";
-import realEstateImage from "../assets/images/building3.jpg";
-
-import arnoldImage from "../assets/images/Anord.jpg";
-import paulinaImage from "../assets/images/paulina.jpg";
+import technologiesImage from "../assets/images/technology.jpeg";
+import tradeImage from "../assets/images/trade.jpeg";
+import energiesImage from "../assets/images/energyhero.jpeg";
+import realEstateImage from "../assets/images/realestate.jpeg";
 
 import "./About.css";
 
@@ -385,9 +382,7 @@ function About() {
                 <span>OUR VISION</span>
 
                 <h3>
-                  Your trusted partner in progress:
-                  technology, energy, trade and housing,
-                  to build lasting value for all.
+                 Your trusted partner in progress, building lasting value for all.
                 </h3>
               </div>
 
@@ -560,9 +555,7 @@ function About() {
                 <div>
                   <strong>Our Market Focus</strong>
                   <span>
-                    Tanzania and regional or international
-                    markets where business activities are
-                    legally permitted.
+                   Tanzania and other regional markets where our portfolio businesses are permitted.
                   </span>
                 </div>
               </div>
@@ -686,175 +679,6 @@ function About() {
                 Partner With Us
                 <ArrowUpRight size={18} />
               </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* LEADERSHIP */}
-        <section className="about-leadership section-padding">
-          <div className="container">
-
-            <div className="about-leadership-heading reveal reveal-up">
-              <span className="about-section-label">
-                OUR LEADERSHIP
-              </span>
-
-              <h2>
-                Driven by Experience.
-                <br />
-                <span>Focused on the Future.</span>
-              </h2>
-
-              <p>
-                Our leadership brings together professional
-                experience, strategic direction and responsible
-                management to guide the growth of ELIOS GROUP LIMITED.
-              </p>
-            </div>
-
-            <div className="about-leadership-grid">
-
-              {/* ARNOLD */}
-              <div className="leadership-profile reveal reveal-left">
-
-                <div className="leadership-profile-image">
-                  <img
-                    src={arnoldImage}
-                    alt="Arnold - Founder, Managing Director and Chairman"
-                  />
-
-                  <div className="leadership-profile-overlay">
-                    <span>ELIOS GROUP LIMITED</span>
-                    <h3>Leadership with Purpose.</h3>
-                  </div>
-                </div>
-
-                <div className="leadership-profile-content">
-
-                  <span className="leadership-position">
-                    FOUNDER | MANAGING DIRECTOR | CHAIRMAN
-                  </span>
-
-                  <h3>Arnold</h3>
-
-                  <p>
-                    Arnold is a senior technology and management
-                    professional with over 13 years of progressive
-                    professional experience across international
-                    corporates and development organisations in
-                    Tanzania and other African countries.
-                  </p>
-
-                  <p>
-                    He holds an MBA in Information Technology and
-                    is a Certified Director of the Institute of
-                    Directors Tanzania (IoDT).
-                  </p>
-
-                  <p>
-                    His professional experience covers corporate
-                    governance, board leadership, strategic direction,
-                    technology leadership, financial management and
-                    risk management.
-                  </p>
-
-                  <div className="leadership-expertise">
-                    <span>AREAS OF EXPERIENCE</span>
-
-                    <ul>
-                      <li>
-                        <CheckCircle2 size={16} />
-                        Strategic Leadership
-                      </li>
-                      <li>
-                        <CheckCircle2 size={16} />
-                        Corporate Governance
-                      </li>
-                      <li>
-                        <CheckCircle2 size={16} />
-                        Technology Management
-                      </li>
-                      <li>
-                        <CheckCircle2 size={16} />
-                        Financial and Risk Management
-                      </li>
-                    </ul>
-                  </div>
-
-                </div>
-              </div>
-
-              {/* PAULINA */}
-              <div className="leadership-profile reveal reveal-right">
-
-                <div className="leadership-profile-image">
-                  <img
-                    src={paulinaImage}
-                    alt="Paulina - Real Estate Director and Secretary"
-                  />
-
-                  <div className="leadership-profile-overlay">
-                    <span>ELIOS GROUP LIMITED</span>
-                    <h3>Experience. Integrity. Responsibility.</h3>
-                  </div>
-                </div>
-
-                <div className="leadership-profile-content">
-
-                  <span className="leadership-position">
-                    REAL ESTATE DIRECTOR | SECRETARY
-                  </span>
-
-                  <h3>Paulina</h3>
-
-                  <p>
-                    Paulina is a Senior Land Officer with over
-                    10 years of professional experience in land
-                    administration, land use planning and
-                    land management.
-                  </p>
-
-                  <p>
-                    Her professional background includes supporting
-                    proper land administration, responsible land use
-                    planning and the management of land-related
-                    information and records.
-                  </p>
-
-                  <p>
-                    She brings valuable experience in supporting
-                    lawful, properly documented property transactions
-                    and reliable land records, contributing to the
-                    responsible development of ELIOS Real Estate
-                    and Housing.
-                  </p>
-
-                  <div className="leadership-expertise">
-                    <span>AREAS OF EXPERIENCE</span>
-
-                    <ul>
-                      <li>
-                        <CheckCircle2 size={16} />
-                        Land Administration
-                      </li>
-                      <li>
-                        <CheckCircle2 size={16} />
-                        Land Use Planning
-                      </li>
-                      <li>
-                        <CheckCircle2 size={16} />
-                        Land Management
-                      </li>
-                      <li>
-                        <CheckCircle2 size={16} />
-                        Property Documentation
-                      </li>
-                    </ul>
-                  </div>
-
-                </div>
-              </div>
-
             </div>
           </div>
         </section>

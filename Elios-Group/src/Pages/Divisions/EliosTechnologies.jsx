@@ -48,10 +48,10 @@ import { Link } from "react-router-dom";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 
-import networkingImage from "../../assets/images/technology-gallery/networking.jpg";
+import networkingImage from "../../assets/images/technology-gallery/networking.jpeg";
 import serverRoomImage from "../../assets/images/technology-gallery/server-room.jpg";
-import cybersecurityImage from "../../assets/images/technology-gallery/cybersecurity.jpg";
-import cctvImage from "../../assets/images/technology-gallery/cctv.jpg";
+import cybersecurityImage from "../../assets/images/technology-gallery/cybersecurity.jpeg";
+import cctvImage from "../../assets/images/technology-gallery/cctv.jpeg";
 import fibreOpticImage from "../../assets/images/technology-gallery/fibre-optic.jpg";
 import softwareImage from "../../assets/images/technology-gallery/software.jpg";
 

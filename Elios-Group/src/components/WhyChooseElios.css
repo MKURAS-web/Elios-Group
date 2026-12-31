@@ -14,10 +14,10 @@
   background:
     linear-gradient(
       90deg,
-      rgba(9, 31, 42, 0.68),
+      rgba(9, 31, 42, 0.48),
       rgba(19, 31, 42, 0.75)
     ),
-    url("../assets/images/image.jpg");
+    url("../assets/images/home.jpeg");
 
   background-size: cover;
   background-position: center center;

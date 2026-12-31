@@ -5,11 +5,11 @@ import { Link } from "react-router-dom";
 
 import "./Hero.css";
 
-import buildingImage from "../assets/images/building1.jpg";
-import technologiesImage from "../assets/images/image.jpg";
-import tradeImage from "../assets/images/building.jpg";
-import energiesImage from "../assets/images/building2.jpg";
-import realEstateImage from "../assets/images/building3.jpg";
+import buildingImage from "../assets/images/home.jpeg";
+import technologiesImage from "../assets/images/technology.jpeg";
+import tradeImage from "../assets/images/trade.jpeg";
+import energiesImage from "../assets/images/energyhero.jpeg";
+import realEstateImage from "../assets/images/realestate.jpeg";
 
 const slides = [
   {

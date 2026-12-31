@@ -55,7 +55,7 @@
       rgba(12,28,51,.88) 52%,
       rgba(35,27,57,.66) 100%
     ),
-    url("../../assets/images/real-estate.jpg") center/cover no-repeat;
+    url("../../assets/images/realestate.jpeg") center/cover no-repeat;
 }
 
 .estate-hero-grid {
@@ -500,7 +500,7 @@
       rgba(7,21,42,.71),
       rgba(29,24,51,.53)
     ),
-    url("../../assets/images/building1.jpg") center/cover fixed;
+    url("../../assets/images/estate-gallery/planning.jpeg") center/cover fixed;
 }
 
 .estate-services .estate-label {
@@ -900,7 +900,7 @@
       rgba(7,21,42,.72),
       rgba(24,37,61,.74)
     ),
-    url("../../assets/images/building2.jpg") center/cover fixed;
+    url("../../assets/images/estate-gallery/land.jpeg") center/cover fixed;
 }
 
 .estate-process .estate-label {
@@ -1072,7 +1072,7 @@
       rgba(22,17,42,.73),
       rgba(78,54,111,.52)
     ),
-    url("../../assets/images/building1.jpg") center/cover no-repeat;
+    url("../../assets/images/estate-gallery/residential.jpeg") center/cover no-repeat;
 }
 
 .estate-cta::after {

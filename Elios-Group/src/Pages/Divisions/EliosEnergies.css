@@ -21,9 +21,14 @@
 /* HERO — original styling retained */
 .energy-hero {
   min-height: 690px; position: relative; display: flex; align-items: center;
-  background: radial-gradient(circle at 78% 45%, rgba(246,185,26,.18), transparent 27%),
-    linear-gradient(112deg, #08182e 0%, #102b45 58%, #173d48 100%);
-  color: #fff; isolation: isolate;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 20, 39, .97) 0%,
+      rgba(9, 34, 63, .91) 48%,
+      rgba(11, 57, 91, .60) 100%
+    ),
+    url("../../assets/images/energyhero.jpeg") center/cover no-repeat;
 }
 .energy-hero-pattern {
   position: absolute; inset: 0; opacity: .14; z-index: -1;
@@ -37,7 +42,7 @@
 .energy-breadcrumb a:hover { color:var(--energy-gold); }
 .energy-breadcrumb strong { color:var(--energy-gold); font-weight:600; }
 .energy-eyebrow,.energy-label { display:inline-block; color:var(--energy-orange); font-size:11px; font-weight:800; letter-spacing:2.4px; }
-.energy-hero h1 { max-width:700px; margin:20px 0 22px; font-size:clamp(43px,5.3vw,69px); line-height:1.08; letter-spacing:-2.5px; font-weight:750; }
+.energy-hero h1 { max-width:700px; margin:20px 0 22px; font-size:clamp(43px,5.3vw,69px); line-height:1.08; letter-spacing:-2.5px; font-weight:750; color:white; }
 .energy-hero h1 span { color:var(--energy-gold); }
 .energy-hero-content > p { max-width:570px; color:rgba(255,255,255,.72); font-size:16px; line-height:1.85; }
 .energy-hero-actions { display:flex; gap:14px; flex-wrap:wrap; margin-top:34px; }
@@ -94,7 +99,7 @@
 /* SERVICES */
 .energy-services {
   position:relative;
-  background:linear-gradient(rgba(5,22,43,.49),rgba(5,22,43,.49)),url("../../assets/images/building1.jpg") center/cover no-repeat;
+  background:linear-gradient(rgba(5,22,43,.49),rgba(5,22,43,.49)),url("../../assets/images/energy-gallery/solar.jpeg") center/cover no-repeat;
 }
 .energy-services-heading { max-width:650px; margin:0 auto 48px; text-align:center; }
 .energy-services-heading > p { margin-top:15px; }
@@ -152,7 +157,7 @@
 
 /* PROCESS */
 .energy-process {
-  background:linear-gradient(rgba(5,22,43,.48),rgba(5,22,43,.48)),url("../../assets/images/building2.jpg") center/cover no-repeat;
+  background:linear-gradient(rgba(5,22,43,.48),rgba(5,22,43,.48)),url("../../assets/images/energy-gallery/wsolar.jpeg") center/cover no-repeat;
 }
 .energy-approach-heading { max-width:670px; text-align:center; margin:0 auto 48px; }
 .energy-approach-heading > p { margin-top:14px; }
@@ -181,7 +186,7 @@
 
 /* CONTACT */
 .energy-contact {
-  background:linear-gradient(rgba(5,22,43,.40),rgba(5,22,43,.40)),url("../../assets/images/image.jpg") center/cover no-repeat;
+  background:linear-gradient(rgba(5,22,43,.40),rgba(5,22,43,.40)),url("../../assets/images/energy-gallery/solar.jpeg") center/cover no-repeat;
 }
 
 /* Light typography on the dark photo-backed sections only */

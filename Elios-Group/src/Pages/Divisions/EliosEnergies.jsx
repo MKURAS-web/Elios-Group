@@ -13,9 +13,9 @@ import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import "./EliosEnergies.css";
 
-import solarPanelsImage from "../../assets/images/energy-gallery/solar.jpg";
-import commercialSolarImage from "../../assets/images/energy-gallery/csolar.jpg";
-import solarPumpingImage from "../../assets/images/energy-gallery/wsolar.jpg";
+import solarPanelsImage from "../../assets/images/energy-gallery/solar.jpeg";
+import commercialSolarImage from "../../assets/images/energy-gallery/csolar.jpeg";
+import solarPumpingImage from "../../assets/images/energy-gallery/wsolar.jpeg";
 import petroleumImage from "../../assets/images/energy-gallery/petroleum.jpg";
 import generatorImage from "../../assets/images/energy-gallery/generators.jpg";
 import batteryImage from "../../assets/images/energy-gallery/battery.jpg";

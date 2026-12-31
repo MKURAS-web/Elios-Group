@@ -74,7 +74,7 @@
       rgba(9, 34, 63, .91) 48%,
       rgba(11, 57, 91, .60) 100%
     ),
-    url("../../assets/images/technologies.jpg") center/cover no-repeat;
+    url("../../assets/images/technology.jpeg") center/cover no-repeat;
 }
 
 .technology-hero::before {
@@ -331,7 +331,7 @@
       rgba(5,20,39,.91),
       rgba(8,32,58,.85)
     ),
-    url("../../assets/images/technologies.jpg") center/cover no-repeat;
+    url("../../assets/images/technologies.jpeg") center/cover no-repeat;
 }
 
 .technology-intro-grid {
@@ -486,7 +486,7 @@
       rgba(7,24,45,.73),
       rgba(9,38,68,.79)
     ),
-    url("../../assets/images/building1.jpg") center/cover fixed;
+    url("../../assets/images/technology-gallery/cctv.jpeg") center/cover fixed;
 }
 
 .technology-services-heading {
@@ -1149,7 +1149,7 @@
       rgba(6,15,47,.74),
       rgba(5,25,45,.70)
     ),
-    url("../../assets/images/image.jpg") center/cover no-repeat;
+    url("../../assets/images/technology-gallery/cctv.jpeg") center/cover no-repeat;
 }
 
 .technology-benefits-inner {

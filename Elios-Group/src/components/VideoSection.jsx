@@ -1,21 +1,27 @@
 
 import { useRef, useState } from "react";
+
 import {
   Play,
   Pause,
   RotateCcw,
   RotateCw,
+  Maximize,
 } from "lucide-react";
+
 import "./VideoSection.css";
 
 function VideoSection() {
   const videoRef = useRef(null);
+
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
 
+  // Play / Pause
   const toggleVideo = async () => {
     const video = videoRef.current;
+
     if (!video) return;
 
     if (video.paused) {
@@ -29,8 +35,10 @@ function VideoSection() {
     }
   };
 
+  // Rewind / Forward
   const seekVideo = (seconds) => {
     const video = videoRef.current;
+
     if (!video) return;
 
     video.currentTime = Math.max(
@@ -39,15 +47,19 @@ function VideoSection() {
     );
   };
 
+  // Progress Bar
   const handleProgress = (event) => {
     const video = videoRef.current;
+
     if (!video || !video.duration) return;
 
     const newTime = Number(event.target.value);
+
     video.currentTime = newTime;
     setCurrentTime(newTime);
   };
 
+  // Format Video Time
   const formatTime = (time) => {
     if (!Number.isFinite(time)) return "0:00";
 
@@ -57,10 +69,31 @@ function VideoSection() {
     return `${minutes}:${String(seconds).padStart(2, "0")}`;
   };
 
+  // Full Screen
+  const toggleFullscreen = async () => {
+    const video = videoRef.current;
+    const wrapper = video?.parentElement;
+
+    if (!video || !wrapper) return;
+
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else if (wrapper.requestFullscreen) {
+        await wrapper.requestFullscreen();
+      } else if (video.webkitEnterFullscreen) {
+        video.webkitEnterFullscreen();
+      }
+    } catch (error) {
+      console.error("Fullscreen error:", error);
+    }
+  };
+
   return (
     <section className="elios-video-section">
       <div className="elios-video-container">
 
+        {/* VIDEO HEADING */}
         <div className="elios-video-heading">
           <span className="elios-video-label">
             DISCOVER ELIOS GROUP
@@ -77,44 +110,62 @@ function VideoSection() {
           </p>
         </div>
 
+        {/* VIDEO WRAPPER */}
         <div
           className={`elios-video-wrapper ${
             isPlaying ? "is-playing" : "is-paused"
           }`}
         >
+
+          {/* VIDEO */}
           <video
             ref={videoRef}
             className="elios-promo-video"
             playsInline
             preload="metadata"
+
             onPlay={() => setIsPlaying(true)}
+
             onPause={() => setIsPlaying(false)}
+
             onLoadedMetadata={(event) =>
               setDuration(event.currentTarget.duration)
             }
+
             onTimeUpdate={(event) =>
               setCurrentTime(event.currentTarget.currentTime)
             }
+
             onEnded={() => setIsPlaying(false)}
           >
             <source
               src="/videos/elios-group-full.mp4"
               type="video/mp4"
             />
+
             Your browser does not support HTML5 video.
           </video>
 
+          {/* CENTER PLAY / PAUSE BUTTON */}
           <button
             type="button"
             className="elios-video-toggle"
             onClick={toggleVideo}
             aria-label={isPlaying ? "Pause video" : "Play video"}
           >
-            {isPlaying ? <Pause size={34} /> : <Play size={34} />}
+            {isPlaying ? (
+              <Pause size={34} />
+            ) : (
+              <Play size={34} />
+            )}
           </button>
 
+          {/* VIDEO CONTROLS */}
           <div className="elios-video-controls">
+
             <div className="elios-video-control-buttons">
+
+              {/* REWIND 10 SECONDS */}
               <button
                 type="button"
                 onClick={() => seekVideo(-10)}
@@ -125,14 +176,21 @@ function VideoSection() {
                 <span>10</span>
               </button>
 
+              {/* PLAY / PAUSE */}
               <button
                 type="button"
                 onClick={toggleVideo}
                 aria-label={isPlaying ? "Pause" : "Play"}
+                title={isPlaying ? "Pause" : "Play"}
               >
-                {isPlaying ? <Pause size={21} /> : <Play size={21} />}
+                {isPlaying ? (
+                  <Pause size={21} />
+                ) : (
+                  <Play size={21} />
+                )}
               </button>
 
+              {/* FORWARD 10 SECONDS */}
               <button
                 type="button"
                 onClick={() => seekVideo(10)}
@@ -143,11 +201,24 @@ function VideoSection() {
                 <span>10</span>
               </button>
 
+              {/* FULL SCREEN */}
+              <button
+                type="button"
+                onClick={toggleFullscreen}
+                aria-label="View fullscreen"
+                title="View fullscreen"
+              >
+                <Maximize size={21} />
+              </button>
+
+              {/* VIDEO TIMESTAMP */}
               <span className="elios-video-time">
                 {formatTime(currentTime)} / {formatTime(duration)}
               </span>
+
             </div>
 
+            {/* VIDEO PROGRESS BAR */}
             <input
               type="range"
               className="elios-video-progress"
@@ -164,6 +235,7 @@ function VideoSection() {
                     : "0%",
               }}
             />
+
           </div>
         </div>
 

@@ -52,12 +52,12 @@ import { Link } from "react-router-dom";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 
-import officeImage from "../../assets/images/trade-gallery/office.jpg";
-import industrialImage from "../../assets/images/trade-gallery/industry.jpg";
-import constructionImage from "../../assets/images/trade-gallery/construction.jpg";
-import safetyImage from "../../assets/images/trade-gallery/safety.jpg";
-import logisticsImage from "../../assets/images/trade-gallery/logistics.jpg";
-import warehouseImage from "../../assets/images/trade-gallery/warehouse.jpg";
+import officeImage from "../../assets/images/trade-gallery/office.jpeg";
+import industrialImage from "../../assets/images/trade-gallery/industry.jpeg";
+import constructionImage from "../../assets/images/trade-gallery/construction.jpeg";
+import safetyImage from "../../assets/images/trade-gallery/safety.jpeg";
+import logisticsImage from "../../assets/images/trade-gallery/logistics.jpeg";
+import warehouseImage from "../../assets/images/trade-gallery/warehouse.jpeg";
 
 import "./EliosTrade.css";
 
@@ -206,41 +206,9 @@ const categories = [
       }
     ]
   },
+  
   {
     number: "05",
-    title: "Institutional and General Supplies",
-    description:
-      "A broad range of products for educational institutions, public organisations, businesses and other institutional requirements.",
-    icon: Building2,
-    services: [
-      {
-        icon: BookOpen,
-        title: "Educational Materials",
-        description:
-          "Learning materials, educational stationery, teaching resources and school consumables."
-      },
-      {
-        icon: ShoppingBasket,
-        title: "Food and Household Products",
-        description:
-          "Selected food products, household goods and general institutional consumables."
-      },
-      {
-        icon: Package,
-        title: "Cleaning and Hygiene Products",
-        description:
-          "Cleaning materials, hygiene supplies and general facility maintenance products."
-      },
-      {
-        icon: Armchair,
-        title: "Institutional Furniture",
-        description:
-          "Furniture and equipment for offices, schools, institutions and shared facilities."
-      }
-    ]
-  },
-  {
-    number: "06",
     title: "Agricultural Inputs and Supplies",
     description:
       "Agricultural products and equipment intended to support farming activities and related operational requirements.",
@@ -273,7 +241,7 @@ const categories = [
     ]
   },
   {
-    number: "07",
+    number: "06",
     title: "Procurement, Logistics and Trade Services",
     description:
       "Coordinated sourcing, purchasing, supply management and distribution solutions designed around customer specifications.",
@@ -318,7 +286,7 @@ const categories = [
     ]
   },
   {
-    number: "08",
+    number: "07",
     title: "Agency and Distribution Services",
     description:
       "Trade representation and distribution opportunities connecting manufacturers, suppliers and customers.",

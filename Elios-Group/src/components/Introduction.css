@@ -142,7 +142,7 @@
       rgba(16, 29, 53, 0.08),
       rgba(16, 29, 53, 0.15)
     ),
-    url("../assets/images/introduction.jpg") center/cover no-repeat;
+    url("../assets/images/introduction.jpeg") center/cover no-repeat;
 
   border-radius: 4px;
 }

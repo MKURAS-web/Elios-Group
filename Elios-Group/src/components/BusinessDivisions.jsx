@@ -2,10 +2,10 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import technologiesImage from "../assets/images/building.jpg";
-import tradeImage from "../assets/images/building1.jpg";
-import energiesImage from "../assets/images/building2.jpg";
-import realEstateImage from "../assets/images/building3.jpg";
+import technologiesImage from "../assets/images/technology.jpeg";
+import tradeImage from "../assets/images/trade.jpeg";
+import energiesImage from "../assets/images/energyhero.jpeg";
+import realEstateImage from "../assets/images/realestate.jpeg";
 
 import "./BusinessDivisions.css";
 

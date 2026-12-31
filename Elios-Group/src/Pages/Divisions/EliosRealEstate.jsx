@@ -14,12 +14,12 @@ import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import "./EliosRealEstate.css";
 
-import landImage from "../../assets/images/estate-gallery/land.jpg";
-import residentialImage from "../../assets/images/estate-gallery/residential.jpg";
+import landImage from "../../assets/images/estate-gallery/land.jpeg";
+import residentialImage from "../../assets/images/estate-gallery/residential.jpeg";
 import commercialImage from "../../assets/images/estate-gallery/commercial.jpg";
 import industrialImage from "../../assets/images/estate-gallery/industrial.jpg";
 import propertyImage from "../../assets/images/estate-gallery/investment.jpg";
-import planningImage from "../../assets/images/estate-gallery/planning.jpg";
+import planningImage from "../../assets/images/estate-gallery/planning.jpeg";
 
 const galleryImages = [
   {
@@ -486,24 +486,24 @@ function EliosRealEstate() {
           </div>
 
           <div className="estate-hero-visual" aria-hidden="true">
-            <div className="estate-building-back building-back-one" />
-            <div className="estate-building-back building-back-two" />
+            {/* <div className="estate-building-back building-back-one" />
+            <div className="estate-building-back building-back-two" /> */}
 
-            <div className="estate-building-main">
-              <div className="estate-building-roof" />
+            {/* <div className="estate-building-main"> */}
+              {/* <div className="estate-building-roof" /> */}
 
-              <div className="estate-building-windows">
+              {/* <div className="estate-building-windows">
                 {Array.from({ length: 12 }).map((_, index) => (
                   <span key={index} />
                 ))}
-              </div>
+              </div> */}
 
-              <div className="estate-building-door" />
-            </div>
+              {/* <div className="estate-building-door" /> */}
+            {/* </div> */}
 
-            <div className="estate-visual-ground" />
+            {/* <div className="estate-visual-ground" />
             <div className="estate-visual-ring ring-one" />
-            <div className="estate-visual-ring ring-two" />
+            <div className="estate-visual-ring ring-two" /> */}
 
             <div className="estate-floating-card estate-card-location">
               <MapPinned size={18} />
